@@ -5,12 +5,12 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>学长全解 第 15 章（P267–283）</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">学长全解 第 15 章（P267–283）</a></span>
     <span>配套教材</span>
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋空白原卷（P1–7）</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋空白原卷（P1–7）</a></span>
   </dd>
 </dl>
 
@@ -28,12 +28,12 @@
 
 | 题号 | 考查核心模块 | 分值 | 对应讲义 | 原卷位置 |
 |---|---|---:|---|---|
-| 一（1~7 + 未编号栈帧） | 编译流程、二维结构体寻址、x87 浮点传参栈帧、小端、指令与条件码、相对跳转、跨模块运行输出 | 36 分（含 6 分未编号题） | [从 C 到处理器](/study/start)、[浮点数与舍入](/study/float)、[条件码与控制流](/study/flow)、[数组、结构体与对齐](/study/layout)、[函数调用与栈帧](/study/stack) | 2023 卷 P1–3 |
-| 二（1~2） | 符号节/段分布、强弱符号解析与 `.o` 重定位表 | 12 分 | [ELF、符号与加载](/study/elf)、[重定位与动态链接](/study/reloc) | 2023 卷 P3–4 |
-| 三（1~2） | 分页缺页计数与结构体改型后的越界崩溃分析 | 9 分 | [分段、分页与 TLB](/study/vm)、[数组、结构体与对齐](/study/layout) | 2023 卷 P4 |
-| 四（1~3） | 8 路组相联数据 Cache 划分、行优先 vs 列优先缺失率与替换分析 | 13 分 | [Cache 映射与命中率](/study/cache) | 2023 卷 P5 |
-| 五 | IA-32+Linux 异常检测、响应与处理综合论述（300 字左右） | 10 分 | [进程、异常与中断](/study/exception) | 2023 卷 P6 |
-| 六（1~10） | 10 道单选题（类型转换、乘法、对齐、静态变量重定位、DRAM、TLB、中断、陷阱、I/O 层次、中断开销） | 20 分 | 全书各模块综合 | 2023 卷 P6–7 |
+| 一（1~7 + 未编号栈帧） | 编译流程、二维结构体寻址、x87 浮点传参栈帧、小端、指令与条件码、相对跳转、跨模块运行输出 | 36 分（含 6 分未编号题） | [从 C 到处理器](/study/start)、[浮点数与舍入](/study/float)、[条件码与控制流](/study/flow)、[数组、结构体与对齐](/study/layout)、[函数调用与栈帧](/study/stack) | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P1–3</a> |
+| 二（1~2） | 符号节/段分布、强弱符号解析与 `.o` 重定位表 | 12 分 | [ELF、符号与加载](/study/elf)、[重定位与动态链接](/study/reloc) | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P3–4</a> |
+| 三（1~2） | 分页缺页计数与结构体改型后的越界崩溃分析 | 9 分 | [分段、分页与 TLB](/study/vm)、[数组、结构体与对齐](/study/layout) | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P4</a> |
+| 四（1~3） | 8 路组相联数据 Cache 划分、行优先 vs 列优先缺失率与替换分析 | 13 分 | [Cache 映射与命中率](/study/cache) | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P5</a> |
+| 五 | IA-32+Linux 异常检测、响应与处理综合论述（300 字左右） | 10 分 | [进程、异常与中断](/study/exception) | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6</a> |
+| 六（1~10） | 10 道单选题（类型转换、乘法、对齐、静态变量重定位、DRAM、TLB、中断、陷阱、I/O 层次、中断开销） | 20 分 | 全书各模块综合 | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6–7</a> |
 
 ---
 
@@ -129,7 +129,7 @@
 
 ### 一.1 可执行文件生成过程（4 分）
 
-> **原题**（2023 卷 P1）：简述可执行文件 `test` 的生成过程。（4 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P1</a>）：简述可执行文件 `test` 的生成过程。（4 分）
 
 ::: details 展开逐步解答（4 分）
 在 IA-32+Linux 平台上，GCC 编译驱动程序依次调用以下四个阶段的程序完成转换（每步 1 分，需写清**阶段、处理程序、输入与输出**）：
@@ -144,7 +144,7 @@
 
 ### 一.2 数组元素的地址与存储单元内容（4 分）
 
-> **原题**（2023 卷 P1）：假设 `test.c` 中数组 `ar` 在虚拟地址空间中的首址为 `0x804c040`，则数组元素 `ar[4][4]` 存放在哪些虚拟地址中？对应各存储单元中的内容分别是什么（用十六进制形式表示）？（4 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P1</a>）：假设 `test.c` 中数组 `ar` 在虚拟地址空间中的首址为 `0x804c040`，则数组元素 `ar[4][4]` 存放在哪些虚拟地址中？对应各存储单元中的内容分别是什么（用十六进制形式表示）？（4 分）
 
 ::: details 展开逐步解答（4 分）
 **1. 计算 `ar[4][4]` 的 4 个连续虚拟地址（2 分）**
@@ -170,7 +170,7 @@
 
 ### 一.（未编号栈帧题）绘制 `main` 函数栈帧（推断 6 分）
 
-> **原题**（2023 卷 P2 顶，原卷漏印题号与分值）：依据上述 `main.o` 的反汇编代码，画出在执行 `0x31` 处的 `call` 指令后（在被调用函数返回前）`main` 函数栈帧的状态，要求给出栈帧中存放的内容及其所在的地址，并给出 `ESP` 所指的位置（地址和位置都表示为相对于 `EBP` 的偏移量形式，如 `ebp-0xc` 或 `ebp-12`）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P2 顶，原卷漏印题号与分值</a>）：依据上述 `main.o` 的反汇编代码，画出在执行 `0x31` 处的 `call` 指令后（在被调用函数返回前）`main` 函数栈帧的状态，要求给出栈帧中存放的内容及其所在的地址，并给出 `ESP` 所指的位置（地址和位置都表示为相对于 `EBP` 的偏移量形式，如 `ebp-0xc` 或 `ebp-12`）。
 
 ::: details 展开逐步解答（推断 6 分）
 **为什么每一步 ESP 这样移动？（逐条跟踪 `main.o`）**
@@ -221,7 +221,7 @@
 
 ### 一.3 从反汇编判别大小端（2 分）
 
-> **原题**（2023 卷 P2）：从上述 `test.o` 反汇编结果中的哪些指令能看出 IA-32 采用的是小端方式？为什么？（2 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P2</a>）：从上述 `test.o` 反汇编结果中的哪些指令能看出 IA-32 采用的是小端方式？为什么？（2 分）
 
 ::: details 展开逐步解答（2 分）
 凡是机器码中包含**多字节且字节不对称**（非全 `0`、非回文）立即数或位移量的指令，都能直接看出小端方式。`test.o` 中共有 **4 条**这样的指令（答出多条并写明原理即可满分）：
@@ -238,7 +238,7 @@
 
 ### 一.4 机器指令与 C 语句逐条对应（5 分）
 
-> **原题**（2023 卷 P2）：对照 `test.c` 和 `test.o` 的反汇编结果说明 `test` 函数中语句 `ar[i][j].n2 = i | 0xc000` 对应 `test.o` 中哪几条机器指令？逐一解释每条指令的功能。（5 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P2</a>）：对照 `test.c` 和 `test.o` 的反汇编结果说明 `test` 函数中语句 `ar[i][j].n2 = i | 0xc000` 对应 `test.o` 中哪几条机器指令？逐一解释每条指令的功能。（5 分）
 
 ::: details 展开逐步解答（5 分）
 先确认寄存器分配：由 `0x5`（清零）、`0x46`（加 1）、`0x49`（与 `0x3ff` 比较）知 `%esi` 存放外循环变量 **`i`**；由 `0xc`、`0x3b`、`0x3e` 知 `%ebx` 存放内循环变量 **`j`**。
@@ -260,7 +260,7 @@
 
 ### 一.5 `cmp` 对标志位及下条 `jle` 指令的影响（6 分）
 
-> **原题**（2023 卷 P3）：指令 `cmp` 的执行将会影响 `EFLAGS` 寄存器中哪些常用标志？当 `test` 函数中的 `i`、`j` 变量均等于 10 时，`test.o` 中 `0x3e` 处的 `cmp` 指令的执行结果将如何影响下条 `jle` 指令？（6 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P3</a>）：指令 `cmp` 的执行将会影响 `EFLAGS` 寄存器中哪些常用标志？当 `test` 函数中的 `i`、`j` 变量均等于 10 时，`test.o` 中 `0x3e` 处的 `cmp` 指令的执行结果将如何影响下条 `jle` 指令？（6 分）
 
 ::: details 展开逐步解答（6 分）
 **1. `cmp` 影响的常用标志（2 分）**
@@ -285,7 +285,7 @@
 
 ### 一.6 `0x4f` 处 `jle` 指令第二字节计算（3 分）
 
-> **原题**（2023 卷 P3）：`test.o` 的反汇编代码中，`0x4f` 处的 `jle` 指令的第二字节为什么是 `0xbb`？请给出计算过程。（3 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P3</a>）：`test.o` 的反汇编代码中，`0x4f` 处的 `jle` 指令的第二字节为什么是 `0xbb`？请给出计算过程。（3 分）
 
 ::: details 展开逐步解答（3 分）
 `0x4f` 处指令 `7e bb` 是 2 字节短条件转移指令 `jle rel8`，采用 **PC 相对寻址**，第二字节为 8 位有符号补码偏移量，满足：
@@ -304,7 +304,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 一.7 `printf` 输出结果及推导（6 分）
 
-> **原题**（2023 卷 P3）：所给程序运行时 `printf` 函数的具体输出结果是什么？请详细分析输出结果的由来。（6 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P3</a>）：所给程序运行时 `printf` 函数的具体输出结果是什么？请详细分析输出结果的由来。（6 分）
 
 ::: details 展开逐步解答（6 分）
 **最终输出结果**：**`-2.125000`**（后跟换行）。
@@ -344,7 +344,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 二.1 符号 `ar` 的节、段、大小与链接规则（6 分）
 
-> **原题**（2023 卷 P3）：在 `main.o` 和 `test.o` 中，符号 `ar` 分别定义在哪个节中？在可执行文件 `test` 中，符号 `ar` 定义在虚拟地址空间中的哪个段内？占据多少字节？程序中多处定义了符号 `ar`，为何在程序链接时未报告错误？（6 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P3</a>）：在 `main.o` 和 `test.o` 中，符号 `ar` 分别定义在哪个节中？在可执行文件 `test` 中，符号 `ar` 定义在虚拟地址空间中的哪个段内？占据多少字节？程序中多处定义了符号 `ar`，为何在程序链接时未报告错误？（6 分）
 
 ::: details 展开逐步解答（6 分）
 1. **在 `main.o` 和 `test.o` 中的节（2 分）**：
@@ -364,7 +364,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 二.2 填写 `main.o` 的重定位表（6 分）
 
-> **原题**（2023 卷 P4）：列出所示 `main.o` 文件目标代码中需要重定位的所有符号引用的偏移量、目标符号名和重定位类型。（6 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P4</a>）：列出所示 `main.o` 文件目标代码中需要重定位的所有符号引用的偏移量、目标符号名和重定位类型。（6 分）
 
 ::: details 展开逐步解答（6 分）
 逐条排查 `main.o` 反汇编中的每一处地址占位（原卷空白表恰好 4 行，每行 1.5 分，共 6 分）：
@@ -391,7 +391,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 三.1 双重循环中的缺页异常次数（5 分）
 
-> **原题**（2023 卷 P4）：假设 `test` 函数中双重循环对应的首条机器指令 `mov $0x0,%esi` 的虚拟地址为 `0x80491a1`，数组 `ar` 的起始虚拟地址为 `0x804c040`，则执行该双重循环的过程中，一共发生几次缺页异常？为什么？（5 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P4</a>）：假设 `test` 函数中双重循环对应的首条机器指令 `mov $0x0,%esi` 的虚拟地址为 `0x80491a1`，数组 `ar` 的起始虚拟地址为 `0x804c040`，则执行该双重循环的过程中，一共发生几次缺页异常？为什么？（5 分）
 
 ::: details 展开逐步解答（5 分）
 **结论**：按学长全解假设，代码页已驻留，数据页初始均未驻留，按需逐页调入且不被换出。这样执行双重循环时，一共发生 **`1025` 次** 缺页异常。
@@ -419,7 +419,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 三.2 字段改为 `int` 导致 `Segmentation fault`（4 分）
 
-> **原题**（2023 卷 P4）：若将 `test.c` 中结构 `R` 的两个字段 `n1`、`n2` 的类型改为 `int`，则重新编译、链接后生成的程序 `test` 在执行时显示 `Segmentation fault`，请问程序执行过程中在数据访问时可能发生了什么问题？为什么会导致这种执行结果？（4 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P4</a>）：若将 `test.c` 中结构 `R` 的两个字段 `n1`、`n2` 的类型改为 `int`，则重新编译、链接后生成的程序 `test` 在执行时显示 `Segmentation fault`，请问程序执行过程中在数据访问时可能发生了什么问题？为什么会导致这种执行结果？（4 分）
 
 ::: details 展开逐步解答（4 分）
 1. **数据访问时发生的问题（2 分）**：
@@ -440,7 +440,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 四.1 Cache 行数与主存地址字段划分（3 分）
 
-> **原题**（2023 卷 P5）：该数据 Cache 共有多少行？主存地址中的组索引和块内地址字段分别占几位？（3 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P5</a>）：该数据 Cache 共有多少行？主存地址中的组索引和块内地址字段分别占几位？（3 分）
 
 ::: details 展开逐步解答（3 分）
 - **Cache 总行数（1 分）**：$\dfrac{16\text{ KB}}{64\text{ B}} = \dfrac{16 \times 1024}{64} = \mathbf{256\text{ 行}}$。
@@ -453,7 +453,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 四.2 行优先访问 `ar` 的数据 Cache 缺失率（4 分）
 
-> **原题**（2023 卷 P5）：`test` 函数中访问数组 `ar` 所得到的数据 Cache 缺失率是多少？（4 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P5</a>）：`test` 函数中访问数组 `ar` 所得到的数据 Cache 缺失率是多少？（4 分）
 
 ::: details 展开逐步解答（4 分）
 **结论**：数据 Cache 缺失率为 **`1/32 = 3.125%`**。
@@ -472,7 +472,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 四.3 改为列优先后的访存次数、替换次数、缺失率与性能分析（6 分）
 
-> **原题**（2023 卷 P5）：如果将源文件 `test.c` 中第 7、8 两行进行交换（即按列优先访问 `ar` 数组元素），则在其它运行环境都不变的情况下测得其执行时间为 `0.048s`。采用按列优先访问后，在外循环变量 `j` 确定时内循环变量 `i` 遍历一遍共有多少次数据访存操作？其中发生多少次 Cache 替换？`test` 函数中访问数组 `ar` 所得到的数据 Cache 缺失率是多少？程序性能变差的原因是什么？（6 分）
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P5</a>）：如果将源文件 `test.c` 中第 7、8 两行进行交换（即按列优先访问 `ar` 数组元素），则在其它运行环境都不变的情况下测得其执行时间为 `0.048s`。采用按列优先访问后，在外循环变量 `j` 确定时内循环变量 `i` 遍历一遍共有多少次数据访存操作？其中发生多少次 Cache 替换？`test` 函数中访问数组 `ar` 所得到的数据 Cache 缺失率是多少？程序性能变差的原因是什么？（6 分）
 
 ::: details 展开逐步解答（6 分）
 交换第 7、8 行后，外循环固定列号 `j`（`0..1023`），内循环遍历行号 `i`（`0..1023`）。
@@ -507,7 +507,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ## 五、IA-32+Linux 异常处理机制综合论述（10 分）
 
-> **原题**（2023 卷 P6）：针对第三题第 2 问中程序的运行结果，结合 IA-32+Linux 平台的异常处理机制，具体说明系统是如何检测、响应和处理该类异常事件的（300 字左右，10 分）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6</a>）：针对第三题第 2 问中程序的运行结果，结合 IA-32+Linux 平台的异常处理机制，具体说明系统是如何检测、响应和处理该类异常事件的（300 字左右，10 分）。
 
 ::: details 展开逐步解答（10 分）
 按 **“检测 → 响应 → 处理”** 三阶段组织答案，覆盖硬件与内核全部采分点（约 340 字范文）：
@@ -529,7 +529,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.1 无符号窄类型再赋值给有符号宽类型（2 分）
 
-> **原题**（2023 卷 P6）：考虑以下 C 语言代码：
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6</a>）：考虑以下 C 语言代码：
 > ```c
 > unsigned char uc = -8;
 > short s = uc;
@@ -547,7 +547,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.2 16 位无符号乘法指令 `mulw`（2 分）
 
-> **原题**（2023 卷 P6）：假设 `R[eax]=0000 2023H`，`R[ebx]=2023 0012H`，执行指令 `mulw %bx` 后，寄存器内容变化为（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6</a>）：假设 `R[eax]=0000 2023H`，`R[ebx]=2023 0012H`，执行指令 `mulw %bx` 后，寄存器内容变化为（ ）。
 > A. `R[eax]=0000 4276H，R[dx]=0000H`　　B. `R[eax]=0002 4276H，R[dx]=0012H`
 > C. `R[eax]=0002 4276H，R[dx]=0000H`　　D. `R[eax]=0000 4276H，R[dx]=0002H`
 
@@ -563,7 +563,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.3 结构体边界对齐大小（2 分）
 
-> **原题**（2023 卷 P6）：某 C 程序中定义了一个结构类型 `struct T { char c; int n; short s; float f; }`，则 C 表达式 `sizeof(struct T)` 的值是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6</a>）：某 C 程序中定义了一个结构类型 `struct T { char c; int n; short s; float f; }`，则 C 表达式 `sizeof(struct T)` 的值是（ ）。
 > A. `11`　　B. `12`　　C. `16`　　D. `20`
 
 ::: details 展开推理与条件（答案：C）
@@ -579,7 +579,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.4 静态局部指针变量的初始化时机与符号重定位（2 分）
 
-> **原题**（2023 卷 P6–7）：某 C 函数中包含语句 `static int *p = &n;`，其中 `n` 是一全局变量，则以下叙述中**错误**的是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P6–7</a>）：某 C 函数中包含语句 `static int *p = &n;`，其中 `n` 是一全局变量，则以下叙述中**错误**的是（ ）。
 > A. 上列语句使用 `n` 的地址对 `p` 进行初始化发生于函数首次执行时
 > B. 变量 `p` 的存储空间位于程序的可读写数据段中
 > C. `.rel.data` 节中包含 `p` 的重定位信息
@@ -597,7 +597,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.5 DRAM 芯片引脚数（2 分）
 
-> **原题**（2023 卷 P7）：对于容量为 `16M × 4` 位的 DRAM 芯片，其地址引脚数和数据引脚数各是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：对于容量为 `16M × 4` 位的 DRAM 芯片，其地址引脚数和数据引脚数各是（ ）。
 > A. `16 和 4`　　B. `16 和 1`　　C. `12 和 4`　　D. `64 和 1`
 
 ::: details 展开推理与条件（答案：C）
@@ -611,7 +611,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.6 组相联 TLB 标记位数（2 分）
 
-> **原题**（2023 卷 P7）：假设一个采用 8 路组相联映射方式的 TLB 具有 128 个页表项，用以查询 TLB 的虚页号表示为 20 位，则虚页号中有（ ）位是 TLB 标记。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：假设一个采用 8 路组相联映射方式的 TLB 具有 128 个页表项，用以查询 TLB 的虚页号表示为 20 位，则虚页号中有（ ）位是 TLB 标记。
 > A. `10`　　B. `12`　　C. `14`　　D. `16`
 
 ::: details 展开推理与条件（答案：D）
@@ -624,7 +624,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.7 中断响应的硬件与软件分工（2 分）
 
-> **原题**（2023 卷 P7）：以下操作中，由**硬件**完成而不是通过执行指令完成的是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：以下操作中，由**硬件**完成而不是通过执行指令完成的是（ ）。
 > A. 从 I/O 接口取数　　B. 保护断点　　C. 保护现场　　D. 设置中断屏蔽字
 
 ::: details 展开推理与条件（答案：B）
@@ -637,7 +637,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.8 哪些事件会从用户态陷入内核态（2 分）
 
-> **原题**（2023 卷 P7）：以下给出的选项中，**不会**引起从用户态陷入内核态的是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：以下给出的选项中，**不会**引起从用户态陷入内核态的是（ ）。
 > A. 发生 Cache 缺失　　B. 发生缺页　　C. DMA 传送完成　　D. 按 `Ctrl+C` 键
 
 ::: details 展开推理与条件（答案：A）
@@ -650,7 +650,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.9 标准输入 `gets` 的 I/O 软件层次顺序（2 分）
 
-> **原题**（2023 卷 P7）：IA32+Linux 系统中，用户程序调用 `gets` 库函数从标准输入设备读入一个字符串的过程中，以下不同层软件的执行顺序是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：IA32+Linux 系统中，用户程序调用 `gets` 库函数从标准输入设备读入一个字符串的过程中，以下不同层软件的执行顺序是（ ）。
 > I. 用户程序　II. `gets` 标准库函数　III. 系统调用服务例程(`sys_read`)　IV. 系统调用处理程序(`system_call`)　V. 设备驱动程序　VI. `read()` 系统调用封装函数
 > A. `I→II→III→IV→VI→V`　　B. `I→II→VI→V→IV→III`　　C. `I→II→VI→IV→III→V`　　D. `I→II→IV→III→V→VI`
 
@@ -665,7 +665,7 @@ $$\text{偏移量} = \text{转移目标地址} - \text{下条指令地址（PC�
 
 ### 六.10 中断方式 I/O 的 CPU 时间占用率（2 分）
 
-> **原题**（2023 卷 P7）：假设计算机系统中软盘以中断方式与 CPU 进行数据交换，主频为 100 MHz，传输单位为 32 位，软盘的数据传输率为 128 kB/s。若每次数据传输的开销（包括中断响应和中断处理）为 100 个时钟周期，则软盘工作时 CPU 用于软盘数据传输的时间占整个 CPU 时间的百分比是（ ）。
+> **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷 P7</a>）：假设计算机系统中软盘以中断方式与 CPU 进行数据交换，主频为 100 MHz，传输单位为 32 位，软盘的数据传输率为 128 kB/s。若每次数据传输的开销（包括中断响应和中断处理）为 100 个时钟周期，则软盘工作时 CPU 用于软盘数据传输的时间占整个 CPU 时间的百分比是（ ）。
 > A. `1%`　　B. `3.2%`　　C. `6.4%`　　D. `10%`
 
 ::: details 展开推理与条件（答案：B）

@@ -12,8 +12,8 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2019 秋五</span>
-    <span>2023 秋五</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋五</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋五</a></span>
   </dd>
 </dl>
 
@@ -109,7 +109,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 | 典型运行程序 | 用户应用程序、C 标准库、**命令行解释器（shell）** | 操作系统内核、异常处理程序、中断服务程序、系统调用服务例程、设备驱动程序 |
 
 ::: prin 从用户态进入内核态的唯一合法入口
-用户程序**不要**用普通的 `jmp` 或 `call` 指令直接跳进内核代码。从用户态切换到内核态的**唯一合法途径**就是通过**异常或中断**（包括软中断陷阱指令 `int $0x80` / `sysenter` / `syscall`）。反过来，像 **Cache 缺失**完全由硬件电路自动从主存填充，对操作系统透明，**绝不会**触发异常，也不会从用户态陷入内核态（对比 2019 秋十.9、十.10 与 2023 秋六.8）。
+用户程序**不要**用普通的 `jmp` 或 `call` 指令直接跳进内核代码。从用户态切换到内核态的**唯一合法途径**就是通过**异常或中断**（包括软中断陷阱指令 `int $0x80` / `sysenter` / `syscall`）。反过来，像 **Cache 缺失**完全由硬件电路自动从主存填充，对操作系统透明，**绝不会**触发异常，也不会从用户态陷入内核态（对比 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋十.9、十.10</a> 与 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.8</a>）。
 :::
 
 ## 2. 异常与中断的四类划分
@@ -270,7 +270,7 @@ CPU 硬件针对**编程异常**（由用户显式执行的 `INT n`、`int 3`、
 - **纯硬件自动完成**：事件检测（含 `#PF` 写 `CR2`）、**保护断点**（压 `CS:EIP`）与程序状态（压 `EFLAGS`）、中断门自动关中断、查 IDT/GDT 与特权级校验、查 TSS 切换内核栈并压用户 `SS:ESP`、压硬件出错码、装入处理程序入口 `CS:EIP`、以及返回时执行 `iret` 弹栈切回用户态。
 - **软件（执行指令）完成**：系统初始化建 GDT/IDT/页表、**保护现场**（用 `push` 指令保存通用寄存器）、设置中断屏蔽字、从 I/O 接口取数、调页/发信号/查系统调用表、恢复通用寄存器。
 
-因此 2023 秋六.7 问“以下操作中，由硬件完成而不是通过执行指令完成的是？”——答案选 **B. 保护断点**（A 从 I/O 接口取数、C 保护现场、D 设置中断屏蔽字全靠执行指令完成）。
+因此 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.7</a> 问“以下操作中，由硬件完成而不是通过执行指令完成的是？”——答案选 **B. 保护断点**（A 从 I/O 接口取数、C 保护现场、D 设置中断屏蔽字全靠执行指令完成）。
 :::
 
 ### 3.5 完整走查：作业 8.5 · `int $0x80` 系统调用响应全过程
@@ -311,8 +311,8 @@ int   $0x80          # 陷阱指令，陷入内核
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2019 秋五</span>
-    <span>2023 秋三.2 与五</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋五</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋三.2 与五</a></span>
   </dd>
 </dl>
 
@@ -346,7 +346,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.2 深度辨析：`#PF(14)` vs `#GP(13)` vs `SIGSEGV` 与 2019 秋第五题旧答案
 
-很多同学翻看 2019 秋第五题 官方参考答案时会彻底懵掉：为什么课件第 21、26、56 页和作业 8.4 明明写越界访问是 **14 号页故障 `#PF`**，2019 年官方旧答案却写了 **13 号 `#GP`**？
+很多同学翻看 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋第五题</a> 官方参考答案时会彻底懵掉：为什么课件第 21、26、56 页和作业 8.4 明明写越界访问是 **14 号页故障 `#PF`**，2019 年官方旧答案却写了 **13 号 `#GP`**？
 
 先把两个异常的**真实硬件边界**摊开对比：
 
@@ -360,7 +360,7 @@ int   $0x80          # 陷阱指令，陷入内核
 | 不可恢复时的信号 | **`SIGSEGV`**（屏幕打印 `Segmentation fault`） | **`SIGSEGV`**（屏幕打印 `Segmentation fault`） |
 
 ::: warn 批判性勘误 · 辨析 2019 秋第五题官方旧答案
-在 2019 秋第五题 中，程序 `test1` 越界覆盖栈帧/非法地址后输出 `Segmentation fault`，题目问中断类型号、信号名以及硬/软件处理过程。
+在 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋第五题</a> 中，程序 `test1` 越界覆盖栈帧/非法地址后输出 `Segmentation fault`，题目问中断类型号、信号名以及硬/软件处理过程。
 
 当年旧卷官方答案写成：
 - “中断类型号是 **13**，信号名为 `SIGSEGV`”；
@@ -375,7 +375,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.3 真题实战：2023 秋三.2 与第五题（10 分 · 300 字标准范式）
 
-先看前因（2023 秋卷一、三.2、五）：
+先看前因（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋卷一、三.2、五</a>）：
 - `main.c` 定义了已初始化全局数组 `float ar[0x100000] = { 1.0 };`（**强符号**，大小 $2^{20} \times 4\text{ B} = 4\text{ MB}$）；
 - `test.c` 定义了未初始化全局二维数组 `struct R { short n1, n2; } ar[1024][1024];`（**弱符号**，原本元素占 4B，总大小同样为 4MB）；
 - **2023 秋三.2 变式**：把 `struct R` 的 `n1, n2` 改为 `int`，则 `sizeof(struct R)` 变成 **8 字节**，`test()` 按 $1024 \times 1024 \times 8\text{ B} = 8\text{ MB}$ 的范围遍历写入。但链接时强符号压倒弱符号，链接器仍只按 `main.o` 给 `ar` 分配了 **4 MB** 合法数据段空间。执行到后半段（$i \ge 512$）时，写操作冲出数据段上界，触及未映射的虚拟地址空洞，终端显示 `Segmentation fault`。

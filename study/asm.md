@@ -8,7 +8,7 @@
     <span>教材 3.2–3.3（除 3.3.4）</span>
     <span>第 3 章课件 P10–62、P76–94</span>
     <span>复习课件 P6–8、P11</span>
-    <span>学长详讲 · 第 3 章</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 3 章</a></span>
   </dd>
 </dl>
 

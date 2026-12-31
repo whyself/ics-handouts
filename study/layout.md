@@ -12,9 +12,9 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>官方样卷四/八</span>
-    <span>2021 秋二</span>
-    <span>2023 秋一/六.3</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷四/八</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋二</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一/六.3</a></span>
   </dd>
 </dl>
 
@@ -83,7 +83,7 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 :::
 
 ::: exam 官方样卷第八题 · 全局数组改成局部数组后指令怎么变？
-**题干背景**（样卷第 1、3 页）：原程序中 `INDEX rec_idx[256];` 是全局变量（每个 `INDEX` 占 8B，首址 `0x804a060`），`sort()` 中第 8 行读取 `rec_idx[i].key` 的指令是：
+**题干背景**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 1、3 页</a>）：原程序中 `INDEX rec_idx[256];` 是全局变量（每个 `INDEX` 占 8B，首址 `0x804a060`），`sort()` 中第 8 行读取 `rec_idx[i].key` 的指令是：
 ```text
 804854c:  movzbl 0x804a060(,%eax,8), %edx
 ```
@@ -135,7 +135,7 @@ $$\text{Addr}(A[i][j][k]) = x_A + \text{sizeof}(T) \times \big((i \times M + j) 
 :::
 
 ::: exam 2023 秋一.2 与一.4 · 二维结构体数组地址与小端内容推导
-**题干**（2023 秋第 1–2 页）：IA-32/Linux 平台，`test.c` 定义：
+**题干**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋第 1–2 页</a>）：IA-32/Linux 平台，`test.c` 定义：
 ```c
 struct R { short n1, n2; } ar[1024][1024];
 
@@ -275,7 +275,7 @@ CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽�
 ### 5. 高频真题对齐与联合体精讲
 
 ::: exam 官方样卷第四题 · 从反汇编反推 `sizeof(INDEX)`
-**题干**（样卷第 1–3 页）：
+**题干**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 1–3 页</a>）：
 ```c
 typedef struct index {
     unsigned char key;
@@ -290,7 +290,7 @@ typedef struct index {
 :::
 
 ::: exam 2021 秋第二题 (2)(3)(4) · 嵌套联合体对齐 + 整型提升 + IEEE 754 解码
-**题干**（2021 秋第 1–2 页，IA-32/Linux GCC）：
+**题干**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋第 1–2 页</a>，IA-32/Linux GCC）：
 ```c
 struct Record {
     char key;
@@ -352,7 +352,7 @@ IA-32/Linux 下：`c` 占偏移 `0`（填 3B）→ `n` 占 `4..7` → `s` 占 `8
 
 ## 四、从机器码与内存布局判别大小端
 
-> 衔接 [二进制、补码与类型](/study/bits) · 真题对照：样卷五、2021 秋二.(1)、2023 秋一.3
+> 衔接 [二进制、补码与类型](/study/bits) · 真题对照：<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷五</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋二.(1)</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.3</a>
 
 几乎每一年的 ICS 期末卷都会问：**“从反汇编的哪条指令能看出 IA-32 采用小端还是大端方式？为什么？”** 很多同学知道 IA-32 是小端，却挑错指令导致丢分。
 

@@ -12,9 +12,9 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2019 秋六/七</span>
-    <span>2021 秋五</span>
-    <span>2023 秋二.2</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋六/七</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋五</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋二.2</a></span>
   </dd>
 </dl>
 
@@ -130,7 +130,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 <dl class="sources">
   <dt>真题</dt>
   <dd>
-    <span>2019 秋第 1、3 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋第 1、3 页</a></span>
   </dd>
 </dl>
 
@@ -157,7 +157,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 <dl class="sources">
   <dt>真题</dt>
   <dd>
-    <span>2021 秋第 2–3 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋第 2–3 页</a></span>
   </dd>
 </dl>
 
@@ -180,11 +180,11 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>学长全解 P275</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">学长全解 P275</a></span>
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋第 2、4 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋第 2、4 页</a></span>
   </dd>
 </dl>
 

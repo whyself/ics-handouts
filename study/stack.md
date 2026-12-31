@@ -12,10 +12,10 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>官方样卷六/八/九</span>
-    <span>2019 秋三/四</span>
-    <span>2021 秋一</span>
-    <span>2023 秋未编号栈题</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷六/八/九</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋三/四</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋一</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋未编号栈题</a></span>
   </dd>
 </dl>
 
@@ -115,7 +115,7 @@
 - **按值传递** `swap(a, b)`：调用者把 `a` 和 `b` 的数值副本（15 和 22）放进参数区 `8(%ebp)` 和 `12(%ebp)`。被调函数内部哪怕把 `8(%ebp)` 和 `12(%ebp)` 互换了，改的也是**参数区里的副本**；一旦返回，原变量 `a` 和 `b` 原封不动。
 - **按地址传递** `swap(&a, &b)`：调用者把 `&a` 和 `&b` 两个内存地址送入 `8(%ebp)` 和 `12(%ebp)`。被调函数先取出地址，再通过间接寻址直接改写调用者栈帧中的原始存储单元，返回后修改依然生效。
 - **嵌套易错变式（课件 P16）**：过程 `P` 传实参 `100, 200` 调用 `caller(int a, int y)`，`caller` 再执行 `test(x, &y)` 把 `*ptr`（即 `y`）改为 `300`。注意：`y` 位于 `P` 栈帧中专门为 `caller` 准备的入口参数槽里，所以 `test` 返回后 `caller` 能看到 `y = 300`；但 `caller` 返回 `P` 之后，P 里并没有任何变量名绑定那个临时参数槽，因此 `P` 无法直接引用该结果（除非 `caller` 通过 `return` 返回）。
-- **样卷八视角衔接（样卷第 3 页）**：若把 `bubsort` 的全局数组 `rec_idx[256]` 改为 `main` 内的局部变量，则必须把 `sort()` 改为按地址传参 `void sort(INDEX *rec_idx)`；程序指令条数会**增加**（`main` 需额外传参，`sort` 需执行 `movl 8(%ebp), %ecx` 从入口参数槽取首址，再按 `(%ecx,%eax,8)` 访问，详见[数组、结构体与对齐](/study/layout)）。若声明为非静态局部数组，它位于 **`main` 函数的栈帧（用户栈区）**；若加 `static` 变为静态局部数组，则改驻**可读可写数据段**。
+- **样卷八视角衔接（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 3 页</a>）**：若把 `bubsort` 的全局数组 `rec_idx[256]` 改为 `main` 内的局部变量，则必须把 `sort()` 改为按地址传参 `void sort(INDEX *rec_idx)`；程序指令条数会**增加**（`main` 需额外传参，`sort` 需执行 `movl 8(%ebp), %ecx` 从入口参数槽取首址，再按 `(%ecx,%eax,8)` 访问，详见[数组、结构体与对齐](/study/layout)）。若声明为非静态局部数组，它位于 **`main` 函数的栈帧（用户栈区）**；若加 `static` 变为静态局部数组，则改驻**可读可写数据段**。
 
 ### 3. 返回值放在哪里？
 
@@ -219,7 +219,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 <dl class="sources">
   <dt>真题</dt>
   <dd>
-    <span>样卷第 1、3、4 页</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 1、3、4 页</a></span>
   </dd>
 </dl>
 
@@ -251,7 +251,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 <dl class="sources">
   <dt>真题</dt>
   <dd>
-    <span>2019 秋第 1–2 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋第 1–2 页</a></span>
   </dd>
 </dl>
 
@@ -279,7 +279,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 <dl class="sources">
   <dt>真题</dt>
   <dd>
-    <span>2021 秋第 1–2 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋第 1–2 页</a></span>
   </dd>
 </dl>
 
@@ -307,11 +307,11 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>学长全解 P270–271</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">学长全解 P270–271</a></span>
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋第 2 页</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋第 2 页</a></span>
   </dd>
 </dl>
 

@@ -12,10 +12,10 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>官方样卷七/八</span>
-    <span>2014 秋九/十一</span>
-    <span>2016 秋七/八</span>
-    <span>2023 秋一.1/二.1/六.4</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷七/八</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 秋九/十一</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 秋七/八</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.1/二.1/六.4</a></span>
   </dd>
 </dl>
 
@@ -43,8 +43,8 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋一.1</span>
-    <span>2014 秋十一</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.1</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 秋十一</a></span>
   </dd>
 </dl>
 
@@ -221,7 +221,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 > **工程与版本注记**：GCC 10 之前默认采用 **`-fcommon`**（因此才会产生下面讲的 2023 真题与跨类型踩内存现象）；从 GCC 10 起已将 **`-fno-common`** 设为默认。ICS 考试分析 C 语言多文件重名（如 2023 秋二.1）时，默认按传统的 `-fcommon` 规则考查；养成良好习惯应做到：**全局变量尽量加 `static`，必须跨文件共享的只在一处定义并初始化、其余文件用 `extern` 声明，编译加 `-fno-common` 或 `-Werror`**。
 
 ::: exam 2023 秋二.1 & 教材踩内存经典案例 · 为什么同名不同类型不报错还会踩坏邻居？
-1. **2023 秋二.1**（2023 秋第 3 页）：
+1. **2023 秋二.1**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋第 3 页</a>）：
    - `main.c`：`float ar[0x100000] = { 1.0 };` → 已初始化全局变量，在 `main.o` 的 **`.data` 节**，是**强符号**（占 $2^{20} \times 4 = 4\text{ MB}$）；
    - `test.c`：`struct R ar[1024][1024];` → 未初始化全局变量，在 `test.o` 的 **`COMMON` 伪节**，是 **COMMON（弱）符号**；
    - 根据**规则 2**，强符号胜出，不报链接错误。可执行文件 `test` 中 `ar` 位于**可读可写数据段（`.data`）**，共占 **4 MB（`0x400000` B）**。当 2023 秋三.2 把 `struct R` 成员改为两个 `int` 后，`test()` 按 8 MB 往只分配了 4 MB 的 `ar` 里狂写，立刻越界触发 `Segmentation fault`。

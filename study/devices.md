@@ -12,8 +12,8 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2015 秋一</span>
-    <span>2023 秋六.7–10</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋一</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.7–10</a></span>
   </dd>
 </dl>
 
@@ -94,7 +94,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2015 秋一.1</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋一.1</a></span>
   </dd>
 </dl>
 
@@ -117,7 +117,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 2.3 DMA 方式（Direct Memory Access，直接存储器存取）
 
-为了彻底把 CPU 从“高速成批搬砖”里解放出来，硬件在高速外设控制器和主存之间引入专门的 **DMA 控制器**（第 9 章课件 P64–68、2015 秋一.1）。
+为了彻底把 CPU 从“高速成批搬砖”里解放出来，硬件在高速外设控制器和主存之间引入专门的 **DMA 控制器**（第 9 章课件 P64–68、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋一.1</a>）。
 
 #### DMA 传送的完整三阶段（对应 第 9 章课件 P65–68）
 1. **预处理（CPU 软件完成）**：驱动程序测试设备状态，向 DMA 控制器写入四个核心参数——**传送方向（读/写）**、**主存缓冲区起始地址**、**外设/磁盘逻辑块号**、**传送字数（送入计数器）**——然后发“启动 DMA 传送”命令，随即**阻塞当前用户进程 P** 并调度其他进程 Q 运行。
@@ -223,7 +223,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ## 4. 硬件与软件的分工边界总表
 
-> 直击 2023 秋六.7、六.8 与教材 8.3、9.3–9.4 节核心概念
+> 直击 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.7、六.8</a> 与教材 8.3、9.3–9.4 节核心概念
 
 选择题最爱混杂异常响应、中断服务、Cache 与 DMA 的动作，问“哪个由硬件自动完成，哪个靠执行软件指令完成？”把下面这张分工表看熟，这类题稳拿满分：
 
@@ -248,7 +248,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋六.10</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.10</a></span>
   </dd>
 </dl>
 
@@ -283,7 +283,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 ### 5.2 五大真题与作业无跳步算例
 
 #### 算例 1 · 2023 秋六.10（2 分）：软盘中断 CPU 占用率
-> **题目**（2023 秋卷 P7）：软盘以中断方式与 CPU 交换数据，CPU 主频 `100 MHz`，传输单位 `32 位`，软盘数据传输率 `128 kB/s`。每次传输开销（含中断响应和处理）为 `100` 个时钟周期，求软盘工作时 CPU 占用率。
+> **题目**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋卷 P7</a>）：软盘以中断方式与 CPU 交换数据，CPU 主频 `100 MHz`，传输单位 `32 位`，软盘数据传输率 `128 kB/s`。每次传输开销（含中断响应和处理）为 `100` 个时钟周期，求软盘工作时 CPU 占用率。
 
 **分步推导**（按 I/O 速率国际单位制 $1\text{ kB} = 1000\text{ B}$）：
 1. 每次中断传送单位：$W_{\text{缓}} = 32\text{ bit} = 4\text{ B}$；

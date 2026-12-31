@@ -12,9 +12,9 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>样卷三</span>
-    <span>2021 秋六</span>
-    <span>2023 秋三/六.6</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷三</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋三/六.6</a></span>
   </dd>
 </dl>
 
@@ -286,9 +286,9 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>2023 秋三/六.6</span>
-    <span>2021 秋六</span>
-    <span>样卷三</span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋三/六.6</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六</a></span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷三</a></span>
   </dd>
 </dl>
 
@@ -330,7 +330,7 @@ TLB 只负责把**虚页号 `VPN` 映射为物理页框号 `PPN`**（完全不�
 :::
 
 ::: exam 真题实练 · 2023 秋三（9 分）：非页对齐数组的缺页计数 + 强弱符号越界段错误
-**题干（2023 卷三）**：分页 4 KB，单进程运行。`main.c` 中定义强符号 `float ar[0x100000] = { 1.0 };`（4 MB），`test.c` 中定义弱符号 `struct R { short n1, n2; } ar[1024][1024];`（也是 4 MB），`test()` 双重循环写满整个 `ar`（循环变量在寄存器中）。双重循环首条指令虚拟地址 `0x80491a1`，数组 `ar` 首址 `0x804c040`。
+**题干（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷三</a>）**：分页 4 KB，单进程运行。`main.c` 中定义强符号 `float ar[0x100000] = { 1.0 };`（4 MB），`test.c` 中定义弱符号 `struct R { short n1, n2; } ar[1024][1024];`（也是 4 MB），`test()` 双重循环写满整个 `ar`（循环变量在寄存器中）。双重循环首条指令虚拟地址 `0x80491a1`，数组 `ar` 首址 `0x804c040`。
 
 **第 1 问：执行该双重循环一共发生几次缺页异常？为什么？（5 分）**
 必须分**取指令**和**访问数据**两条线记账：

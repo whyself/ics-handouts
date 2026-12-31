@@ -8,7 +8,7 @@
     <span>教材 2.3、2.6.7</span>
     <span>第 2 章课件 P12–22、P31–41</span>
     <span>复习课件 P3、P5、P11</span>
-    <span>学长详讲 · 第 2 章</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 2 章</a></span>
   </dd>
 </dl>
 

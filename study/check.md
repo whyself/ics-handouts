@@ -12,7 +12,7 @@
 
 ## 最后检查一遍
 
-按 haolin 的易错点记录归纳。计算题在交卷前逐项检查。
+按 haolin 的[易错点记录](https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_2.pdf)归纳。计算题在交卷前逐项检查。
 
 1. 写的是 bit 还是 B，十六进制的负偏移是否先按字段位宽符号扩展？
 2. 问的是操作码首址还是重定位字段首址，PC 取的是哪一条？

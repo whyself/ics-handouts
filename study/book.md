@@ -28,11 +28,16 @@
 
 ## 材料怎样取舍
 
-[查看参考资料与阅读建议 →](/study/library)
+[查看参考资料与下载（含学长资料与往年卷原件链接） →](/study/library)
 
 - **老师的复习课件** 提供重点顺序。P2–11 看运算与指令，P12–21 看调用和数据布局，P22–28 看链接，P29–45 看 Cache 与地址转换，P46–51 看异常与 I/O。
 - **各章理论课** 负责补齐原理和图例。课程作业用于练算，优先做 3.7、4.21、5.11、6.13、7.4、8.4、9.13。这里的作业编号指章末题号。
-- **DongYaoZe 的三份材料** 分别用于补推导、核对习题、快速查漏。2023 秋的学长全解和样卷全解在同一份 PDF 里。两份解答的身份不同，样卷有官方参考答案，2023 秋参考的是空白原卷。
-- **haolin 的提纲和易错点** 用于检查类型、单位、有效位、重定位偏移。手写提纲适合对照 PC 相对寻址图。旧资料中的平台默认值要按当题假设调整。
+- **DongYaoZe 的三份材料** 分别用于补推导、核对习题、快速查漏。2023 秋的[学长全解](https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf)和[样卷全解](https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf)在同一份 PDF 里。两份解答的身份不同，样卷有官方参考答案，2023 秋参考的是空白原卷。
+- **haolin 的[提纲](https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_1.pdf)和[易错点](https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_2.pdf)** 用于检查类型、单位、有效位、重定位偏移。[手写提纲](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%B5%84%E6%96%99/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2%EF%BC%88%E6%89%8B%E5%86%99%E7%89%88%EF%BC%89.pdf)适合对照 PC 相对寻址图。旧资料中的平台默认值要按当题假设调整。
 - **PA 资料** 适合把读地址、ELF 装载和分页理解成动作。原站保留[装载模拟](/lectures/pa-2-2)和[表达式与调试](/lectures/pa-2-3)。理论主线按本地课件第 1–9 章组织，选学目录第 10–12 章没有列为独立考试章。历年卷涉及的性能、局部性、进程并发等已放到对应主题。
 
+## 原卷入口
+
+[官方样卷（含解）](https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf) · [2014 秋](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) · [2015 秋](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) · [2016 秋](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) · [2019 秋（红字答案）](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) · [2021 秋（有高亮标记）](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf) · [2023 秋（空白）](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf)
+
+以上原卷与学长资料链接指向公开仓库原件；课程教材、理论课件与作业参考答案仅留本机完整版。

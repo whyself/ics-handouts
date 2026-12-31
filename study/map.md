@@ -20,7 +20,7 @@
 
 ## 样卷的 100 分怎样串起来
 
-[查看样卷题干和分题练习](/study/sample)　·　原件含答案
+[查看样卷题干和分题练习](/study/sample)　·　[原件含答案](https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf)
 
 | 题号 | 分 | 先写在草稿纸上的东西 | 换条件时重算什么 |
 |---|---:|---|---|
@@ -45,9 +45,9 @@
 
 ## 第二遍按错因选题
 
-- 地址、字节、代码对不齐，做 2014 秋二、五、六 和 2016 秋一至五。先按位宽重算，再对照彩色或行间答案。
-- 能背公式却不会查表，做 2015 秋四至六 和 [2021 秋六](/study/paper21)。检查有效位、索引来源、末字节地址。
-- 能读懂单条指令却串不起程序，先做[样卷](/study/sample)，再只拿纸书做 2023 秋空白卷，最后看[逐步解答](/study/paper23)。
-- 简答漏机制，做 2019 秋五、九 和 2021 秋七。用“谁检测、查什么表、保存什么、由谁处理、从哪里继续”检查自己的答案。
+- 地址、字节、代码对不齐，做 [2014 秋二、五、六](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) 和 [2016 秋一至五](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf)。先按位宽重算，再对照彩色或行间答案。
+- 能背公式却不会查表，做 [2015 秋四至六](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) 和 [2021 秋六](/study/paper21)。检查有效位、索引来源、末字节地址。
+- 能读懂单条指令却串不起程序，先做[样卷](/study/sample)，再只拿纸书做 [2023 秋空白卷](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf)，最后看[逐步解答](/study/paper23)。
+- 简答漏机制，做 [2019 秋五、九](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf) 和 [2021 秋七](https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf)。用“谁检测、查什么表、保存什么、由谁处理、从哪里继续”检查自己的答案。
 
 原题和学长解答有时使用特定模型。尤其是早期 COMMON 符号合并、缺页次数、Cache 初态和异常号，先读题干，再读讲义中的条件说明。用[教材索引](/study/book)核对原理。

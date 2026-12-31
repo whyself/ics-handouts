@@ -5,12 +5,12 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>学长全解 第 16 章（P284–292）</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">学长全解 第 16 章（P284–292）</a></span>
     <span>配套教材</span>
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>官方样卷与答案（P1–4）</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷与答案（P1–4）</a></span>
   </dd>
 </dl>
 
@@ -28,16 +28,16 @@
 
 | 题号 | 考查核心模块 | 分值 | 对应讲义 | 原卷位置 |
 |---|---|---:|---|---|
-| 一 | 汇编读码与 C 语句对应 | 4 分 | [条件码与控制流](/study/flow) | 样卷 P2 |
-| 二 | Cache 地址划分与总容量位数 | 7 分 | [Cache 映射与命中率](/study/cache) | 样卷 P2 |
-| 三 | 寻址、取指/读数全链路与地址转换 | 25 分（+10 附加） | [分段、分页与 TLB](/study/vm)、[从取指到写回](/study/walk) | 样卷 P2 |
-| 四 | 结构体大小与边界对齐 | 4 分 | [数组、结构体与对齐](/study/layout) | 样卷 P2–3 |
-| 五 | PC 相对寻址、小端序与补码偏移 | 7 分 | [寄存器与寻址](/study/asm)、[二进制、补码与类型](/study/bits) | 样卷 P3 |
-| 六 | IA-32 函数栈帧绘制 | 6 分 | [函数调用与栈帧](/study/stack) | 样卷 P3 |
-| 七 | 虚拟地址、ELF 节/段与符号定义 | 10 分 | [ELF、符号与加载](/study/elf) | 样卷 P3 |
-| 八 | 局部数组传参改造与存储期区分 | 10 分 | [函数调用与栈帧](/study/stack)、[ELF、符号与加载](/study/elf) | 样卷 P3 |
-| 九 | Cache 组映射、冲突替换、栈帧范围与命中率 | 17 分 | [Cache 映射与命中率](/study/cache)、[函数调用与栈帧](/study/stack) | 样卷 P4 |
-| 十 | 陷入内核与 `fread` 系统调用全过程 | 10 分 | [文件与系统调用](/study/io)、[进程、异常与中断](/study/exception) | 样卷 P4 |
+| 一 | 汇编读码与 C 语句对应 | 4 分 | [条件码与控制流](/study/flow) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a> |
+| 二 | Cache 地址划分与总容量位数 | 7 分 | [Cache 映射与命中率](/study/cache) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a> |
+| 三 | 寻址、取指/读数全链路与地址转换 | 25 分（+10 附加） | [分段、分页与 TLB](/study/vm)、[从取指到写回](/study/walk) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a> |
+| 四 | 结构体大小与边界对齐 | 4 分 | [数组、结构体与对齐](/study/layout) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2–3</a> |
+| 五 | PC 相对寻址、小端序与补码偏移 | 7 分 | [寄存器与寻址](/study/asm)、[二进制、补码与类型](/study/bits) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a> |
+| 六 | IA-32 函数栈帧绘制 | 6 分 | [函数调用与栈帧](/study/stack) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a> |
+| 七 | 虚拟地址、ELF 节/段与符号定义 | 10 分 | [ELF、符号与加载](/study/elf) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a> |
+| 八 | 局部数组传参改造与存储期区分 | 10 分 | [函数调用与栈帧](/study/stack)、[ELF、符号与加载](/study/elf) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a> |
+| 九 | Cache 组映射、冲突替换、栈帧范围与命中率 | 17 分 | [Cache 映射与命中率](/study/cache)、[函数调用与栈帧](/study/stack) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a> |
+| 十 | 陷入内核与 `fread` 系统调用全过程 | 10 分 | [文件与系统调用](/study/io)、[进程、异常与中断](/study/exception) | <a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a> |
 
 ---
 
@@ -151,7 +151,7 @@ void sort()
 
 ## 一、指令功能与源码对应（4 分）
 
-> **原题**（样卷 P2）：第 7~13 行指令实现什么功能？对应 `sort.c` 中哪条语句？第 40~41 行指令实现什么功能？（4 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：第 7~13 行指令实现什么功能？对应 `sort.c` 中哪条语句？第 40~41 行指令实现什么功能？（4 分）
 
 ::: details 展开逐步解答（4 分）
 **参考结论与分值**
@@ -181,7 +181,7 @@ void sort()
 
 ## 二、Cache 地址划分与总容量（7 分）
 
-> **原题**（样卷 P2）：访问 Cache 时主存地址应如何划分？代码 Cache 的总容量为多少位？（7 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：访问 Cache 时主存地址应如何划分？代码 Cache 的总容量为多少位？（7 分）
 
 ::: details 展开逐步解答（7 分）
 **1. 主存地址划分（3 分）**
@@ -218,7 +218,7 @@ void sort()
 
 ## 三、第 18 行指令的寻址、取指判断与完整执行过程（25 分 + 10 分附加）
 
-> **原题**（样卷 P2）：第 18 行指令的源操作数采用什么寻址方式？第一次执行该指令时，源操作数的有效地址为多少？读取该指令过程中是否发生 TLB 缺失和缺页？为什么？读取该指令过程中是否发生 Cache 缺失？为什么？用 300 字左右简述该指令的执行过程。（25 分，若能结合题目中给出的具体例子清楚描述 IA-32/Linux 中的地址转换过程，则额外加 10 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：第 18 行指令的源操作数采用什么寻址方式？第一次执行该指令时，源操作数的有效地址为多少？读取该指令过程中是否发生 TLB 缺失和缺页？为什么？读取该指令过程中是否发生 Cache 缺失？为什么？用 300 字左右简述该指令的执行过程。（25 分，若能结合题目中给出的具体例子清楚描述 IA-32/Linux 中的地址转换过程，则额外加 10 分）
 
 ::: details 展开逐步解答（25 分 + 10 分附加）
 先抄出第 17~18 行反汇编方便核对地址边界：
@@ -266,7 +266,7 @@ void sort()
 
 ## 四、结构体长度与对齐（4 分）
 
-> **原题**（样卷 P2–3）：从反汇编代码中的哪条指令可看出 `INDEX` 的长度？`sizeof(INDEX)` 为多少？编译器如何确定 `INDEX` 所占字节数？（4 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2–3</a>）：从反汇编代码中的哪条指令可看出 `INDEX` 的长度？`sizeof(INDEX)` 为多少？编译器如何确定 `INDEX` 所占字节数？（4 分）
 
 ::: details 展开逐步解答（4 分）
 **1. 从哪条指令看出 & `sizeof(INDEX)`（2 分）**
@@ -292,7 +292,7 @@ typedef struct index {
 
 ## 五、转移寻址、大小端与补码偏移（7 分）
 
-> **原题**（样卷 P3）：43 行的 `jg` 指令采用的是什么寻址方式？为什么？从这条指令可以看出 IA-32 采用的是小端还是大端方式？为什么？该指令中偏移量的真值为多少？（7 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：43 行的 `jg` 指令采用的是什么寻址方式？为什么？从这条指令可以看出 IA-32 采用的是小端还是大端方式？为什么？该指令中偏移量的真值为多少？（7 分）
 
 ::: details 展开逐步解答（7 分）
 摘出第 43~44 行反汇编：
@@ -323,7 +323,7 @@ typedef struct index {
 
 ## 六、绘制 `sort` 函数栈帧（6 分）
 
-> **原题**（样卷 P3）：根据反汇编结果画出 `sort` 函数（过程）的栈帧，要求分别用 `EBP` 和 `ESP` 标示出 `sort` 函数的栈帧底部和顶部，并标出 `i`、`swapped` 和 `temp` 中各个成员变量的位置。（6 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：根据反汇编结果画出 `sort` 函数（过程）的栈帧，要求分别用 `EBP` 和 `ESP` 标示出 `sort` 函数的栈帧底部和顶部，并标出 `i`、`swapped` 和 `temp` 中各个成员变量的位置。（6 分）
 
 ::: details 展开逐步解答（6 分）
 **定位每个局部变量的依据**
@@ -360,7 +360,7 @@ typedef struct index {
 
 ## 七、虚拟地址、ELF 节/段与符号归属（10 分）
 
-> **原题**（样卷 P3）：数组 `rec_idx` 和常量 `rec_num` 的起始虚拟地址分别是多少？数组名 `rec_idx` 和常量名 `rec_num` 分别在 `main.o` 中的哪个节（section）中定义？可执行文件 `bubsort` 只读代码段的起始地址是多少？可读可写数据段的起始地址可能是多少？`main.c` 和 `sort.c` 中各定义了哪几个符号？这些符号分别属于 `bubsort` 的哪个段？（10 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：数组 `rec_idx` 和常量 `rec_num` 的起始虚拟地址分别是多少？数组名 `rec_idx` 和常量名 `rec_num` 分别在 `main.o` 中的哪个节（section）中定义？可执行文件 `bubsort` 只读代码段的起始地址是多少？可读可写数据段的起始地址可能是多少？`main.c` 和 `sort.c` 中各定义了哪几个符号？这些符号分别属于 `bubsort` 的哪个段？（10 分）
 
 ::: details 展开逐步解答（10 分）
 逐问拆解（共 5 问，每问 2 分）：
@@ -393,7 +393,7 @@ typedef struct index {
 
 ## 八、改为局部数组后的传参、指令改造与存储位置（10 分）
 
-> **原题**（样卷 P3）：若数组 `rec_idx` 定义为 `main` 函数内部的局部变量，则应如何调用 `sort` 函数（写出 `sort` 函数原型声明即可）？与题干中 `main.c` 的做法相比，程序包含的指令条数会增加还是减少？为什么？在被调用过程 `sort` 中，如何获得数组 `rec_idx` 的首地址，相应地，`804854c` 处的指令如何变化（写出两条汇编指令即可）？在 `rec_idx` 被定义为非静态局部数组（即 `INDEX rec_idx[256];`）和静态局部数组（即 `static INDEX rec_idx[256];`）的情况下，`rec_idx` 分别存放在进程虚存空间中的何处？（10 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：若数组 `rec_idx` 定义为 `main` 函数内部的局部变量，则应如何调用 `sort` 函数（写出 `sort` 函数原型声明即可）？与题干中 `main.c` 的做法相比，程序包含的指令条数会增加还是减少？为什么？在被调用过程 `sort` 中，如何获得数组 `rec_idx` 的首地址，相应地，`804854c` 处的指令如何变化（写出两条汇编指令即可）？在 `rec_idx` 被定义为非静态局部数组（即 `INDEX rec_idx[256];`）和静态局部数组（即 `static INDEX rec_idx[256];`）的情况下，`rec_idx` 分别存放在进程虚存空间中的何处？（10 分）
 
 ::: details 展开逐步解答（10 分）
 **1. `sort` 函数原型声明（2 分）**
@@ -424,7 +424,7 @@ movzbl (%ecx,%eax,8), %edx      # 替换原 804854c 处指令，改为“基址+
 
 ## 九、数据 Cache 映射、冲突分析、栈帧范围与命中率（17 分）
 
-> **原题**（样卷 P4）：执行第 40 行指令时，源操作数所在主存块映射到数据 Cache 哪一组？`rec_idx` 数组共占多少字节？`rec_idx` 所在主存块被映射到数据 Cache 的哪些组中？假定从 `main` 跳转到 `sort` 第一条指令（但尚未执行该指令）时 `R[esp]=0xbffa003c`，则 `sort` 栈帧所在的虚拟地址范围是什么？执行 `sort` 函数过程中，对 `sort` 的局部变量的访问是否发生 Cache 缺失？为什么？第 40 行指令源操作数所在主存块会不会被 `rec_idx` 所在主存块替换出来？假定 `rec_idx` 数组各元素已经按升序排好序，则执行 `sort` 函数过程中，`rec_idx` 数组的 Cache 访问命中率为多少？（17 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a>）：执行第 40 行指令时，源操作数所在主存块映射到数据 Cache 哪一组？`rec_idx` 数组共占多少字节？`rec_idx` 所在主存块被映射到数据 Cache 的哪些组中？假定从 `main` 跳转到 `sort` 第一条指令（但尚未执行该指令）时 `R[esp]=0xbffa003c`，则 `sort` 栈帧所在的虚拟地址范围是什么？执行 `sort` 函数过程中，对 `sort` 的局部变量的访问是否发生 Cache 缺失？为什么？第 40 行指令源操作数所在主存块会不会被 `rec_idx` 所在主存块替换出来？假定 `rec_idx` 数组各元素已经按升序排好序，则执行 `sort` 函数过程中，`rec_idx` 数组的 Cache 访问命中率为多少？（17 分）
 
 ::: details 展开逐步解答（17 分）
 先回顾第二题得出的地址划分（32 位地址）：
@@ -475,7 +475,7 @@ movzbl (%ecx,%eax,8), %edx      # 替换原 804854c 处指令，改为“基址+
 
 ## 十、陷入内核与 `fread` 实现全过程（10 分）
 
-> **原题**（样卷 P4）：在执行 `bubsort` 程序过程中，是否会陷入内核执行？计算机系统如何实现 `fread` 函数的功能（要求从调用 `fread` 库函数开始简要说明，包括对应哪个系统调用、如何从用户态陷入内核态、内核的大致处理过程等。200 字左右）？（10 分）
+> **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a>）：在执行 `bubsort` 程序过程中，是否会陷入内核执行？计算机系统如何实现 `fread` 函数的功能（要求从调用 `fread` 库函数开始简要说明，包括对应哪个系统调用、如何从用户态陷入内核态、内核的大致处理过程等。200 字左右）？（10 分）
 
 ::: details 展开逐步解答（10 分）
 **1. 是否会陷入内核执行（1 分）**

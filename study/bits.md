@@ -8,7 +8,7 @@
     <span>教材 2.1–2.2、2.4–2.6（除 2.6.7）</span>
     <span>第 2 章课件 P4–11、P23–30</span>
     <span>复习课件 P2、P4、P9–10</span>
-    <span>学长详讲 · 第 2 章</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 2 章</a></span>
   </dd>
 </dl>
 
@@ -20,7 +20,7 @@
   'ASCII、汉字编码与大小端存储',
 ]" />
 
-复习提纲第 2 条和 第 2 章课件 P5 一开篇就抛出一道灵魂拷问：“机器数 `01110011` 的值是多少？”标准答案只有三个字——**不知道**。
+<a href="https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_1.pdf" target="_blank" rel="noopener">复习提纲第 2 条</a>和 第 2 章课件 P5 一开篇就抛出一道灵魂拷问：“机器数 `01110011` 的值是多少？”标准答案只有三个字——**不知道**。
 
 ::: def 数值数据表示的三要素 @P5
 依据教材 2.1 与第 2 章课件，要确定一串二进制机器数代表什么数值，必须先明确以下三个前提：

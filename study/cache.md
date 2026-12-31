@@ -12,13 +12,13 @@
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>样卷二/九</span>
-    <span>2014 秋八</span>
-    <span>2015 秋四/五</span>
-    <span>2016 秋十</span>
-    <span>2019 秋八</span>
-    <span>2021 秋六</span>
-    <span>2023 秋四</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷二/九</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 秋八</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋四/五</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 秋十</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋八</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋四</a></span>
   </dd>
 </dl>
 
@@ -93,7 +93,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 3. 命中后，根据 `Offset` 从该行数据区取出对应字节（多字节读取再结合小端/大端拼装）。若组内没有任何一行同时满足上述两条，则判定 **Cache 缺失（Miss）**。
 
 ::: exam 真题实练 · 2015 秋四（10 分）：`Valid = 0` 易错点
-**题目（2015 卷四）**：按字节编址，物理地址 12 位，4 路组相联 Cache，共 32 行，块大小 2 B。给定 Cache 状态表（下表节选涉及的三组），求地址划分并查出 `0x7D7`、`0x01A`、`0x3DD` 的访问结果。
+**题目（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 卷四</a>）**：按字节编址，物理地址 12 位，4 路组相联 Cache，共 32 行，块大小 2 B。给定 Cache 状态表（下表节选涉及的三组），求地址划分并查出 `0x7D7`、`0x01A`、`0x3DD` 的访问结果。
 
 | 组号 (Index) | 路 0 (Tag / V / B0 / B1) | 路 1 (Tag / V / B0 / B1) | 路 2 (Tag / V / B0 / B1) | 路 3 (Tag / V / B0 / B1) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -131,8 +131,8 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>样卷二</span>
-    <span>2016 秋十</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷二</a></span>
+    <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 秋十</a></span>
   </dd>
 </dl>
 
@@ -278,7 +278,7 @@ $$\text{首块号} = \lfloor A_{\text{start}} / B \rfloor, \qquad \text{末块�
 :::
 
 ::: exam 真题实练 · 2014 秋八（10 分）与样卷九（17 分）
-**例 A（2014 卷八）**：32 位物理地址，数据 Cache 为 `32 KB`、4 路组相联、块大小 `64 B`。`int a[100]` 初始在主存不在 Cache，首地址 `0x406dc`，循环按序读完 `a[0]..a[99]`。求映射到的组号与命中率。
+**例 A（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 卷八</a>）**：32 位物理地址，数据 Cache 为 `32 KB`、4 路组相联、块大小 `64 B`。`int a[100]` 初始在主存不在 Cache，首地址 `0x406dc`，循环按序读完 `a[0]..a[99]`。求映射到的组号与命中率。
 1. **地址划分**：总行数 $32\text{KB}/64\text{B} = 512$，组数 $S = 512/4 = 128 = 2^7$ $\Rightarrow$ `Tag = 19` 位，`CI = 7` 位（`bit 12..6`），`CO = 6` 位（`bit 5..0`）。
 2. **首尾地址与组号**：
    - 共 100 个 `int`（400 B），首元素 `a[0]` 地址 `0x406dc`；末元素 `a[99]` 首地址 `0x406dc + 99×4 = 0x406dc + 0x18c = 0x40868`（末字节 `0x4086b`，与 `0x40868` 同块）。
@@ -288,7 +288,7 @@ $$\text{首块号} = \lfloor A_{\text{start}} / B \rfloor, \qquad \text{末块�
    - 映射到 **第 27、28、29、30、31、32、33 组**，共 $33 - 27 + 1 = \mathbf{7}$ **个主存块**（虽然 $400/64 = 6.25$，若对齐也占 7 块；这里首尾均未对齐，直接靠首末块号相减最稳妥）。
 3. **命中率**：7 个块远小于 128 组且无冲突，每块仅首次访问冷缺失 $\Rightarrow$ 缺失 7 次，总访问 100 次，命中率 $= (100 - 7)/100 = \mathbf{93\%}$。
 
-**例 B（样卷九）**：32 位地址，数据 Cache `8 KB`、2 路组相联、LRU、直写、`64 B` 块（`128 行 / 64 组`，`Tag=20, CI=6, CO=6`）。关键地址：`rec_num` 在 `0x8048680`；`INDEX rec_idx[256]`（每项 8 B，共 2048 B）首址 `0x804a060`；进 `sort` 前（`call` 已将返回地址压至 `0xbffa003c`）`R[esp] = 0xbffa003c`。
+**例 B（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷九</a>）**：32 位地址，数据 Cache `8 KB`、2 路组相联、LRU、直写、`64 B` 块（`128 行 / 64 组`，`Tag=20, CI=6, CO=6`）。关键地址：`rec_num` 在 `0x8048680`；`INDEX rec_idx[256]`（每项 8 B，共 2048 B）首址 `0x804a060`；进 `sort` 前（`call` 已将返回地址压至 `0xbffa003c`）`R[esp] = 0xbffa003c`。
 1. **`rec_num`（`0x8048680`）映射到哪一组？**
    低 12 位 `0x680` $= \texttt{0110 10 | 00 0000}_2$ $\Rightarrow$ 组号 `011010₂` = **第 26 组**。
 2. **`rec_idx` 映射到哪些组？**
@@ -310,7 +310,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 物理地址相差 $S \times B$（即 $S$ 个主存块）的整数倍的两个字节，**必定映射到同一个 Cache 组**。一旦内层循环的访问步长恰好撞上 $S \times B$ 的整数倍，而且活跃冲突块数超过路数 $E$，就会爆发灾难性的**组冲突抖动（Thrashing）**。
 
 ::: exam 真题实练 · 2023 秋四（13 分）：行优先 3.125% vs 列优先 50% 抖动
-**题干（2023 卷四）**：数据 Cache 数据区 `16 KB`、**8 路组相联**、LRU、**Write Back + Write Allocate**、块大小 `64 B`，初始为空。`struct R { short n1, n2; } ar[1024][1024];`（每元素 4 B，整行 $1024 \times 4 = 4096\text{ B}$，总计 4 MB）连续存放在物理主存且首址块对齐。循环体依次写 `ar[i][j].n1 = j;` 与 `ar[i][j].n2 = i | 0xc000;`（`i, j` 在寄存器中）。
+**题干（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 卷四</a>）**：数据 Cache 数据区 `16 KB`、**8 路组相联**、LRU、**Write Back + Write Allocate**、块大小 `64 B`，初始为空。`struct R { short n1, n2; } ar[1024][1024];`（每元素 4 B，整行 $1024 \times 4 = 4096\text{ B}$，总计 4 MB）连续存放在物理主存且首址块对齐。循环体依次写 `ar[i][j].n1 = j;` 与 `ar[i][j].n2 = i | 0xc000;`（`i, j` 在寄存器中）。
 
 1. **基本参数（3 分）**：
    - 总行数 $L = 16\text{KB} / 64\text{B} = \mathbf{256}$ 行；
@@ -333,7 +333,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 :::
 
 ::: warn 反直觉防坑警示：遇到列优先，千万别凭直觉直接写“缺失率 100%”。（2015 秋五）
-来看 **2015 秋五**：直接映射 Cache `32 KB`、块大小 `32 B`（1024 组，每块 8 个 `int`），`src` 从地址 0 存放、`dest` 紧随其后，循环计算 `sum += src[i][j] + dest[ROWS-1-i][j]`。
+来看 **<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋五</a>**：直接映射 Cache `32 KB`、块大小 `32 B`（1024 组，每块 8 个 `int`），`src` 从地址 0 存放、`dest` 紧随其后，循环计算 `sum += src[i][j] + dest[ROWS-1-i][j]`。
 - **(1) `ROWS=64, COLS=64`（行优先）**：`src` 占 16 KB（组 0–511），`dest` 占 16 KB（组 512–1023），零冲突 $\Rightarrow$ 缺失率 $1/8 = \mathbf{12.5\%}$。
 - **(2) `ROWS=128, COLS=64`（行优先）**：`src` 占 32 KB、`dest` 也占 32 KB，按常理感觉两个矩阵一样大、全重叠要冲突？错。注意下标是**反向行 `127 - i`**。同一步 `src[i][j]` 组号为 $8i + \lfloor j/8 \rfloor$，`dest[127-i][j]` 组号为 $8(127-i) + \lfloor j/8 \rfloor$。令两者相等得 $2i = 127$ **无整数解**。同行访问的两个块永远错开，每个元素只读一次不回头，缺失率依然是 **$12.5\%$**。
 - **(3) `ROWS=64, COLS=96`（改为列优先）**：每行 $96 \times 4 = 384\text{ B} = 12$ 块，每列只有 64 行（`src` 64 块 + `dest` 64 块 = 128 块 = 4 KB $\ll$ 32 KB Cache）。检验模 1024 同余：
@@ -358,7 +358,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 掌握这条黄金捷径后，2016 秋十和 2019 秋八两道 20+ 分大题立刻变得透明清晰：
 
 ::: exam 真题实练 · 2016 秋十（20 分）与 2019 秋八（24 分）双题对比
-**例 A（2016 卷十）**：页大小 4 KB，代码 Cache `32 KB`、8 路、64 B 块（`64 组`，单路 4 KB $\Rightarrow$ 虚址低 12 位的高 6 位即组号）。函数 `i_max` 代码地址 `0x804844b ~ 0x8048484`，调用者 `main` 中 `call i_max` 在 `0x80484b4` 附近。
+**例 A（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 卷十</a>）**：页大小 4 KB，代码 Cache `32 KB`、8 路、64 B 块（`64 组`，单路 4 KB $\Rightarrow$ 虚址低 12 位的高 6 位即组号）。函数 `i_max` 代码地址 `0x804844b ~ 0x8048484`，调用者 `main` 中 `call i_max` 在 `0x80484b4` 附近。
 1. **看分界点**：64 B 块以 `0x40`（64）为界。
    - `0x804844b ~ 0x804847f`：低 12 位 `0x44b ~ 0x47f` $= \texttt{0100 01 | xxxxxx}_2$ $\Rightarrow$ 全部落入 **第 17 组（`010001₂`）**；
    - `0x8048480 ~ 0x8048484`：低 12 位 `0x480 ~ 0x484` $= \texttt{0100 10 | xxxxxx}_2$ $\Rightarrow$ 全部落入 **第 18 组（`010010₂`）**。
@@ -368,7 +368,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
    - 再看前半段（组 17，`0x804844b..0x804847f`）：如果此前未执行过同块其他代码，第一条指令发生 **1 次**冷缺失；若之前恰好执行过同块其他代码则 **0 次**缺失。
    - **结论**：可能发生 **0 次或 1 次**代码 Cache 缺失。
 
-**例 B（2019 卷八）**：页大小 4 KB，代码 Cache `16 KB`、4 路、64 B 块（`64 组`，单路 4 KB）。反汇编：`fun` 在 `0x804841d ~ 0x804843b`；紧接着 `main` 入口 `push %ebp` 就在 **`0x804843c`**。循环体中 `j=0` 时控制流为 `0x804843c..0x804844e` $\to$ `jmp` 跳到 `0x8048478..0x804847e` $\to$ `jle` 跳回 `0x804844f..0x804845a`（`call fun`）；之后 `call printf@plt`；下一轮 `j=1` 再次调用 `fun`。
+**例 B（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 卷八</a>）**：页大小 4 KB，代码 Cache `16 KB`、4 路、64 B 块（`64 组`，单路 4 KB）。反汇编：`fun` 在 `0x804841d ~ 0x804843b`；紧接着 `main` 入口 `push %ebp` 就在 **`0x804843c`**。循环体中 `j=0` 时控制流为 `0x804843c..0x804844e` $\to$ `jmp` 跳到 `0x8048478..0x804847e` $\to$ `jle` 跳回 `0x804844f..0x804845a`（`call fun`）；之后 `call printf@plt`；下一轮 `j=1` 再次调用 `fun`。
 1. **`fun` 在同一页、同一块吗？映射到哪一组？**
    `0x804841d ~ 0x804843b` 高 20 位全是 `0x80484`（同一页）；低 12 位 `0x41d = 0100 00 | 011101₂`、`0x43b = 0100 00 | 111011₂`，高 6 位全是 `010000₂` = **第 16 组** $\Rightarrow$ **同一页、同一主存块，映射到第 16 组**。
 2. **`j = 0` 调用 `fun(0)` 时会不会发生代码 Cache 缺失？**
@@ -379,7 +379,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 
 ### 5.4 题型四：多路组相联 + LRU 栈帧保活分析（2021 秋六(3)(4)）
 
-最后来看一个非常巧妙的新变式——**2021 秋六(3)(4)**，把结构体对齐、Cache 组号和 **LRU 保活**揉成一题：
+最后来看一个非常巧妙的新变式——**<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六(3)(4)</a>**，把结构体对齐、Cache 组号和 **LRU 保活**揉成一题：
 
 ::: ex 经典推导 · 2021 秋六(3)(4)：栈块撞上 4 个数组块，LRU 下竟然 0 缺失？
 **题干参数**：数据 Cache `4 KB`、**4 路组相联**、LRU、Write Back + Write Allocate、块大小 `64 B`。

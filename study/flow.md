@@ -9,7 +9,7 @@
     <span>第 3 章课件 P63–75</span>
     <span>第 4 章课件 P40–49</span>
     <span>复习课件 P17–19</span>
-    <span>学长详讲 · 第 3 章</span>
+    <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 3 章</a></span>
   </dd>
 </dl>
 
@@ -103,7 +103,7 @@ x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用
   </dd>
   <dt>真题</dt>
   <dd>
-    <span>官方样卷五</span>
+    <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷五</a></span>
   </dd>
 </dl>
 
