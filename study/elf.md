@@ -2,6 +2,23 @@
 
 <FirstPass />
 
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.1–5.3、5.7</span>
+    <span>第 5 章课件 P4–59、99–103</span>
+    <span>复习课件 P22–26</span>
+    <span>第 5 章作业答案</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>官方样卷七/八</span>
+    <span>2014 秋九/十一</span>
+    <span>2016 秋七/八</span>
+    <span>2023 秋一.1/二.1/六.4</span>
+  </dd>
+</dl>
+
 <div class="chips">
   <span class="chip">GCC 四阶段转换</span>
   <span class="chip">三种 ELF 与双视图</span>
@@ -11,15 +28,25 @@
   <span class="chip">静态库 E/U/D 扫描顺序</span>
 </div>
 
-> **配套资料**：教材 5.1–5.3、5.7 · 第 5 章课件 P4–59、99–103 · 复习课 P22–26 · 第 5 章作业答案 · 真题对照：官方样卷七/八、2014 秋九/十一、2016 秋七/八、2023 秋一.1/二.1/六.4
-
 一个真实的 C 程序通常拆成多个源文件（如 `main.c`、`sort.c`、`test.c`）外加标准库（`printf`、`fread`）。编译器每次只看一个 `.c` 文件——当 `main.c` 调用 `sort()` 时，编译器既不知道 `sort` 的代码最终会落在内存哪个地址，也不知道它究竟定义在哪个文件里。把一堆彼此独立的 `.o` 目标文件拼装成一个能让操作系统直接装载运行的可执行文件，正是**链接（Linking）**与 **ELF 目标文件格式**的核心使命。
 
 ---
 
 ## 一、从源程序到可执行文件：四道工序
 
-> 对应 教材 5.1 · 第 5 章课件 P4–13 · 复习课 P23、P25 · 真题：2023 秋一.1、2014 秋十一
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.1</span>
+    <span>第 5 章课件 P4–13</span>
+    <span>复习课件 P23、P25</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>2023 秋一.1</span>
+    <span>2014 秋十一</span>
+  </dd>
+</dl>
 
 在 IA-32/Linux 平台上执行 `gcc -m32 -o test main.c test.c`，GCC 编译驱动程序会按顺序调用四个独立工具（2023 秋一.1 满分 4 步）：
 
@@ -40,7 +67,13 @@
 
 ## 二、三种 ELF 目标文件与“双视图”结构
 
-> 对应 教材 5.2.1–5.2.3 · 第 5 章课件 P14–26
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.2.1–5.2.3</span>
+    <span>第 5 章课件 P14–26</span>
+  </dd>
+</dl>
 
 Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作为统一的目标文件格式（Windows 对应 PE 格式，二者皆源于 COFF）。ELF 统管三类二进制目标文件：
 
@@ -77,7 +110,14 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 ## 三、进程虚拟地址空间映像与程序加载
 
-> 对应 教材 5.2.4、5.7 · 第 5 章课件 P27–30、99–100 · 复习课 P24
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.2.4、5.7</span>
+    <span>第 5 章课件 P27–30、99–100</span>
+    <span>复习课件 P24</span>
+  </dd>
+</dl>
 
 ### 1. IA-32/Linux 进程的 4 GB 虚拟地址空间映像
 
@@ -129,7 +169,14 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 <StageBench topic="elf" />
 
-> 对应 教材 5.3.1–5.3.2 · 第 5 章课件 P33–49 · 复习课 P26
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.3.1–5.3.2</span>
+    <span>第 5 章课件 P33–49</span>
+    <span>复习课件 P26</span>
+  </dd>
+</dl>
 
 ### 1. 符号的三大分类与“进不进 `.symtab`”判断秘诀
 
@@ -200,7 +247,14 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ## 五、静态库（`.a`）与命令行链接顺序算法
 
-> 对应 教材 5.3.3 · 第 5 章课件 P51–59 · 习题：第 5 章习题 9
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.3.3</span>
+    <span>第 5 章课件 P51–59</span>
+    <span>第 5 章习题 9</span>
+  </dd>
+</dl>
 
 把一组相关 `.o` 文件用归档器 `ar rcs mylib.a myproc1.o myproc2.o` 打包，就得到**静态库（Archive，`.a`）**。标准 C 库 `libc.a` 是默认静态库，GCC 链接时会自动附在命令行最末端。
 

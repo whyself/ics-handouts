@@ -2,7 +2,17 @@
 
 <div class="lec-kicker">真题深练　·　官方样卷（bubsort）　·　全卷 100 分（另含 10 分附加）</div>
 
-官方样卷原卷与答案（P1–4）　·　学长全解 · 第 16 章（P284–292）　·　配套教材
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>学长全解 第 16 章（P284–292）</span>
+    <span>配套教材</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>官方样卷与答案（P1–4）</span>
+  </dd>
+</dl>
 
 <PaperPad id="sample" />
 

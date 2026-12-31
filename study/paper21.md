@@ -2,7 +2,16 @@
 
 <div class="lec-kicker">真题深练　·　2021 秋（2020 级，非官方自拟详解）　·　附 2014 / 2015 / 2016 / 2019 分题选练</div>
 
-2021 秋原卷扫描件（P1–4）　·　2019 秋原卷　·　2016 秋原卷　·　2015 秋原卷　·　2014 秋原卷
+<dl class="sources chapter-sources">
+  <dt>真题</dt>
+  <dd>
+    <span>2021 秋原卷扫描件（P1–4）</span>
+    <span>2019 秋原卷</span>
+    <span>2016 秋原卷</span>
+    <span>2015 秋原卷</span>
+    <span>2014 秋原卷</span>
+  </dd>
+</dl>
 
 <PaperPad id="paper21" />
 

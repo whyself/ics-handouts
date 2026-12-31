@@ -2,9 +2,15 @@
 
 <FirstPass />
 
-<div class="lec-kicker">模块 1 · 基础导论 · C 语言入门、编译转换、存储程序与 ISA/ABI</div>
-
-> **参考资料**：教材 1.1–1.3 · 第 1 章课件 P35–40、P45–59 · 复习课件 P23 · 学长详讲 · 第 1 章
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 1.1–1.3</span>
+    <span>第 1 章课件 P35–40、P45–59</span>
+    <span>复习课件 P23</span>
+    <span>学长详讲 · 第 1 章</span>
+  </dd>
+</dl>
 
 <Chips :items="[
   'C 变量、数组、指针与结构体',
@@ -20,7 +26,16 @@
 
 ## 一、零基础读懂 C 源码里的关键记号
 
-> 对应 第 1 章课件 P5–16（系统思维案例） · 官方样卷代码
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>第 1 章课件 P5–16（系统思维案例）</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>官方样卷代码</span>
+  </dd>
+</dl>
 
 第一次翻开 ICS 的官方样卷，不必被满屏反汇编吓住，先盯住 `sort.c` 里最核心的一句话：
 
@@ -86,7 +101,14 @@ const int rec_num = 256;
 
 <StageBench topic="start" />
 
-> 对应 教材 1.2.1–1.2.3 · 第 1 章课件 P42–50 · 复习课件 P23
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 1.2.1–1.2.3</span>
+    <span>第 1 章课件 P42–50</span>
+    <span>复习课件 P23</span>
+  </dd>
+</dl>
 
 ### 2.1 三代语言与两种翻译方式
 
@@ -142,7 +164,13 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ## 三、存储程序思想与 CPU 如何执行指令
 
-> 对应 教材 1.1.1–1.1.3 · 第 1 章课件 P34–40
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 1.1.1–1.1.3</span>
+    <span>第 1 章课件 P34–40</span>
+  </dd>
+</dl>
 
 ### 3.1 冯·诺依曼结构的四大核心思想
 
@@ -207,7 +235,15 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ## 四、计算机系统的层次结构：ISA、微结构与 ABI
 
-> 对应 教材 1.3.1–1.3.3 · 教材 3.1.2–3.1.3 · 第 1 章课件 P54–59 · haolin 提纲第 4 条
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 1.3.1–1.3.3</span>
+    <span>教材 3.1.2–3.1.3</span>
+    <span>第 1 章课件 P54–59</span>
+    <span>haolin 提纲第 4 条</span>
+  </dd>
+</dl>
 
 现代计算机靠“分层抽象”管理复杂度：每一层向上提供简洁接口，向下隐藏实现细节。
 

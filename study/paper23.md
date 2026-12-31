@@ -2,7 +2,17 @@
 
 <div class="lec-kicker">真题深练　·　2023 秋（2022 级，2024 年 1 月考）　·　全卷 100 分（含第 2 页未编号栈帧题）</div>
 
-2023 秋空白原卷（P1–7）　·　学长全解 · 第 15 章（PDF 物理页 P267–283）　·　配套教材
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>学长全解 第 15 章（P267–283）</span>
+    <span>配套教材</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>2023 秋空白原卷（P1–7）</span>
+  </dd>
+</dl>
 
 <PaperPad id="paper23" />
 

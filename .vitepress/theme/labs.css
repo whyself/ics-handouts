@@ -41,3 +41,48 @@
 .vp-doc .custom-block{min-width:0}
 
 @media(max-width:767px){.VPDoc .content-container{overflow-x:clip}.vp-doc div[class*="language-"]{margin-inline:0!important;border-radius:6px}}
+.vp-doc dl.sources {
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  gap:5px 14px;
+  margin:12px 0 18px;
+  padding-left:12px;
+  border-left:2px solid var(--line);
+  color:var(--ink-2);
+  font-size:13px;
+  line-height:1.8;
+}
+.vp-doc dl.chapter-sources { margin:18px 0; font-size:14px }
+.vp-doc .sources dt { font-weight:650; color:var(--accent); margin:0 }
+.vp-doc .sources dd {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:2px 0;
+  margin:0;
+  padding:0;
+  min-width:0;
+}
+.vp-doc .sources dd > span {
+  display:inline-block;
+  margin-right:14px;
+  max-width:100%;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.vp-doc .sources dd > span:last-child { margin-right:0 }
+.vp-doc .sources dd > span:not(:last-child) { position:relative }
+.vp-doc .sources dd > span:not(:last-child)::after {
+  content:"";
+  display:inline-block;
+  position:absolute;
+  top:.62em;
+  bottom:.62em;
+  right:-7px;
+  border-right:1px solid var(--line);
+}
+.vp-doc .sources a { color:inherit; font-weight:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--ink-3) }
+.vp-doc .sources a:hover { color:var(--accent) }
+@media (max-width:600px) {
+  .vp-doc dl.sources { font-size:13px; gap:6px 10px; padding-left:9px }
+}

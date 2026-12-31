@@ -2,9 +2,16 @@
 
 <FirstPass />
 
-<div class="lec-kicker">模块 2 · 控制流与条件码 · EFLAGS 标志、条件转移、PC 相对偏移与分支/循环/switch 还原</div>
-
-> **参考资料**：教材 3.3.4、4.2 · 第 3 章课件 P63–75 · 第 4 章课件 P40–49 · 复习课件 P17–19 · 学长详讲 · 第 3 章
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 3.3.4、4.2</span>
+    <span>第 3 章课件 P63–75</span>
+    <span>第 4 章课件 P40–49</span>
+    <span>复习课件 P17–19</span>
+    <span>学长详讲 · 第 3 章</span>
+  </dd>
+</dl>
 
 <Chips :items="[
   'cmp / test 与四大条件标志',
@@ -20,7 +27,13 @@
 
 ## 一、比较、测试与条件码（EFLAGS）
 
-> 对应 教材 3.3.4 · 第 3 章课件 P65–75
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 3.3.4</span>
+    <span>第 3 章课件 P65–75</span>
+  </dd>
+</dl>
 
 ### 1.1 谁设置标志，谁不改标志？
 
@@ -82,7 +95,17 @@ x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用
 
 ## 二、PC 相对寻址与跳转偏移量计算
 
-> 对应 教材 3.3.4 · 教材作业 3.8 · 官方样卷五
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 3.3.4</span>
+    <span>教材作业 3.8</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>官方样卷五</span>
+  </dd>
+</dl>
 
 ### 2.1 为什么偏移量永远从“下一条指令”算起？
 
@@ -137,7 +160,14 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 
 ## 三、从基本块还原 C 语句：`if-else`、循环与 `switch`
 
-> 对应 教材 4.2.1–4.2.2 · 第 4 章课件 P40–49 · 复习课件 P17–19
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 4.2.1–4.2.2</span>
+    <span>第 4 章课件 P40–49</span>
+    <span>复习课件 P17–19</span>
+  </dd>
+</dl>
 
 机器指令本身没有 `if`、`for`、`while`、`switch` 这些花括号结构——它们全靠“顺序基本块 + 条件跳转 + 无条件跳转”搭出来。
 

@@ -2,6 +2,22 @@
 
 <FirstPass />
 
+<dl class="sources chapter-sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.4–5.5</span>
+    <span>第 5 章课件 P60–93</span>
+    <span>复习课件 P27–28</span>
+    <span>第 5 章作业答案</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>2019 秋六/七</span>
+    <span>2021 秋五</span>
+    <span>2023 秋二.2</span>
+  </dd>
+</dl>
+
 <div class="chips">
   <span class="chip">逐字节定位 r_offset</span>
   <span class="chip">R_386_32 (S + A)</span>
@@ -11,15 +27,20 @@
   <span class="chip">GOT + PLT 延迟绑定</span>
 </div>
 
-> **配套资料**：教材 5.4–5.5 · 第 5 章课件 P60–93 · 复习课 P27–28 · 第 5 章作业答案 · 真题对照：2019 秋六/七、2021 秋五、2023 秋二.2
-
 上一节[ELF、符号解析与程序加载](/study/elf)解决了“每个符号引用到底对应谁的定义”；但知道“是谁”还不够——编译单个 `.c` 文件时，汇编器不知道合并后的函数和全局变量最终会被分到哪个虚拟地址，只能先在机器码里留下临时占位（如 `00 00 00 00` 或 `fc ff ff ff`），并把“需要修补的位置与规则”写进重定位表。本节彻底讲透**链接器如何按表精准修补每一字节**，以及**动态链接如何借助 PIC、GOT、PLT 让多个进程共享同一份代码**。
 
 ---
 
 ## 一、重定位三步曲与逐字节定位 `r_offset`
 
-> 对应 教材 5.4.1 · 第 5 章课件 P60–66 · 复习课 P27
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.4.1</span>
+    <span>第 5 章课件 P60–66</span>
+    <span>复习课件 P27</span>
+  </dd>
+</dl>
 
 符号解析完成后，链接器按三步完成重定位：
 1. **合并相同属性的节**：把集合 $E$ 中所有 `.o` 的 `.text` 合成一个大 `.text`，所有 `.data` 合成一个大 `.data`，所有 `.bss` 合成一个大 `.bss`；
@@ -60,7 +81,14 @@
 
 ## 二、`S + A` 与 `S + A - P`：两种重定位公式串起
 
-> 对应 教材 5.4.2 · 第 5 章课件 P68–76 · 复习课 P27
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.4.2</span>
+    <span>第 5 章课件 P68–76</span>
+    <span>复习课件 P27</span>
+  </dd>
+</dl>
 
 无论是 ELF 官方规范的 **`S + A` / `S + A - P`**，还是教材与课件写的 **`ADDR(r_sym)` 与 `init`**，它们说的是完全同一件事。先把三个字母和教材记号一一锁死：
 
@@ -99,7 +127,12 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 1：2019 秋六 & 七（重定位识别 + `call` 4 字节手算）
 
-> 对应 2019 秋第 1、3 页
+<dl class="sources">
+  <dt>真题</dt>
+  <dd>
+    <span>2019 秋第 1、3 页</span>
+  </dd>
+</dl>
 
 `main` 反汇编片段（可执行文件 `test`）：
 ```text
@@ -121,7 +154,12 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 2：2021 秋五（跨两个 `.o` 模块逐字节列出全部 7 处重定位）
 
-> 对应 2021 秋第 2–3 页
+<dl class="sources">
+  <dt>真题</dt>
+  <dd>
+    <span>2021 秋第 2–3 页</span>
+  </dd>
+</dl>
 
 对着 `m1.o <getbyte>` 和 `m2.o <main>` 的原始反汇编逐字节扫描（共 7 处，每处 1 分）：
 
@@ -139,7 +177,16 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 3：2023 秋二.2（`main.o` 全部 4 处重定位，含非零加数 `0x8000`）
 
-> 对应 2023 秋第 2、4 页 · 学长全解 P275
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>学长全解 P275</span>
+  </dd>
+  <dt>真题</dt>
+  <dd>
+    <span>2023 秋第 2、4 页</span>
+  </dd>
+</dl>
 
 | 对应 `main.o` 指令 | 引用偏移量 `r_offset` | 目标符号名 | 重定位类型 | 易错说明 |
 | --- | --- | --- | --- | --- |
@@ -154,7 +201,14 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ## 四、动态链接、共享库与位置无关代码（PIC）
 
-> 对应 教材 5.5 · 第 5 章课件 P80–90 · 复习课 P28
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.5</span>
+    <span>第 5 章课件 P80–90</span>
+    <span>复习课件 P28</span>
+  </dd>
+</dl>
 
 ### 1. 为什么静态链接不够用？共享库（`.so`）与两种动态链接
 
@@ -187,7 +241,13 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ## 五、GOT + PLT 延迟绑定（Lazy Binding）全流程
 
-> 对应 教材 5.5.4 · 第 5 章课件 P91–93
+<dl class="sources">
+  <dt>资料</dt>
+  <dd>
+    <span>教材 5.5.4</span>
+    <span>第 5 章课件 P91–93</span>
+  </dd>
+</dl>
 
 一个程序往往只用到 `libc.so` 里几百个函数中的寥寥几个（如 `printf`）。**延迟绑定（Lazy Binding）**的核心思想是：**程序启动加载时根本不去解析外部共享库函数的地址，而是推迟到程序第一次真正调用该函数时才现算现填**。
 
