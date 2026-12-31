@@ -25,13 +25,13 @@
 
 | 题号 | 考查核心模块 | 分值 | 对应讲义 | 原卷位置 |
 |---|---|---:|---|---|
-| 一 | `main` 调用 `getbyte` 的双函数栈帧绘制 | 10 分 | [函数调用与栈帧](/ics-handouts/study/stack) | 2021 卷 P1 |
-| 二（1~4） | 小端序、结构体+联合体对齐、`short` 表达式求值、IEEE 754 `double` 转 `int` | 15 分 | [二进制、补码与类型](/ics-handouts/study/bits)、[浮点数与舍入](/ics-handouts/study/float)、[数组、结构体与对齐](/ics-handouts/study/layout) | 2021 卷 P1 |
-| 三（1~4） | `cmp` 标志位计算、`movzbl` 寻址、`jne` 补码偏移、数组访存指令翻译 | 18 分 | [寄存器与寻址](/ics-handouts/study/asm)、[条件码与控制流](/ics-handouts/study/flow) | 2021 卷 P1 |
-| 四（1~2） | 变量段/节归属与初始化时机、`printf` 输出结果分析 | 11 分 | [ELF、符号与加载](/ics-handouts/study/elf)、[二进制、补码与类型](/ics-handouts/study/bits) | 2021 卷 P1 |
-| 五 | `m1.o` 与 `m2.o` 的 `.text` 节重定位表（7 项） | 7 分 | [重定位与动态链接](/ics-handouts/study/reloc) | 2021 卷 P3 |
-| 六（1~5） | TLB 划分、缺页判断、Cache 组映射、参数访问缺失分析、完整访存过程 | 20 分 | [分段、分页与 TLB](/ics-handouts/study/vm)、[Cache 映射与命中率](/ics-handouts/study/cache)、[从取指到写回](/ics-handouts/study/walk) | 2021 卷 P4 |
-| 七 | `printf` 执行全过程（150 字左右） | 9 分 | [文件与系统调用](/ics-handouts/study/io) | 2021 卷 P4 |
+| 一 | `main` 调用 `getbyte` 的双函数栈帧绘制 | 10 分 | [函数调用与栈帧](/study/stack) | 2021 卷 P1 |
+| 二（1~4） | 小端序、结构体+联合体对齐、`short` 表达式求值、IEEE 754 `double` 转 `int` | 15 分 | [二进制、补码与类型](/study/bits)、[浮点数与舍入](/study/float)、[数组、结构体与对齐](/study/layout) | 2021 卷 P1 |
+| 三（1~4） | `cmp` 标志位计算、`movzbl` 寻址、`jne` 补码偏移、数组访存指令翻译 | 18 分 | [寄存器与寻址](/study/asm)、[条件码与控制流](/study/flow) | 2021 卷 P1 |
+| 四（1~2） | 变量段/节归属与初始化时机、`printf` 输出结果分析 | 11 分 | [ELF、符号与加载](/study/elf)、[二进制、补码与类型](/study/bits) | 2021 卷 P1 |
+| 五 | `m1.o` 与 `m2.o` 的 `.text` 节重定位表（7 项） | 7 分 | [重定位与动态链接](/study/reloc) | 2021 卷 P3 |
+| 六（1~5） | TLB 划分、缺页判断、Cache 组映射、参数访问缺失分析、完整访存过程 | 20 分 | [分段、分页与 TLB](/study/vm)、[Cache 映射与命中率](/study/cache)、[从取指到写回](/study/walk) | 2021 卷 P4 |
+| 七 | `printf` 执行全过程（150 字左右） | 9 分 | [文件与系统调用](/study/io) | 2021 卷 P4 |
 | 八（1~5） | 5 道单选题（类型转换、`mulw`、`cmpl`/`jle`、指针数组、故障类异常） | 10 分 | 全书基础综合 | 2021 卷 P4 |
 
 ---
@@ -226,7 +226,7 @@ void main()
    低地址（栈增长方向）
 ```
 
-关联阅读：[函数调用与栈帧](/ics-handouts/study/stack) · 教材 4.1.1。
+关联阅读：[函数调用与栈帧](/study/stack) · 教材 4.1.1。
 :::
 
 ---
@@ -289,7 +289,7 @@ void main()
 - 每 4 位一组写成 32 位十六进制（最高位补 0 得 `0010 0101 0101 1000 0100 0100 1100 1000₂`）：
   $$(int)\,d = \mathbf{\text{0x255844c8}}\quad(\text{十进制 } 626\,541\,768 < 2^{31}-1\text{，无溢出})$$
 
-关联阅读：[数组、结构体与对齐](/ics-handouts/study/layout) · [浮点数与舍入](/ics-handouts/study/float) · [二进制、补码与类型](/ics-handouts/study/bits)。
+关联阅读：[数组、结构体与对齐](/study/layout) · [浮点数与舍入](/study/float) · [二进制、补码与类型](/study/bits)。
 :::
 
 ---
@@ -340,7 +340,7 @@ void main()
 | `0x34` | `movzbl (%eax),%eax` | 从地址 `p + 2 + idx` 读取 1 字节字符 `p->data.b[idx]`，零扩展至 32 位存入 `%eax`（低字节 `%al` 即为该字符）。 |
 | `0x37` | `mov %al,-0x9(%ebp)` | 将 `%al` 中的 1 字节写入栈上局部变量 `b`（`-0x9(%ebp)`），完成赋值 `b = p->data.b[idx]`。 |
 
-关联阅读：[寄存器与寻址](/ics-handouts/study/asm) · [条件码与控制流](/ics-handouts/study/flow)。
+关联阅读：[寄存器与寻址](/study/asm) · [条件码与控制流](/study/flow)。
 :::
 
 ---
@@ -380,7 +380,7 @@ void main()
 
 > **为什么这么容易踩坑？** 如果只扫一眼 C 源码，很容易以为 `ST[255]` 的 `0xab` 匹配上了实参 `0xab`，进而错答 `ST[255].data.b[2] = 0x45 = 69`。务必养成习惯：**看到 `char` 与十六进制常量 `>= 0x80` 比较时，立刻回头检查反汇编是 `movsbl` 还是 `movzbl`**。
 
-关联阅读：[二进制、补码与类型](/ics-handouts/study/bits) · [ELF、符号与加载](/ics-handouts/study/elf)。
+关联阅读：[二进制、补码与类型](/study/bits) · [ELF、符号与加载](/study/elf)。
 :::
 
 ---
@@ -407,7 +407,7 @@ void main()
 - `m2.o` 偏移 `0x16: 68 ab 00 00 00 push $0xab` 是压入整型立即数 `0xab`，无需重定位。
 - 为什么不填 `ST` 里的 `&ST[1]`、`&ST[2]` 以及 `st_head = ST`？因为它们位于 `.data` 节（记录在 `.rel.data`），而本题明确限定只列 **`.text` 节中**的重定位项。
 
-关联阅读：[重定位与动态链接](/ics-handouts/study/reloc) · 第 5 章课件 P68–76。
+关联阅读：[重定位与动态链接](/study/reloc) · 第 5 章课件 P68–76。
 :::
 
 ---
@@ -466,7 +466,7 @@ void main()
    - 将物理地址分为 22 位标记（bit 31~10）、4 位组索引（`0001₂ = 1`，第 1 组）和 6 位块内偏移（`000000₂ = 0`，第 0 字节）。
    - 查询数据 Cache 第 1 组的 4 路：若某路有效位为 1 且标记匹配（命中），则取出块内第 0 字节送给 CPU（值为 `ST[0].key = 0x12`）并更新 LRU 位；若缺失，则按物理地址从主存读出整个 64 B 块装入第 1 组（若 4 路已满按 LRU 选牺牲块；因采用**回写**策略，若牺牲块脏位为 1 须先写回主存），置有效位 1、清脏位、更新标记与 LRU，并将第 0 字节返回 CPU。
 
-关联阅读：[分段、分页与 TLB](/ics-handouts/study/vm) · [Cache 映射与命中率](/ics-handouts/study/cache) · [从取指到写回](/ics-handouts/study/walk)。
+关联阅读：[分段、分页与 TLB](/study/vm) · [Cache 映射与命中率](/study/cache) · [从取指到写回](/study/walk)。
 :::
 
 ---
@@ -480,7 +480,7 @@ void main()
 >
 > `main` 调用标准 C 库函数 `printf("%d", c)` 时，因 `printf` 位于动态共享库 `libc.so` 中，首次调用先经 PLT/GOT 延迟绑定完成符号重定位并转入 `printf` 执行；`printf` 按 `"%d"` 将整数 `-1` 格式化为字符串 `"-1"` 写入 `stdout` 用户缓冲区，在满足刷新条件（或进程退出刷新缓冲区）时调用系统调用封装函数 `write()`。封装函数用 `mov` 指令将系统调用号 `4` 装入 `EAX`，并将标准输出描述符 `1`、缓冲区首址和字节数装入 `EBX`、`ECX`、`EDX`，随后执行陷阱指令 `int $0x80` 从用户态（`CPL=3`）陷入内核态（`CPL=0`）。硬件切换内核栈、保护断点并查 IDT `0x80` 号门转入 `system_call`，内核按系统调用号 `4` 查系统调用表转入 `sys_write` 服务例程，自顶向下经**设备无关软件层（VFS）**、**终端/显示设备驱动程序**及**中断服务程序**将字符串输出至屏幕，最后恢复用户态上下文并返回。
 
-关联阅读：[文件与系统调用](/ics-handouts/study/io) · [重定位与动态链接](/ics-handouts/study/reloc)。
+关联阅读：[文件与系统调用](/study/io) · [重定位与动态链接](/study/reloc)。
 :::
 
 ---
@@ -565,13 +565,13 @@ void main()
 
 | 年份与原卷 | 推荐精选原题（含物理页） | 学长全解直达 | 对应讲义 | 核心考点与向新卷的迁移点 |
 |---|---|---|---|---|
-| **2014 秋**<br>（2013 级） | 二（P1）、三（P1–2）、五（P2） | 全解 P207–211 | [二进制、补码与类型](/ics-handouts/study/bits)、[条件码与控制流](/ics-handouts/study/flow) | `-100` 的补码 vs IEEE 754 单精度小端对比；用反汇编指令长度不等举证 IA-32 为 CISC；**带电路图**推导 `cmpl` 内部减法器 `Sub=1` 生成 `OF/CF/ZF/SF`。 |
-| **2014 秋**<br>（2013 级） | 八（P3–4）、九（P4）、十一（P4–5） | 全解 P214–218 | [Cache 映射与命中率](/ics-handouts/study/cache)、[ELF、符号与加载](/ics-handouts/study/elf) | 400 B 非对齐数组 `a[100]` 跨 7 个 Cache 组（第 27~33 组）与命中率 `93%`（样卷九与 2023 三.1 非对齐 `+1` 规律的鼻祖）；`.symtab` 5 列填表与 `#include <stdio.h>` 作用。 |
-| **2015 秋**<br>（2014 级） | 一（P1）、三（P3–4） | 全解 P220–227 | [主存、磁盘与 DMA](/ics-handouts/study/hardware)、[重定位与动态链接](/ics-handouts/study/reloc) | 5 道基础概念简答（DMA、陷阱指令、重定位原因、异常控制流原因、快表）；`main.c`/`guess.c` 同名局部变量遮蔽全局变量的符号解析。 |
-| **2015 秋**<br>（2014 级） | 四（P4）、五（P4）、六（P5）、七（P5–6） | 全解 P228–235 | [Cache 映射与命中率](/ics-handouts/study/cache)、[从取指到写回](/ics-handouts/study/walk)、[文件与系统调用](/ics-handouts/study/io) | **必刷三绝**：① 题五矩阵求和 `ROWS/COLS` 直接映射冲突抖动（2023 四.3 的直接母题）；② 题六 `067AH → 4AH` 完整手查 TLB+页表+L1 Cache（同作业 7.4）；③ 题七 `stdout` 行缓冲 vs `stderr` 无缓冲的 3 段输出对比。 |
-| **2016 秋**<br>（2015 级） | 一–四（P2）、十（P3–4）、十一（P4） | 全解 P236–245 | [浮点数与舍入](/ics-handouts/study/float)、[Cache 映射与命中率](/ics-handouts/study/cache)、[进程、异常与中断](/ics-handouts/study/exception) | 无符号 `inval=0` 引发 `inval-1` 下溢死循环 + `Ctrl+C` 外部中断；**全旧卷最强浮点题**（`float` 24 位有效位舍入变大、输入 127 舍入右规溢出成 `+inf = 0x7f800000`）；代码 Cache 跨两块但与 `main` 同块导致 **0 或 1 次**缺失；整数溢出无 `INTO` 故不陷入内核。 |
-| **2019 秋**<br>（2018 级） | 二、四、五（P2–3）、六、七（P3） | 全解 P256–261 | [函数调用与栈帧](/ics-handouts/study/stack)、[重定位与动态链接](/ics-handouts/study/reloc)、[进程、异常与中断](/ics-handouts/study/exception) | 栈上数组 `a[2]` 越界踩坏相邻 `double d[0]` 直到触发 `Segmentation fault`；**旧卷 13 号 `#GP` 答案与 14 号 `#PF` 的辨析来源**（直接关联 2023 五）；`call fun` 负相对偏移 `0xffffffc2` 计算。 |
-| **2019 秋**<br>（2018 级） | 八（P3–4）、九（P4）、十（P4） | 全解 P261–266 | [Cache 映射与命中率](/ics-handouts/study/cache)、[重定位与动态链接](/ics-handouts/study/reloc)、[主存、磁盘与 DMA](/ics-handouts/study/hardware) | 代码 Cache 在 `j=0` 必不缺失（与 `main` 开头同块）vs `j=1` 调用 `printf` 后可能被替换导致缺失；首次 vs 第 2 次 `printf` 的 **PLT/GOT 延迟绑定**对比；选择题十.3（`subw` 标志）、十.7（7200 RPM 磁盘平均读扇区时间 `12.29 ms`）。 |
+| **2014 秋**<br>（2013 级） | 二（P1）、三（P1–2）、五（P2） | 全解 P207–211 | [二进制、补码与类型](/study/bits)、[条件码与控制流](/study/flow) | `-100` 的补码 vs IEEE 754 单精度小端对比；用反汇编指令长度不等举证 IA-32 为 CISC；**带电路图**推导 `cmpl` 内部减法器 `Sub=1` 生成 `OF/CF/ZF/SF`。 |
+| **2014 秋**<br>（2013 级） | 八（P3–4）、九（P4）、十一（P4–5） | 全解 P214–218 | [Cache 映射与命中率](/study/cache)、[ELF、符号与加载](/study/elf) | 400 B 非对齐数组 `a[100]` 跨 7 个 Cache 组（第 27~33 组）与命中率 `93%`（样卷九与 2023 三.1 非对齐 `+1` 规律的鼻祖）；`.symtab` 5 列填表与 `#include <stdio.h>` 作用。 |
+| **2015 秋**<br>（2014 级） | 一（P1）、三（P3–4） | 全解 P220–227 | [主存、磁盘与 DMA](/study/hardware)、[重定位与动态链接](/study/reloc) | 5 道基础概念简答（DMA、陷阱指令、重定位原因、异常控制流原因、快表）；`main.c`/`guess.c` 同名局部变量遮蔽全局变量的符号解析。 |
+| **2015 秋**<br>（2014 级） | 四（P4）、五（P4）、六（P5）、七（P5–6） | 全解 P228–235 | [Cache 映射与命中率](/study/cache)、[从取指到写回](/study/walk)、[文件与系统调用](/study/io) | **必刷三绝**：① 题五矩阵求和 `ROWS/COLS` 直接映射冲突抖动（2023 四.3 的直接母题）；② 题六 `067AH → 4AH` 完整手查 TLB+页表+L1 Cache（同作业 7.4）；③ 题七 `stdout` 行缓冲 vs `stderr` 无缓冲的 3 段输出对比。 |
+| **2016 秋**<br>（2015 级） | 一–四（P2）、十（P3–4）、十一（P4） | 全解 P236–245 | [浮点数与舍入](/study/float)、[Cache 映射与命中率](/study/cache)、[进程、异常与中断](/study/exception) | 无符号 `inval=0` 引发 `inval-1` 下溢死循环 + `Ctrl+C` 外部中断；**全旧卷最强浮点题**（`float` 24 位有效位舍入变大、输入 127 舍入右规溢出成 `+inf = 0x7f800000`）；代码 Cache 跨两块但与 `main` 同块导致 **0 或 1 次**缺失；整数溢出无 `INTO` 故不陷入内核。 |
+| **2019 秋**<br>（2018 级） | 二、四、五（P2–3）、六、七（P3） | 全解 P256–261 | [函数调用与栈帧](/study/stack)、[重定位与动态链接](/study/reloc)、[进程、异常与中断](/study/exception) | 栈上数组 `a[2]` 越界踩坏相邻 `double d[0]` 直到触发 `Segmentation fault`；**旧卷 13 号 `#GP` 答案与 14 号 `#PF` 的辨析来源**（直接关联 2023 五）；`call fun` 负相对偏移 `0xffffffc2` 计算。 |
+| **2019 秋**<br>（2018 级） | 八（P3–4）、九（P4）、十（P4） | 全解 P261–266 | [Cache 映射与命中率](/study/cache)、[重定位与动态链接](/study/reloc)、[主存、磁盘与 DMA](/study/hardware) | 代码 Cache 在 `j=0` 必不缺失（与 `main` 开头同块）vs `j=1` 调用 `printf` 后可能被替换导致缺失；首次 vs 第 2 次 `printf` 的 **PLT/GOT 延迟绑定**对比；选择题十.3（`subw` 标志）、十.7（7200 RPM 磁盘平均读扇区时间 `12.29 ms`）。 |
 
 ### 四大高频迁移脉络速览
 
