@@ -112,7 +112,7 @@ $$\text{EA} = D + R[B] + R[I] \times S$$
 | **比例变址 + 位移量** | `D(, I, S)`（如 `0x804a064(,%eax,8)`） | $\text{EA} = D + R[I] \times S$ | 全局静态数组 `a[i]`（**样卷第 18 行**、**2014 秋六**、**2023 秋一.4**） |
 | **基址 + 变址（+位移）** | `D(B, I)`（如 `(%eax, %ebx)`） | $\text{EA} = R[B] + R[I] + D$ | 字节数组或 `lea` 做两数之和 |
 | **基址 + 比例变址 + 位移量** | `D(B, I, S)`（如 `-0x8(%ebp,%eax,4)`） | $\text{EA} = D + R[B] + R[I] \times S$ | **栈上局部数组** `a[i]` 或二维数组 `b[i][j]`（**2019 秋二**、**样卷八**） |
-| **PC 相对寻址** | 跳转/调用目标 | $\text{Target} = \text{下一条指令 PC} + \text{偏移量}$ | `jmp`、`jcc`、`call`（详见 [条件码与控制流](/study/flow)） |
+| **PC 相对寻址** | 跳转/调用目标 | $\text{Target} = \text{下一条指令 PC} + \text{偏移量}$ | `jmp`、`jcc`、`call`（详见 [条件码与控制流](/ics-handouts/study/flow)） |
 
 下面用交互实验台亲手试几组 `D(B, I, S)` 组合——特别观察逗号前后留空时，到底缺了基址 `B` 还是缺了变址 `I`：
 
@@ -203,7 +203,7 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 | `add S, D` / `sub S, D` | Add / Subtract | $D \leftarrow D + S$；$D \leftarrow D - S$ | 更新 `OF, SF, ZF, CF`（不区分有无符号） |
 | `inc D` / `dec D` | Increment / Decrement | $D \leftarrow D + 1$；$D \leftarrow D - 1$ | 更新 `OF, SF, ZF`，**保留 `CF` 不变。** |
 | `neg D` | Negate | 求补码相反数：$D \leftarrow -D$（即 `0 - D`） | 若 `D == 0` 则 `CF=0`，否则 `CF=1`；更新 `OF, SF, ZF` |
-| `cmp S, D` | Compare | 隐含减法 `D - S`，**只设标志不改操作数** | 同 `sub`，详见 [条件码与控制流](/study/flow) |
+| `cmp S, D` | Compare | 隐含减法 `D - S`，**只设标志不改操作数** | 同 `sub`，详见 [条件码与控制流](/ics-handouts/study/flow) |
 | `mul S`（单操作数） | Unsigned Multiply | **无符号**全长乘：`AX ← AL×S` / `DX:AX ← AX×S` / `EDX:EAX ← EAX×S` | 若高半部全 0 则 `OF=CF=0`，否则 `OF=CF=1` |
 | `imul S`（单操作数） | Signed Multiply | **带符号**全长乘（同上双倍宽度寄存器存放） | 若高半部是低半部符号扩展则 `OF=CF=0`，否则 `1` |
 | `imul S, D` / `imul $I, S, D` | Signed Multiply (2/3 op) | 截断乘：$D \leftarrow D \times S$ 或 $D \leftarrow S \times I$（只留低 $n$ 位） | 溢出时 `OF=CF=1`（低 $n$ 位对无/带符号通用） |
