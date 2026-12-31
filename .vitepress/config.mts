@@ -24,7 +24,7 @@ export default defineConfig({
   base: '/ics-handouts/',
 
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/ics-handouts/favicon.svg' }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/ics-handouts/favicon.svg?v=2' }]],
   cleanUrls: true,
   srcExclude: ['README.md'],
   lastUpdated: true,
