@@ -323,7 +323,14 @@
 .vp-doc .recap .card li { margin: 2px 0; line-height: 1.7; }
 .vp-doc .recap .card.wide { grid-column: 1 / -1; }
 
-/* 表格 */
+/* 表格与行内代码防截断：短指令整体不劈成两半，长代码换行时圆角完整闭合 */
+.vp-doc :not(pre) > code {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.vp-doc :not(pre) > code.nw {
+  white-space: nowrap;
+}
 .vp-doc table { font-size: 14.5px; }
 .vp-doc table.mapping td, .vp-doc table.mapping th { padding: 4px 6px; text-align: center; font-family: var(--vp-font-family-mono); }
 

@@ -61,6 +61,15 @@ export default defineConfig({
           return `<div class="card"><b>${title}</b>\n`
         }
       })
+      // 短行内代码（含空格且 <= 26 字符，如 `SUB dst, src`、`movl %eax, %edx`）整体不折断
+      const defaultCodeInline = md.renderer.rules.code_inline!
+      md.renderer.rules.code_inline = (tokens: any[], idx: number, options: any, env: any, self: any) => {
+        const token = tokens[idx]
+        if (token.content.includes(' ') && token.content.length <= 26) {
+          token.attrJoin('class', 'nw')
+        }
+        return defaultCodeInline(tokens, idx, options, env, self)
+      }
     }
   },
   themeConfig: {
