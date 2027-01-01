@@ -242,6 +242,8 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
    - `dlsym(handle, "myfunc1")`：按字符串名查出符号的运行时地址；
    - `dlerror()` / `dlclose(handle)`：错误查询与卸载共享库。
 
+:::: skip-sec
+
 ### 2. 位置无关代码（PIC）：不改一字节代码如何跑在任意地址？
 
 <p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.214–218</b><span class="depth">*5.5.4 两场复习课明确划掉不考，直接跳过</span></p>
@@ -257,7 +259,11 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 | **③ 模块外全局变量访问** | **不固定**（目标在另一模块） | 在本模块可写 `.data` 节开头建一张**全局偏移表（GOT）**存放外部变量指针。`.text` 到本模块 GOT 距离恒定（用方案②算址）；动态链接器加载时把外部变量真实地址填入进程私有的 GOT 表项，代码经 GOT 间接访问，`.text` 零修改。 |
 | **④ 模块外函数调用** | **不固定**（目标在另一模块） | 若全在加载时填 GOT，启动太慢且每次调用多 3 条算址指令 $\Rightarrow$ 升级为 **GOT + PLT 延迟绑定（Lazy Binding）**。 |
 
+::::
+
 ---
+
+:::: skip-sec
 
 ## 五、GOT + PLT 延迟绑定（Lazy Binding）全流程
 
@@ -299,6 +305,8 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
    - 程序再次执行 `call PLT[2]`；
    - 执行 `jmp *GOT[4]` —— 此时 `GOT[4]` 里已存着 `addvec` 的**真实入口地址**，直接跳进 `addvec` 执行。全过程仅多开销 1 条间接 `jmp` 指令，再也不用劳烦动态链接器。
 :::
+
+::::
 
 ---
 

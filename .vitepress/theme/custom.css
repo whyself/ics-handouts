@@ -152,6 +152,32 @@
   background: var(--bg2);
   text-decoration: line-through;
 }
+/* 整节明确不考区：从标题到全部子节统一安静褪色 + 左侧淡灰界线，悬停恢复清晰 */
+.vp-doc .skip-sec {
+  position: relative;
+  margin: 18px 0 24px;
+  padding: 2px 0 6px 16px;
+  border-left: 2.5px solid var(--line);
+  opacity: .44;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+.vp-doc .skip-sec:hover,
+.vp-doc .skip-sec:focus-within {
+  opacity: .92;
+  border-left-color: var(--ink-3);
+}
+.vp-doc .skip-sec > h2:first-child {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 0;
+}
+.vp-doc .skip-sec > h3:first-child {
+  margin-top: 6px;
+}
+.vp-doc .skip-sec h2,
+.vp-doc .skip-sec h3 {
+  color: var(--ink-2);
+}
 /* 真题页开卷翻纸书：无剧透极简定位 */
 .vp-doc p.book-pg.exam {
   color: var(--ink-3);

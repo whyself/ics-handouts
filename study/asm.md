@@ -263,6 +263,8 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 | `sar k, D` | Shift Right Arithmetic | **算术右移**（带符号）：高端复制符号位 | 移出最后一位送 `CF` |
 | `rol` / `ror k, D` | Rotate Left / Right | 循环左/右移（移出位补回另一端） | 移出位同时送 `CF` |
 
+:::: skip-sec
+
 ### 4.4 浮点与 SIMD 指令速识（IA-32 x87 vs x86-64 SSE/AVX）
 
 <p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.110–118</b><span class="depth">*3.3.5–3.3.7 明确划掉，卷面大题汇编不出现浮点指令</span></p>
@@ -279,6 +281,8 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 |---|---|---|---|
 | **x87 FPU**（IA-32 GCC 默认） | 8 个 80 位浮点栈寄存器 `ST(0)..ST(7)`（栈顶 `ST(0)`） | `flds`/`fldl`（装入单/双精度压栈）、`fildl`（`int` 转浮点压栈）、`fstps`/`fstpl`（存单/双精度并**弹栈**，`p` = pop）、`fadd`/`fsub`/`fmul`/`fdiv`/`fidivl`（浮点算术） | **2019 秋一/三**（浮点返回值在 `ST(0)`）、**2023 秋 `main.o`**（`flds` 读 `float`，`fstpl (%esp)` 转 8B `double` 传给 `printf`） |
 | **SSE / AVX**（x86-64 默认，SIMD 并行） | 16 个 128 位 `XMM0..XMM15`（AVX 扩为 256 位 `YMM0..YMM15`） | 标量：`movss`/`movsd`、`addss`/`subsd`/`divsd`；向量：`movaps`/`movapd`、`paddb`（单指令同时算 16 字节）；转换：`cvtsi2sd`（整→双精）、`cvttsd2si`（双精→整，双 `t` = truncation 向零截断）；`v` 前缀表示 AVX 三操作数 | **第 3 章课件 P86–87**（SSE 16 路并行提速 16 倍）；注意带 `a`（aligned）的向量访存指令要求 **16 B / 32 B 对齐**，否则触发 `#GP` 保护异常 |
+
+::::
 
 ::: exam [真题对照] 2019、2021、2023 秋考过的 `mulw %bx` 与 2023 秋指令逐行逆向
 1. **2019 秋十.4 / 2021 秋八.2 / 2023 秋六.2（`mulw %bx` 经典陷阱）**：

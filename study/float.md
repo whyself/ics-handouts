@@ -145,6 +145,8 @@
 
 ---
 
+:::: skip-sec
+
 ## 三、浮点数运算、附加位与舍入误差
 
 <p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.57–63</b><span class="depth">2.6.7 浮点加减/乘除运算与 G/R/S 舍入模式明确不考，整节跳过</span></p>
@@ -205,6 +207,8 @@ IEEE 754 定义了 **4 种舍入模式**：
 - 符号位：两符号位做异或（$s = s_X \oplus s_Y$）；
 - 阶码：真指数相加（乘）或相减（除），即移码 $E_{\text{乘}} = E_X + E_Y - \text{Bias}$，$E_{\text{除}} = E_X - E_Y + \text{Bias}$；
 - 尾数：有效数相乘或相除，再统一执行规格化、舍入和阶码溢出检查。
+
+::::
 
 ---
 

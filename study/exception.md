@@ -446,6 +446,8 @@ main() {
 3. **指令 5（`div %cx`）发生什么？**
    - `k` 是未初始化全局变量，在 `.bss` 节中默认初值为 **`0`**。执行 `div %cx` 时除数为 0，CPU 触发 **0 号除法错故障 `#DE`**（不可恢复），Linux 发送 **`SIGFPE`** 信号终止进程。（注意：真实运行一次该程序会在第 5 条指令提前崩溃；第 2 问分析指令 6、7 是按“假设能执行到该指令”独立考察的）
 
+:::: skip-sec
+
 ## 5. Linux 进程控制：`fork`、`execve`、`waitpid` 与 `exit`
 
 <p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.348–357</b><span class="depth">8.4 复习课与复习课件 P46 均明确不要求，整节跳过</span></p>
@@ -500,6 +502,8 @@ int main() {
 3. 在新用户栈顶依次布置环境变量字符串、命令行参数字符串、`envp[]` 与 `argv[]` 指针数组（均以 `NULL` 结尾，且 `argv[0]` 总是命令名本身，例如 `ld -o test main.o test.o` 的 `argc = 5`），以及传递给 `main(int argc, char *argv[], char *envp[])` 的三个参数；
 4. 跳转到新程序入口开始执行。**`execve` 成功从不返回，只有出错（如找不到文件）才返回 `-1`。**
 
+::::
+
 ## 6. 信号与非本地跳转
 
 <dl class="sources">
@@ -528,6 +532,8 @@ int main() {
 3. **信号发出去不一定被接收**：可能被目标进程阻塞在 `blocked` 中、设为 `SIG_IGN` 忽略、因同类信号已在 `pending` 中被丢弃，或在接收前目标进程已先终止。
 :::
 
+:::: skip-sec
+
 ### 6.2 非本地跳转：`setjmp`/`longjmp` 与 `sigsetjmp`/`siglongjmp`
 
 <p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.362–363</b><span class="depth">8.5.4 复习课明确排除“肯定不会出现在考卷里”，跳过</span></p>
@@ -537,6 +543,8 @@ int main() {
 - **`int setjmp(jmp_buf env)`**：把当前调用环境（栈指针、帧指针、返回地址、被调用者保存寄存器等）存入 `env`，**首次直接调用返回 `0`**。
 - **`void longjmp(jmp_buf env, int retval)`**：恢复 `env` 中的环境，让程序仿佛再次从最近一次 `setjmp(env)` 返回，且这次返回值为非 0 的 `retval`（若传 `0` 会被自动改为 `1`）。口诀：**`setjmp` 调用一次、返回多次；`longjmp` 调用一次、从不返回**。
 - **信号安全版 `sigsetjmp` / `siglongjmp`**：如果在信号处理程序里捕获了 `SIGFPE`（如除 0 故障），要是按正常方式从信号处理程序 `return`，控制流会回到原来的除法指令再次除 0，陷入无限死循环。在主程序用 `sigsetjmp(buf, 1)` 设好安全点、在 `SIGFPE` 处理程序里调用 `siglongjmp(buf, 1)`，就能在恢复信号掩码的同时直接跳回主程序安全点继续运行（第 8 章课件 P99）。
+
+::::
 
 ## 7. 本节自测 {#practice}
 

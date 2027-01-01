@@ -52,6 +52,7 @@ export default defineConfig({
       })
       md.use(container, 'tldr', { render: (tk: any[], i: number) => tk[i].nesting === 1 ? '<div class="tldr">\n' : '</div>\n' })
       md.use(container, 'recap', { render: (tk: any[], i: number) => tk[i].nesting === 1 ? '<div class="recap">\n' : '</div>\n' })
+      md.use(container, 'skip-sec', { render: (tk: any[], i: number) => tk[i].nesting === 1 ? '<div class="skip-sec">\n' : '</div>\n' })
       md.use(container, 'card', {
         render(tokens: any[], idx: number) {
           const t = tokens[idx]
