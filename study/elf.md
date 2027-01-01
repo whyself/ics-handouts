@@ -32,7 +32,7 @@
   <span class="chip">静态库 E/U/D 扫描顺序</span>
 </div>
 
-一个真实的 C 程序通常拆成多个源文件（如 `main.c`、`sort.c`、`test.c`）外加标准库（`printf`、`fread`）。编译器每次只看一个 `.c` 文件——当 `main.c` 调用 `sort()` 时，编译器既不知道 `sort` 的代码最终会落在内存哪个地址，也不知道它究竟定义在哪个文件里。把一堆彼此独立的 `.o` 目标文件拼装成一个能让操作系统直接装载运行的可执行文件，正是**链接（Linking）**与 **ELF 目标文件格式**的核心使命。
+一个真实的 C 程序通常拆成多个源文件（如 `main.c`、`sort.c`、`test.c`）外加标准库（`printf`、`fread`）。编译器每次只看一个 `.c` 文件——当 `main.c` 调用 `sort()` 时，编译器既不知道 `sort` 的代码最终会落在内存哪个地址，也不知道它究竟定义在哪个文件里。把一堆彼此独立的 `.o` 目标文件拼装成一个能让操作系统直接装载运行的可执行文件，正是<strong>链接（Linking）</strong>与 **ELF 目标文件格式**的核心使命。
 
 ---
 
@@ -93,7 +93,7 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 同一份 ELF 二进制文件，链接器和操作系统看它的角度完全不同：
 
-- **链接视图（Linking View，面向 `ld` 与调试器）**：通过文件末尾的**节头表（Section Header Table）**把文件按逻辑功能切成许多**节（Section）**；可重定位 `.o` 文件**必须有节头表**，通常没有程序头表。
+- **链接视图（Linking View，面向 `ld` 与调试器）**：通过文件末尾的<strong>节头表（Section Header Table）</strong>把文件按逻辑功能切成许多**节（Section）**；可重定位 `.o` 文件**必须有节头表**，通常没有程序头表。
 - **执行视图（Execution View，面向 OS 加载器）**：通过紧跟 ELF 头之后的**程序头表（Program Header Table，又称段头表）**，把访问权限（读/写/执行）相同的若干节合并打包成少数连续的**段（Segment）**；可执行文件**必须有程序头表**，而它的节头表与 `.symtab` 即使被 `strip` 删去也照常能运行（只是无法调试）。
 
 ### 核心 ELF 节与结构速查表
@@ -217,7 +217,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 南大教超复习课明确统一考试口径：**未初始化全局变量所在节原则上答 `COMMON`，不要答 `.bss`！** 同时牢记：① 普通局部变量不是符号，**哪个节都不在**；② **符号解析不看类型**，甚至函数名与全局变量名撞名也视为同一个符号；③ 地址以 `0x08048...` 开头的数据可能是 `const` 只读全局变量。[查看十大阅卷口径 →](/study/audio-review#grading-rules)
 :::
 
-符号表表项包含：`st_name`（名在 `.strtab` 偏移）、`st_value`（`.o` 中是节内偏移，可执行文件中是最终虚拟地址）、`st_size`（所占字节数）、`st_info`（高 4 位绑定 `LOCAL/GLOBAL/WEAK`，低 4 位类型 `OBJECT/FUNC/SECTION/NOTYPE`）和 `st_shndx`（所在节在节头表中的索引）。有三个特殊**伪节（Pseudosection）**在节头表里并不存在，只通过特殊 `st_shndx` 标记：
+符号表表项包含：`st_name`（名在 `.strtab` 偏移）、`st_value`（`.o` 中是节内偏移，可执行文件中是最终虚拟地址）、`st_size`（所占字节数）、`st_info`（高 4 位绑定 `LOCAL/GLOBAL/WEAK`，低 4 位类型 `OBJECT/FUNC/SECTION/NOTYPE`）和 `st_shndx`（所在节在节头表中的索引）。有三个特殊<strong>伪节（Pseudosection）</strong>在节头表里并不存在，只通过特殊 `st_shndx` 标记：
 
 - **`ABS`**：不该被重定位的绝对符号；
 - **`UND`（`UNDEF`）**：未定义符号，即本模块引用但在其他模块定义的外部符号；

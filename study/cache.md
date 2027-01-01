@@ -320,7 +320,7 @@ $$\text{首块号} = \lfloor A_{\text{start}} / B \rfloor, \qquad \text{末块�
 
 <p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.270–273</b><span class="depth">历年高频大题（2023 秋四） · 算映射周期 S×B，步长撞整数倍即同组全冲突抖动</span></p>
 
-计算二维数组访问缺失率时，养成**先算“组映射周期”再看“步长模同余”**的铁律：
+计算二维数组访问缺失率时，养成<strong>先算“组映射周期”再看“步长模同余”</strong>的铁律：
 
 $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 
@@ -425,7 +425,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 ## 6. 小结与本篇自测 {#practice}
 
 ::: tldr 本篇一句话主线
-做 Cache 题只需牢记三把尺子：**地址三段切分（$t / s / b$）**决定容量和组号，**块边界对齐（首末块号相减 + 1）**与**组映射周期（$S \times B$）**决定跨块数和冲突抖动，**页内偏移 $\ge s+b$** 让你直接从反汇编虚拟地址低 12 位秒算代码 Cache 组号。
+做 Cache 题只需牢记三把尺子：<strong>地址三段切分（$t / s / b$）</strong>决定容量和组号，<strong>块边界对齐（首末块号相减 + 1）</strong>与<strong>组映射周期（$S \times B$）</strong>决定跨块数和冲突抖动，**页内偏移 $\ge s+b$** 让你直接从反汇编虚拟地址低 12 位秒算代码 Cache 组号。
 :::
 
 :::: recap 考前速记卡片
