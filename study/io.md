@@ -19,9 +19,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.9</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>最好拿分的 9–10 分压轴文字大题！</b>完整写出 <b>printf / fread</b>（例 9.7 P.416–417）全链路：标准库缓冲 → write/read 封装（%eax 放调用号不需背号）→ int $0x80 → 设备无关层 → 驱动（用户进程初次触发）→ ISR 收尾（P.370–398）；全/行/无缓冲与三张表。</dd>
+  <dd class="ex-line">最好拿分的压轴文字题（<span class="ts">教超 38:15</span>）！<span class="tq">师言：“核心就两件事：printf 到 sys_write、以及设备无关/设备驱动/中断服务三者关系，其他没有”</span><span class="ts">（录1221 1:15:28–1:18:18）</span>（系统调用号放 eax 不用背，考 fread 翻例 9.7 P.416–417；时间允许尽量写细，<span class="ts">教超 35:04</span>，P.370–398）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">本讲核心全考（文内 fork() 仅用于演示三张表共享偏移，8.4 进程控制本身不考）。</dd>
+  <dd class="ex-line muted">第 9 章软件主干无划掉项（<span class="ts">思源 26:53</span>）；sys_write 往下底层细节<span class="tq">师言：“不用特别了解，大致了解框架就行”</span><span class="ts">（录1221 1:16:48）</span>。</dd>
 </dl>
 
 在 C 语言里敲下 `printf("hello\n")` 或 `fread(...)` 只要一行，但它背后横跨了用户态 C 标准库、系统调用接口、操作系统内核四五个子层，一直触达主板总线与外设控制器。上一节[进程、异常与中断](/study/exception)已经解释了 `int $0x80` 这类陷阱指令如何把 CPU 安全送进内核态；本节顺着一条 I/O 请求自顶向下走通整个软件栈，打通历年期末考必出的 `printf`/`fread` 全过程论述题、缓冲陷阱题与文件描述符共享题。
@@ -39,7 +39,7 @@
 
 ### 1.1 为什么用户程序不能自己直接操作外设？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.370–372</b><span class="depth">背清四层：用户空间 → 设备无关层 → 设备驱动 → ISR</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.370–372</b><span class="depth"><span class="tq">师言：“一个中心：用户空间（高/低层函数）和内核空间（设备无关+驱动+ISR）如何协作”</span><span class="ts">（思源 26:53–27:44）</span></span></p>
 
 操作系统在 I/O 子系统中不可替代，由 I/O 设备的三个固有特性决定（第 9 章课件 P4）：
 1. **共享性**：几十个进程同时共用同一块磁盘、网卡和屏幕，必须由 OS 统一仲裁权限并调度，防止进程互相擦坏数据。
@@ -52,7 +52,7 @@
 
 ### 1.2 C 标准库函数 vs 系统级 I/O 函数 vs 直接汇编
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.372–375</b><span class="depth">printf/fread（带缓冲）→ write/read 封装 → int $0x80</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.372–375</b><span class="depth"><span class="tq">师言：“标准库 I/O → 底层系统调用封装 → 陷入指令进内核，时间允许尽量写细”</span><span class="ts">（教超 35:04–35:47）</span></span></p>
 
 在用户空间中，程序员可以通过三种越来越“贴近内核”的方式完成同样的输出任务（见 作业 9.4、9.5、9.6）：
 
@@ -68,7 +68,7 @@
 
 ### 1.3 既然标准 I/O 移植性好又带缓冲，为什么还要保留系统级 I/O？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.375, 380–381</b><span class="depth">了解设备文件、网络套接字与信号处理安全场景即可</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.375, 380–381</b><span class="depth">课件重点 · 了解设备文件、网络套接字与信号处理安全场景即可</span></p>
 
 标准 I/O 库底层就是调用系统级 I/O 实现的，但它有四个无法替代系统级 I/O 的短板（教材 9.2.4 节）：
 1. **不支持文件锁与并发安全控制**：多进程同时操作同一文件时，标准 I/O 缺乏底层并发安全保障；
@@ -88,7 +88,7 @@
 
 ### 2.1 一切皆文件与三个默认文件描述符
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.375–376</b><span class="depth">stdin=0、stdout=1、stderr=2，外设统一抽象为字节流</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.375–376</b><span class="depth">课件重点 · stdin=0、stdout=1、stderr=2，外设统一抽象为字节流</span></p>
 
 Linux 最核心的抽象哲学是**“一切皆文件”**：无论是硬盘上的文档、目录，还是键盘、显示器、打印机、网卡，在逻辑上全部被抽象成一个纯粹的**字节序列（字节流）**：
 - **普通文件**：存放在外存上的字节序列，按内容可读性分为 **ASCII 文本文件**（如 `.c`、`.txt`，每行以 `\n` 结尾）和 **二进制文件**（如 `.o`、可执行文件 `hello`、图片）；内核对两者一视同仁。
@@ -107,7 +107,7 @@ Linux 最核心的抽象哲学是**“一切皆文件”**：无论是硬盘上�
 
 ### 2.2 内核如何跟踪打开的文件？——三张核心表
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.376–377</b><span class="depth">进程描述符表 → 打开文件表（含 offset）→ v-node 表</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.376–377</b><span class="depth">课件重点 · 进程描述符表 → 打开文件表（含 offset）→ v-node 表</span></p>
 
 当进程仅凭一个整数 `fd` 调用 `read(fd, buf, n)` 时，内核靠三级数据结构精准定位数据位置与共享关系（第 9 章课件 P44–45）：
 
@@ -133,7 +133,7 @@ Linux 最核心的抽象哲学是**“一切皆文件”**：无论是硬盘上�
 
 ### 2.3 三种核心场景：何时“独立偏移”，何时“共享偏移”？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.376–379</b><span class="depth">两次 open 独立偏移；dup2 或共享同一打开文件表项则共享偏移</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.376–379</b><span class="depth">课件重点 · 两次 open 独立偏移；dup2 共享同一打开文件表项则共享偏移</span></p>
 
 几乎所有文件描述符追踪题都逃不出以下三种指针关系（第 9 章课件 P45）：
 
@@ -174,7 +174,7 @@ printf("c=%c\n", c);
 
 ### 2.4 系统级 I/O 核心函数速查
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.377–380</b><span class="depth">熟悉 open / read / write / lseek / close / dup2 语义</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.377–380</b><span class="depth">开卷速查 · 熟悉 open / read / write / lseek / close / dup2 语义</span></p>
 
 | 函数原型 | 核心行为与常见注意点 |
 |---|---|
@@ -201,7 +201,7 @@ printf("c=%c\n", c);
 
 ### 3.1 为什么要在用户态加一层缓冲区？——一笔惊人的性能账
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.380–382</b><span class="depth">减少用户态↔内核态切换次数，攒批陷入内核</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.380–382</b><span class="depth">历年高频 · 减少用户态↔内核态切换开销，攒批陷入内核</span></p>
 
 一次系统调用的开销高达**数千个时钟周期**（远高于普通函数调用的十几周期），原因有四：
 1. **硬件特权切换与安全校验**：查 IDT/GDT、检 CPL/DPL、读 TSS 切换内核栈、压栈保存断点与现场；
@@ -229,7 +229,7 @@ typedef struct _iobuf {
 
 ### 3.2 三种输出流缓冲策略与 2015 秋第七题
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.382–385</b><span class="depth">必考：磁盘全缓冲、终端 stdout 行缓冲、stderr 无缓冲</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.382–385</b><span class="depth">历年高频（2015 秋七 / 2021 秋七） · 磁盘全缓冲、终端 stdout 行缓冲、stderr 无缓冲</span></p>
 
 用户态输出流有三种刷新（Flush，即真正调用 `write()` 把用户缓冲区内容送进内核）策略（第 9 章课件 P26–27）：
 
@@ -306,7 +306,7 @@ int main() {
 
 ### 4.1 逐行读懂 IA-32 的 `write()` 封装函数
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.372–375, 345–348</b><span class="depth">必考：%eax 放调用号、%ebx/%ecx/%edx 传参、int $0x80、无符号 jae 检错</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.372–375, 345–348</b><span class="depth"><span class="tq">师言：“核心一：printf→调用号放 eax（不用背）→int 0x80→system_call→sys_write”</span><span class="ts">（录1221 1:15:28–1:16:43）</span></span></p>
 
 当 `printf` 攒够数据调用 `write(1, buf, 14)` 时，调用者按 IA-32 栈传参规则自右向左压入 `14`、`buf`、`1`，然后 `call write` 压入返回地址。进入 `write` 封装函数后，其机器级代码高度规范（作业 9.6(6)、第 9 章课件 P17）：
 
@@ -332,7 +332,7 @@ write:
 
 ### 4.2 32 位（IA-32）vs 64 位（x86-64）系统调用差异全对比
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.347–348, 374–375</b><span class="depth">64 位用 syscall、%rax 存号、第 4 参改 %r10（%rcx 存返回 RIP）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.347–348, 374–375</b><span class="depth">课件对照 · 64 位用 syscall、%rax 存号、第 4 参改 %r10（%rcx 存返回 RIP）</span></p>
 
 第 9 章课件 P16 专门抛出了一个思考题：“这是 32 位系统代码，64 位系统代码有何不同？”下表汇总全部差异（教材 8.3.3 节）：
 
@@ -367,7 +367,7 @@ write:
 
 ### 5.1 第一层：与设备无关的 I/O 软件层
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.385–389</b><span class="depth">压轴大题核心：VFS 权限检查、内核页缓存管理、错误统一返回与通用块层</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.385–389</b><span class="depth"><span class="tq">师言：“设备无关层处理通用抽象功能：缓存管理、错误号返回等”</span><span class="ts">（录1221 1:17:05–1:17:32）</span></span></p>
 
 处理所有设备公共的逻辑，做到“换一台新设备、换一种文件系统，上层代码不用改”。它包含六项核心职能（第 9 章课件 P40–49）：
 1. **统一设备驱动接口与统一命名**：为所有驱动程序规定统一接口；将设备名与普通文件名统一管理，经 `inode` 中的主/次设备号映射到具体驱动。
@@ -385,7 +385,7 @@ write:
 
 ### 5.2 第二层：设备驱动程序层（与设备紧密相关）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.389–395</b><span class="depth">用户进程初次触发驱动，向控制器/DMA 下命令并阻塞让出 CPU</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.389–395</b><span class="depth"><span class="tq">师言：“设备驱动程序由用户进程直接触发（一次 I/O 的初次调用），启动设备操作”</span><span class="ts">（录1221 1:17:33–1:17:48）</span></span></p>
 
 驱动程序知道具体设备控制器里有哪些 **I/O 端口**（控制/状态/数据寄存器）及每一位的含义，负责把抽象的读写请求翻译成一系列**特权 I/O 指令**（如 IA-32 的 `in`/`out`，或 MMIO 访存指令）启动外设工作（第 9 章课件 P50–52）。
 
@@ -396,7 +396,7 @@ write:
 
 ### 5.3 第三层：中断服务程序层（ISR）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.395–398</b><span class="depth">中断驱动与 DMA 均需 ISR 收尾——检状态、唤醒阻塞进程</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.395–398</b><span class="depth"><span class="tq">师言：“设备完成后中断触发 ISR 收尾；你要知道的就是这三者的关系，其他没有”</span><span class="ts">（录1221 1:17:48–1:18:18）</span></span></p>
 
 当外设完成一个字符（中断方式）或整块数据（DMA 方式）的传送后，向 CPU 发出外部中断请求。硬件响应中断后转入对应设备的**中断服务程序**：
 - 在中断控制方式下，ISR 若发现还有未传字符，就继续往数据端口送下一字符并再次启动外设；若整批数据全部传完（`n == 0`），则调用 `unblock_user()` **解除用户进程 P 的阻塞**，让它回到就绪队列等待再次调度，最后发中断应答并 `iret` 返回。
@@ -443,7 +443,7 @@ write:
 
 ### 6.1 全书大串讲：在 Shell 敲下 `./hello` 到底发生了什么？（教材 9.5 节）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.409–417</b><span class="depth">9–10 分最好拿分大题！考 fread 直接翻例 9.7（P.416–417）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.409–417</b><span class="depth"><span class="tq">师言：“第 8、9 章文字题这种分是最好拿的，时间允许尽量写细”</span><span class="ts">（教超 35:40, 38:15）</span> · 考 fread 翻例 9.7（P.416–417）</span></p>
 
 把第 5、7、8、9 四章拼成一张全景图（教材 9.5 节（纸书 P.409–417））：
 1. **等待输入**：`shell` 进程调用 `read(0, ...)` 读键盘，陷入内核无输入时被阻塞，CPU 调度其他进程；

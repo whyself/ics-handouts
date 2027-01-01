@@ -11,10 +11,10 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋原卷</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 秋原卷</a></span>
   </dd>
-  <dt class="ex-must">考情</dt>
-  <dd class="ex-line"><b>母题必刷</b>：一（双函数栈帧衔接）、三（标志/寻址/短跳）、四（char 符号扩展）、五（7 处重定位）、六（TLB+LRU 栈块保活）含金量极高。</dd>
+  <dt class="ex-high">考情</dt>
+  <dd class="ex-line high-line"><b>母题必刷</b>：一（双函数栈帧衔接）、三（标志/寻址/短跳）、四（char 默认 signed 符号扩展）、五（7 处重定位）、六（TLB+LRU 栈块保活）含金量极高。</dd>
   <dt class="ex-skip">提示</dt>
-  <dd class="ex-line muted">第七题范文中的 PLT/GOT 延迟绑定（*5.5.4）今年复习课已划掉不考，考场聚焦标准库缓冲→系统调用→内核三层即可。</dd>
+  <dd class="ex-line muted">第七题范文中的 PLT/GOT 延迟绑定（*5.5.4）师言已划掉（<span class="tq">师言：“PIC 肯定不会考”</span><span class="ts">（思源 03:30）</span>），考场聚焦标准库缓冲→系统调用→内核三层即可。</dd>
 </dl>
 
 <PaperPad id="paper21" />

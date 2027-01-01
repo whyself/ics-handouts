@@ -11,9 +11,9 @@
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 2 章</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>IEEE 754 单/双精度双向手算与小端存放</b>（如 -13.25，P.32–37）；<b>非规格化数</b>（E=0 无隐含 1、指数固定 -126/-1022）与四类特殊值；2.3.4 精度边界（P.37–38）。</dd>
+  <dd class="ex-line"><span class="tq">师言：“第二章的核心就是浮点数的表示”“机器码↔十进制双向转换”</span><span class="ts">（录1221 00:53, 03:15）</span>：必会手算单/双精度编码（如 <b>-13.25</b>，<span class="ts">思源 17:36</span>，P.33–37）与<b>非规格化数</b>（尾数不加 1、指数固定 -126，<span class="ts">录1221 02:03</span>）；常考 2.3.4 精度偏差（如 0.1，P.37–38）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">2.6.7 浮点加减/乘除运算与 G/R/S 舍入模式明确不考（P.57–63），第三节直接跳过。</dd>
+  <dd class="ex-line muted">2.6.7 浮点运算：<span class="tq">师言：“刚才接到苏老师的意思就不考大家，不用去管”</span><span class="ts">（录1221 07:16）</span>（P.57–63），第三节整节跳过。</dd>
 </dl>
 
 **2014 秋二**把同一个 `-100` 分别存进 `int` 和 `float` 数组：数值完全相同，内存里的 4 个字节却截然不同——`int` 补码是 `FFFFFF9CH`（小端 `9C FF FF FF`），而 `float` 机器数是 `C2C80000H`（小端 `00 00 C8 C2`）。原因是定点整数只记数值本身，而**浮点数像十进制科学记数法一样，把符号、有效数字（尾数）和小数点位置（阶码）拆成三段分别编码**。
@@ -33,7 +33,7 @@
 
 ### 1.1 三种常见浮点格式位宽对照
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.33–35</b><span class="depth">记 SP(1+8+23, Bias 127) 与 DP(1+11+52, Bias 1023)</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.33–35</b><span class="depth"><span class="tq">师言：“清楚符号位、阶码位、尾数位三部分组成”</span><span class="ts">（录1221 00:58）</span> · SP(1+8+23, 127) / DP(1+11+52, 1023)</span></p>
 
 | 格式（C 类型） | 总位数 | 符号位 `s` | 阶码位 `E`（移码） | 偏置常数 `Bias` | 尾数/小数字段 `f` | 隐藏前导 `1`？ | 有效二进制位数 |
 |---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@
 
 ### 1.2 正向手算四步法：把 `-3.75` 编成单精度（2019 秋十.2）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.33–37</b><span class="depth">必考纯手算单/双精度编码并按小端逐字节写出</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.33–37</b><span class="depth"><span class="tq">师言：“第二章核心就是浮点表示，机器码↔十进制双向转换”“如给 -13.25 手写编码”</span><span class="ts">（录1221 00:53, 03:15 / 思源 17:36）</span></span></p>
 
 ::: ex 零基础逐步演算：十进制 → IEEE 754 单精度
 以 **2019 秋十.2** 的 `-3.75` 为例，按固定四步走完：
@@ -116,7 +116,7 @@
 
 ### 2.1 单精度与双精度关键边界速查
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.35–37</b><span class="depth">必考反解位串，死盯非规格化（E=0 无隐含 1、指数 -126/-1022）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.35–37</b><span class="depth"><span class="tq">师言：“非规格化数要注意两点：尾数不加 1、指数固定 -126（不能减 127）”</span><span class="ts">（录1221 02:03–03:15）</span> · 记 ±0/±∞/NaN</span></p>
 
 | 指标 | 单精度 `float`（Bias = 127） | 双精度 `double`（Bias = 1023） |
 |---|---|---|
@@ -149,7 +149,7 @@
 
 ## 三、浮点数运算、附加位与舍入误差
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.57–63</b><span class="depth">2.6.7 浮点加减/乘除运算与 G/R/S 舍入模式明确不考，整节跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.57–63</b><span class="depth"><span class="tq">师言：“浮点运算刚才接到苏老师的意思就不考大家，不用去管”</span><span class="ts">（录1221 03:15, 07:16）</span> · 整节跳过</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -225,14 +225,14 @@ IEEE 754 定义了 **4 种舍入模式**：
 
 ### 4.1 数值转换 vs 重新解释同一片内存（千万别混）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.37–38</b><span class="depth">区分 (float)x 转换 vs 指针/COMMON 共享内存按位重读</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.37–38</b><span class="depth">历年高频（2023 秋一.7） · 区分 (float)x 转换 vs 指针/COMMON 同名按位重解释</span></p>
 
 - **数值类型转换**（如 `float f = (float)1;`）：CPU 执行专门的整数转浮点指令（如 `cvtsi2ss` / `fildl`），算出代表数值 `1.0` 的 IEEE 754 编码 **`0x3F800000`**；
 - **按另一种类型重新解释内存**（如指针强转 `*(float *)&i`、联合体 `union`、或 **2023 秋一.7** 跨文件强弱符号绑定同一数组）：内存里的字节**一比特都不改**。若把整数 `1` 的 4 字节 `0x00000001` 直接当 `float` 解码，得到的是非规格化极小数 $2^{-149} \approx 1.4\times 10^{-45}$。
 
 ### 4.2 类型转换精度变化与经典永真命题表
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.37–38</b><span class="depth">记 float 精确上限 2^24、int→double 无损、0.1 截断误差</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.37–38</b><span class="depth"><span class="tq">师言：“课本 0.1 单精度表示偏差例题，大家自己看看”</span><span class="ts">（录1221 08:37–09:35）</span> · 记 float 精确上限 2^24 与 int→double 无损</span></p>
 
 | 转换方向 | 是否会溢出？ | 是否会舍入/截断？ | 原理 |
 |---|---|---|---|

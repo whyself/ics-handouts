@@ -10,10 +10,10 @@
     <span>复习课件 P23</span>
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 1 章</a></span>
   </dd>
-  <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>GCC 四阶段</b>（4 分简答：预处理→编译→汇编→链接，纸书 P.6–9）；<b>ISA / 微架构 / ABI 辨析</b>（高频选择：栈序/ELF/重定位属 ABI，控制信号非 ISA，P.11–14）。</dd>
+  <dt class="ex-high">重点</dt>
+  <dd class="ex-line high-line">本章无必考大题，属<b>开卷速查 + 选择/简答重点</b>：<span class="tq">师言：“反正是开卷考试，你最起码知道要去哪找东西、找答案”</span><span class="ts">（思源 01:57）</span>；<b>GCC 四阶段</b>为第 1 章最常考点（<span class="ts">教超 14:38 / 录1221 43:01</span>，P.6–9）；<b>ISA vs ABI</b> 辨析点名三例属 ABI：栈传参顺序、ELF 格式、重定位类型（<span class="ts">思源 02:13</span>，P.11–14）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">5.7.3 CPU 内部硬件组成与 1.3.3 用户分类弱化，了解即可。</dd>
+  <dd class="ex-line muted">5.7.3 CPU 组成：<span class="tq">师言：“直接考的概率很小”</span><span class="ts">（思源 04:53）</span>；1.3.3 用户分类了解即可。</dd>
 </dl>
 
 学习“计算机系统基础（ICS）”最容易卡住的地方，是把 C 语言当成黑盒——以为写下 `a + b` 计算机就天然知道算术，写下 `if` 就天然知道判断。实际上，机器硬件眼里**只有按字节编址的存储器和一串串 0/1 位序列**。本节从零基础出发，先读懂 ICS 试卷里最常出现的 C 语言结构，再沿着一条 C 语句走完“翻译成机器码 → 装入主存 → 被 CPU 逐条取出执行”的全链路，并厘清决定软硬件边界的 **ISA** 与 **ABI** 规范。
@@ -22,7 +22,7 @@
 
 ## 一、零基础读懂 C 源码里的关键记号
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.1–5</b><span class="depth">全卷读 C 题干前置基础，不单出语法题</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.1–5</b><span class="depth"><span class="tq">师言：“考卷形式就是一段 C 代码 + 一段对应汇编代码”</span><span class="ts">（录1221 00:25）</span> · 全卷读题基本功，不单考语法</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -110,7 +110,7 @@ const int rec_num = 256;
 
 ### 2.1 三代语言与两种翻译方式
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.6–8</b><span class="depth">区分编译 vs 解释、汇编器 vs 编译器即可</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.6–8</b><span class="depth">课件基础 · 区分编译 vs 解释、汇编器 vs 编译器即可</span></p>
 
 计算机只能直接执行由 `0` 和 `1` 构成的**机器语言**（第一代语言 1GL）。早期程序员在纸带上直接打孔写机器码，哪怕只是在第 4 条指令前插入一条新指令，后面所有跳转地址和变量地址都得手动重算并重新打孔。
 
@@ -122,7 +122,7 @@ const int rec_num = 256;
 
 ### 2.2 GCC 四阶段转换流程（高频）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.8–9</b><span class="depth">常考 4 分简答：cpp→cc1→as→ld 每步产物与链接两步</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.8–9</b><span class="depth"><span class="tq">师言：“第 1 章最常考程序转换四阶段；不用背，至少要知道在书上什么地方”</span><span class="ts">（教超 14:38 / 录1221 43:01）</span> · 预处理/编译/汇编/链接产物</span></p>
 
 在 IA-32/x86-64 + Linux 平台上，执行一条 `gcc main.c sort.c -o bubsort` 命令时，`gcc` 本身是一个**编译驱动程序**，它按顺序自动调用四个独立工具。如果工程包含多个源文件（如官方样卷的 `main.c` 和 `sort.c`，或 2014/2015/2023 真题的 `main.c` 和 `test.c`），每个 `.c` 各自独立走完前三步，最后在第四步汇合：
 
@@ -148,7 +148,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 2.3 生成之后：加载执行与存储层次预览
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.9–11</b><span class="depth">建立启动与加载全局观，细节在第 5/7/9 章考</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.9–11</b><span class="depth"><span class="tq">师言：“1.2.3 可执行文件的启动和执行，最好熟悉一下”</span><span class="ts">（思源 03:00）</span> · 建立加载全局观，细节见第 5/7/9 章</span></p>
 
 可执行文件最初安静地躺在磁盘上。当我们在终端输入 `./bubsort data.bin` 并按下回车后（第 1 章课件 P48–50）：
 1. **命令行解释器（shell）** 读入命令，请求操作系统创建新进程；
@@ -178,7 +178,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 3.1 冯·诺依曼结构的四大核心思想
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.1–2</b><span class="depth">五大部件 + 指令数据同存主存、靠阶段区分</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.1–2</b><span class="depth">课件基础 · 五大部件 + 指令数据同存主存、按执行阶段区分</span></p>
 
 1945 年冯·诺依曼起草《关于 EDVAC 的报告草案》，奠定了现代通用计算机的原型（IAS 计算机；历史上第一台实际建成的存储程序机是 1949 年剑桥大学的 EDSAC，而 1946 年的 ENIAC 用开关和插拔电缆手动编程，尚不属于存储程序机）。**冯·诺依曼结构**的核心要点可归纳为四条：
 
@@ -193,7 +193,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 3.2 看图认清 CPU 内部零件与指令周期
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.2–3, 223–226</b><span class="depth">记 PC/IR/MAR/MDR 职责与指令末尾查中断；5.7.3 弱化</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.2–3, 223–226</b><span class="depth"><span class="tq">师言：“5.7.2 执行完多一步检查中断信号要清楚；5.7.3 CPU 组成直接考的概率很小”</span><span class="ts">（思源 04:28, 04:53）</span></span></p>
 
 读这张模型机结构图时，抓住两根线——**控制流（取指令）**和**数据流（取数运算）**——就能瞬间记住所有缩写：
 
@@ -209,7 +209,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 3.3 零基础逐步推演：CPU 如何执行 `z = x + y`
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.3–5</b><span class="depth">分清取指地址、数据地址与下一条 PC</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.3–5</b><span class="depth"><span class="tq">师言：“选择题辨析：操作数可以在寄存器中，未必在存储器中”</span><span class="ts">（教超 36:35）</span> · 分清取指地址与数据地址</span></p>
 
 假设变量 `x`、`y`、`z` 分别存放在主存地址 `0x300`（内容 `7`）、`0x304`（内容 `5`）、`0x308`，编译成四条假想指令依次放在主存 `0x100` 起（每条指令假设长 4 字节）：
 - `0x100`：`LOAD  R0, [0x300]`（把地址 `0x300` 的数读入 `R0`）
@@ -271,7 +271,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 4.1 什么是 ISA？它规定哪 7 件事？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.11–12, 73–75</b><span class="depth">软硬件界面七要素；控制信号、流水线不属 ISA</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.11–12, 73–75</b><span class="depth"><span class="tq">师言：“要知道 ISA 规定了什么、没规定什么；控制信号属硬件实现，不属 ISA”</span><span class="ts">（思源 01:45 / 教超 36:16）</span></span></p>
 
 ::: def 指令集体系结构（ISA, Instruction Set Architecture） @P56
 依据教材 1.3.1 与第 1 章课件，**ISA 是软件与硬件之间的规约（Specification）**，也是“通用计算机”必不可少的抽象层——没有 ISA，软件无法使用硬件。一套完整的 ISA 规定了以下 **7 项核心内容**：
@@ -286,7 +286,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 4.2 三组极易混淆的概念辨析
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.12–14</b><span class="depth">高频选择：Cache 大小=微架构；栈序/ELF/重定位=ABI</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.12–14</b><span class="depth"><span class="tq">师言：“点名三例属 ABI（非 ISA）：栈传参顺序、ELF 格式、重定位类型”</span><span class="ts">（思源 02:13–02:55）</span> · Cache 大小属微架构</span></p>
 
 | 对比组 | 核心区别 | 直观类比 / 课程实例 |
 |---|---|---|
@@ -296,7 +296,7 @@ sort.c ──(预处理 cpp)──▶ sort.i ──(编译 cc1)──▶ sort.s 
 
 ### 4.3 为什么程序会“不符合预期”？规范的三类边界
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.12–17</b><span class="depth">了解未定义/实现定义行为与表 1.4 四类用户即可</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.12–17</b><span class="depth"><span class="tq">师言：“反正是开卷考试，知道要去哪找答案”</span><span class="ts">（思源 01:57）</span> · 了解未定义/实现定义行为与表 1.4</span></p>
 
 教材 1.3.2（纸书 P.12–14） 和 第 1 章课件 P58 特别强调：**编译器前端遵循语言规范，后端遵循 ISA 与 ABI 规范**。程序跑出离奇结果，除了程序员记错规则，往往踩中了语言标准留下的三类边界之一：
 - **实现定义行为（Implementation-defined）**：标准允许不同平台二选一，但编译器必须写进文档。典型例子：`char` 默认带符号还是无符号（IA-32/Linux GCC 默认带符号，部分 ARM 平台默认无符号）；`sizeof(long)` 在 IA-32 上是 4 字节、在 x86-64 Linux 上是 8 字节。

@@ -16,9 +16,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.7–10</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>三种 I/O 控制方式对比</b>（轮询 / 中断 / DMA；<b>中断驱动与 DMA 均需 ISR</b>，DMA 仅首尾介入、周期挪用，P.389–396）；<b>软硬件分工边界</b>（硬件保断点、软件保现场/设屏蔽字，P.395–398）；中断/DMA 占用率计算与优先级屏蔽字（P.408, 418–423）。</dd>
+  <dd class="ex-line"><span class="tq">师言：“掌握三种常见 I/O 控制方式（轮询/中断/DMA），明确中断服务程序在中断驱动和 DMA 中的作用”</span><span class="ts">（思源 27:45–28:22）</span>（P.390–396）；常考硬件/软件分工边界（2023 秋六.7，P.395–398）、中断优先级屏蔽字与占用率计算（P.408, 418–423）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">9.4.1–9.4.4 硬件 I/O 接口、总线带宽与端口编址历年未考（P.398–408），仅知接口在南桥或扩展卡即可跳过第 1 节。</dd>
+  <dd class="ex-line muted">9.4.1–9.4.4 硬件 I/O 接口：<span class="tq">师言：“这么多年从来没考过，仅知做在南桥或扩展卡（如显卡不在南桥）”</span><span class="ts">（录1221 1:18:19–1:19:01）</span>（P.398–408），第 1 节整节跳过。</dd>
 </dl>
 
 上一节[文件与系统调用](/study/io)把一次 `printf`/`fread` 请求从用户代码一路追到了内核的设备驱动程序。再往下跨出最后一步，就到了软件与硬件握手的边界：CPU 怎样通过总线和 I/O 端口跟千奇百怪的外设对话？用轮询、中断还是 DMA 搬数据，对 CPU 算力和有效吞吐到底有多大影响？多个外设同时发中断，谁先响应、谁能打断谁？本节一次把 I/O 硬件接口、控制方式、中断优先级和所有高频定量计算全部讲透。
@@ -27,7 +27,7 @@
 
 ## 1. 外部设备、互连总线与 I/O 端口编址
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.398–408</b><span class="depth">9.4.1–9.4.4 历年未考，仅知接口在南桥或扩展卡即可跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.398–408</b><span class="depth"><span class="tq">师言：“硬件 I/O 接口这么多年从来没考过，仅知在南桥或扩展卡（如显卡不在南桥）”</span><span class="ts">（录1221 1:18:19–1:19:01）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -106,14 +106,14 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 2.1 程序直接控制方式（轮询 / Polling）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.390–391</b><span class="depth">CPU 死循环忙等状态端口，串行低效，电路最简</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.390–391</b><span class="depth"><span class="tq">师言：“掌握三种常见 I/O 控制方式”</span><span class="ts">（思源 27:45）</span> · CPU 死循环忙等状态端口，串行低效</span></p>
 
 - **工作原理**：CPU 执行驱动程序中的死循环（如 `IN` 读状态端口 → `TEST` 检就绪位 → `JE` 未就绪就跳回重读），不断“踏步”**忙等待**直到外设就绪，再执行 `OUT`/`IN` 传送一个字符/字并启动下一次操作（第 9 章课件 P53–56）。
 - **特点**：硬件接口最简单；但 **CPU 与外设串行工作**，当前用户进程**不会被阻塞**，内核态驱动程序霸占 CPU 干等，**独占查询时 CPU 占用率高达 100%**。（若改为**定时查询**，则每隔一个间隔查一次，但间隔不能超过外设产出下一个数据的时间，否则会丢数据）
 
 ### 2.2 中断驱动 I/O 方式（Interrupt-Driven）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.391–393</b><span class="depth">每传一字/字符发一次中断进 ISR，适合中低速外设</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.391–393</b><span class="depth"><span class="tq">师言：“中断驱动方式需要中断服务程序参与完成”</span><span class="ts">（思源 28:05）</span> · 每传一字/字符中断进 ISR</span></p>
 
 - **工作原理**（第 9 章课件 P57–59）：
   1. 驱动程序在 `sys_write` / `sys_read` 中向接口送出第 1 个数据并启动外设后，立即**阻塞当前进程 P**，调用 `scheduler()` 让 CPU 转去执行其他就绪进程 Q；
@@ -125,7 +125,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 2.3 DMA 方式（Direct Memory Access，直接存储器存取）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.393–396</b><span class="depth">必考！成批搬运不经 CPU 寄存器、周期挪用、仅首(启动)尾(ISR)介入</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.393–396</b><span class="depth"><span class="tq">师言：“DMA 同样需要中断服务程序参与完成”</span><span class="ts">（思源 28:05）</span> · 成批搬运、周期挪用、仅首尾介入</span></p>
 
 为了彻底把 CPU 从“高速成批搬砖”里解放出来，硬件在高速外设控制器和主存之间引入专门的 **DMA 控制器**（第 9 章课件 P64–68、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋一.1</a>）。
 
@@ -142,7 +142,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 2.4 三种 I/O 控制方式总对比
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.390–396</b><span class="depth">必考简答：按 CPU 介入频度 / 数据通路 / 适用设备对比（中断与 DMA 均需 ISR）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.390–396</b><span class="depth"><span class="tq">师言：“掌握三种常见 I/O 控制方式，明确中断服务程序在中断驱动和 DMA 中的作用”</span><span class="ts">（思源 27:45–28:22）</span></span></p>
 
 | 对比维度 | 程序查询（轮询） | 中断驱动 | DMA 方式 |
 |---|---|---|---|
@@ -166,7 +166,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 3.1 中断控制器（PIC）结构与中断类型号传输
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.395–396, 408</b><span class="depth">PIC 在 INTA 响应周期将 8 位类型号放数据线（非地址线）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.395–396, 408</b><span class="depth"><span class="tq">师言：“外部中断号由 PIC 生成并放到数据线上，CPU 读数据线获取”</span><span class="ts">（录1221 1:12:35）</span></span></p>
 
 一台计算机连接着十几个能发中断的外设，CPU 却只有一根可屏蔽中断引脚 `INTR`，全靠中间的**可编程中断控制器（PIC）**统一排队协调（第 9 章课件 P100–101）：
 - **中断请求寄存器（IRR）**：锁存各外设引脚 `IRQ0`–`IRQ7` 发来的中断请求；
@@ -180,7 +180,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 3.2 单重中断 vs 多重中断（中断嵌套）与 ISR 三阶段
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.396–398, 408</b><span class="depth">多重中断：保现场 → 装屏蔽字开中断 → 执行本体 → 关中断恢复</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.396–398, 408</b><span class="depth">课件重点 · 多重中断：保现场 → 装屏蔽字开中断 → 执行本体 → 关中断恢复</span></p>
 
 - **单重中断**：整个 ISR 执行期间**始终关中断**，不允许任何新中断打断，直到中断返回前才开中断（无需设置中断屏蔽字）。
 - **多重中断（中断嵌套）**：在执行某低优先级 ISR 的主体期间，若来了**处理优先级更高**的新中断请求，允许暂停当前 ISR 转去先处理高优先级中断，处理完再回来继续（第 9 章课件 P61、P98–99）。
@@ -202,7 +202,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 3.3 常见辨析：中断响应优先级 vs 中断处理优先级
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.408, 422</b><span class="depth">习题 9.14 · 响应由硬件固定，处理由屏蔽字重排（审清 0/1 约定！）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.408, 422</b><span class="depth">课后习题（9.14） · 响应由硬件固定，处理由屏蔽字重排（审清 0/1 约定）</span></p>
 
 这两个名字极像，但作用截然不同，一定要用两句话钉死（第 9 章课件 P98）：
 - **中断响应优先级**：由 PIC 硬件判优电路（或固定查询顺序）决定，**固定不可改**；决定了**多个未屏蔽中断同时到达时，CPU 先响应谁**。
@@ -241,7 +241,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ## 4. 硬件与软件的分工边界总表
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.341–345, 395–398</b><span class="depth">高频选择（2023 秋六.7）：硬件保断点，软件保现场/设屏蔽字/取数</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.341–345, 395–398</b><span class="depth">历年高频（2023 秋六.7） · 硬件保断点/关中断/查向量，软件保现场/设屏蔽字/取数</span></p>
 
 > 直击 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋六.7、六.8</a> 与教材 8.3、9.3–9.4 节核心概念
 
@@ -276,7 +276,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 5.1 四组万能计算公式
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.391–396</b><span class="depth">盯紧单位：速率 1 kB = 1000 B、32 bit = 4 B</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.391–396</b><span class="depth">历年高频 · 盯紧速率单位 1 kB = 1000 B、32 bit = 4 B</span></p>
 
 设 CPU 主频为 $f_{\text{CPU}}$（Hz，即每秒时钟周期数），外设数据传输率为 $R_{\text{dev}}$（B/s），I/O 控制器数据缓冲宽度（单次传送单位）为 $W_{\text{缓}}$（B）：
 
@@ -304,7 +304,7 @@ while (*status_port != 1);   // 期望不断重读硬件状态位，直到设备
 
 ### 5.2 五大真题与作业无跳步算例
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.418–423</b><span class="depth">重点看 2023 秋六.10（3.2%）与中断可行性/DMA 对比</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.418–423</b><span class="depth">历年真题（2023 秋六.10 · 3.2%） · 重点练中断可行性与 DMA 占用率对比</span></p>
 
 #### 算例 1 · 2023 秋六.10（2 分）：软盘中断 CPU 占用率
 > **题目**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋卷 P7</a>）：软盘以中断方式与 CPU 交换数据，CPU 主频 `100 MHz`，传输单位 `32 位`，软盘数据传输率 `128 kB/s`。每次传输开销（含中断响应和处理）为 `100` 个时钟周期，求软盘工作时 CPU 占用率。

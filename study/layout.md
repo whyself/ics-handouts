@@ -17,9 +17,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一/六.3</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>结构体偏移与跨平台对齐</b>（只考 Linux：IA-32 最大 4B 含 double，x86-64 最大 8B，别漏尾补齐，P.155–163）；<b>全局数组改局部数组变式</b>（P.150–155）；多字节大小端判别（P.43–47）。</dd>
+  <dd class="ex-line">① <b>结构体偏移与跨平台对齐</b>：<span class="tq">师言：“结构体存储布局/对齐肯定考”“64 位肯定会考，集中在数据表示、对齐、参数传递”</span><span class="ts">（教超 00:08, 25:48）</span>，只考 Linux（IA-32 最大 4B 含 double，x86-64 最大 8B，别漏 sizeof 尾补齐，<span class="ts">思源 08:16 / 录1221 41:03</span>，P.155–163）；② 常考<b>全局改局部数组变式</b>（<span class="ts">教超 27:12</span>）与大小端（<span class="tq">师言：“大小端看情况”</span><span class="ts">（教超 25:59）</span>）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">不考 Windows 对齐；联合体考频低（记共享偏移 0 即可，P.158–160）；4.4 缓冲区溢出弱化（记 ASLR/DEP 要 OS，Canary 仅编译器，P.163–170）。</dd>
+  <dd class="ex-line muted"><span class="tq">师言：“肯定不会加 Windows”</span><span class="ts">（思源 08:24）</span>；联合体弱化（<span class="tq">师言：“一般结构考得多”</span><span class="ts">（录1221 39:23）</span>，P.158–160）；4.4 缓冲区溢出：<span class="tq">师言：“讲了半天，不一定考”</span><span class="ts">（思源 11:49）</span>（P.163–170）。</dd>
 </dl>
 
 <div class="chips">
@@ -61,7 +61,7 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 
 ### 静态数组 vs 局部数组：首址从哪里来？
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.150–153</b><span class="depth">高频变式：全局 disp(,%reg,s) 改局部须传首址并加基址寄存器</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.150–153</b><span class="depth"><span class="tq">师言：“经典变式：全局数组改局部数组，多基址寄存器 EBP/ESP + 栈帧偏移，改参数增传参开销”</span><span class="ts">（教超 27:12–29:15）</span></span></p>
 
 同样是一维数组 `int buf[2] = {10, 20};`，定义在函数外（或加 `static`）与定义在函数内（非静态 `auto` 局部数组），在机器级代码中的定位方式截然不同（课件 P57、P59）：
 
@@ -72,7 +72,7 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 
 ### 读懂数组与指针表达式：区分 `movl` 与 `leal`
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.151–152</b><span class="depth">表 4.3 · 分清 movl 访存取值 vs leal 只算有效地址</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.151–152</b><span class="depth">课件重点（表 4.3） · 分清 movl 访存取值 vs leal 只算有效地址</span></p>
 
 教材表 4.3（纸书 P.151–152） 和 课件 P61–62 给出了最容易考混淆的一组表达式。假设 `int A[N]` 的首地址 $S_A$ 在 `%ecx` 中，下标 `i` 在 `%edx` 中，结果存入 `%eax`：
 
@@ -128,7 +128,7 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 
 ### 1. 二维与三维数组：按行优先拉平
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.153–154</b><span class="depth">行优先 &amp;A[i][j] = xA + L(i·C + j)，会从汇编反推维数</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.153–154</b><span class="depth">历年高频（2021 秋八.4 / 2023 秋四） · 行优先 &amp;A[i][j]=xA+L(i·C+j)</span></p>
 
 内存本质上是一维字节序列。C 语言把二维数组 `T A[R][C]` 看作“有 `R` 个元素的一维数组，每个元素本身是长度为 `C` 的一维数组”，按**行优先（Row-major）**顺序紧挨着存放：先放第 0 行的 `A[0][0]..A[0][C-1]`，再放第 1 行的 `A[1][0]..A[1][C-1]`，依此类推。
 
@@ -189,7 +189,7 @@ void test() {
 
 ### 2. 指针数组 vs 二维数组：一次访存还是两次访存？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.154–155</b><span class="depth">二维连续数组 1 次访存 vs 指针数组先读行指针再取值 2 次</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.154–155</b><span class="depth">历年高频（2021 秋八.4） · 二维连续数组 1 次访存 vs 指针数组先读行指针再取值 2 次</span></p>
 
 指针数组是“元素类型为指针的一维数组”，例如 `short *pn[2] = {num[0], num[1]};`（课件 P63–64）。虽然在 C 语法里它也能写成 `pn[i][j]`，看起来很像二维数组，但底层内存布局完全不同：
 
@@ -226,7 +226,7 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 
 ### 1. 结构体：成员偏移在编译期写死
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.155–158</b><span class="depth">必考：画清偏移与填充，能由汇编偏移（如 0xc）反推结构布局</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.155–158</b><span class="depth"><span class="tq">师言：“结构体存储布局/对齐肯定考”“像样卷里考的，要知道每一个成员变量的位置”</span><span class="ts">（教超 25:48 / 录1221 39:53）</span></span></p>
 
 结构体（`struct`）把不同类型的字段打包在一起，**各成员按声明顺序依次存放**。编译器在编译阶段就能算出每个成员相对于结构体首地址的固定偏移量，生成代码时直接用“基址 + 位移”访问。
 
@@ -236,7 +236,7 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 
 ### 2. 联合体：共享同一块起始内存
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.158–160</b><span class="depth">考频远低于结构体，记共享偏移 0、大小取最大、对齐取最严</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.158–160</b><span class="depth"><span class="tq">师言：“一般结构考得多，联合可能大家更容易搞晕……如果要考到的话”</span><span class="ts">（录1221 39:23, 41:33–42:28）</span> · 共享低字节</span></p>
 
 联合体（`union`）的所有成员**偏移量全为 0**，共用同一段内存区域。其所占字节数等于**最大成员的大小**（若需对齐，还要向上取整到联合体最严格成员对齐边界的整数倍）。
 
@@ -246,7 +246,7 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 
 ### 3. 为什么需要边界对齐？（硬件根源）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.160–161, 244</b><span class="depth">避免多字节数据跨总线/Cache 块/页边界导致多周期访存</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.160–161, 244</b><span class="depth"><span class="tq">师言：“可能要知道一个就是存储为什么会有对齐这件事（与 64 位数据线宽度相关）”</span><span class="ts">（录1221 54:58–55:53）</span></span></p>
 
 CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽度的总线/存储接口按对齐块读取（例如 32 位宽每次读 `4i ~ 4i+3`，64 位宽每次读 `8i ~ 8i+7`，课件 P75–77）：
 - 若一个 4 字节 `int` 存放在地址 `8..11`，它落在一个 8B 存储字（`8..15`）内，**1 次访存**就能取齐；
@@ -256,7 +256,7 @@ CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽�
 
 ### 4. 结构体对齐的三条规则与跨平台差异
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.160–163</b><span class="depth">必考 Linux 对比：IA-32 最大 4B（含 double）vs x86-64 8B；别漏尾补齐</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.160–163</b><span class="depth"><span class="tq">师言：“64 位肯定考对齐；IA-32 最大 4B（含 double）vs x86-64 按自身 8B；要会算 sizeof 尾补齐”</span><span class="ts">（教超 00:08, 36:47 / 思源 08:26 / 录1221 41:03）</span></span></p>
 
 计算任意结构体/联合体布局时，严格按下面三步走，永不出错：
 
@@ -294,7 +294,7 @@ CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽�
 
 ### 5. 高频真题对齐与联合体精讲
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.155–163</b><span class="depth">吃透样卷四、2021 秋二、2023 秋六.3 画字节格</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.155–163</b><span class="depth"><span class="tq">师言：“样卷 index 结构体 IA-32 占 8B（中间 3B gap）；选择题 11B 末尾补齐到 12B”</span><span class="ts">（教超 25:14, 36:47 / 录1221 1:19:56）</span></span></p>
 
 ::: exam 官方样卷第四题 · 从反汇编反推 `sizeof(INDEX)`
 **题干**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 1–3 页</a>）：
@@ -374,7 +374,7 @@ IA-32/Linux 下：`c` 占偏移 `0`（填 3B）→ `n` 占 `4..7` → `s` 占 `8
 
 ## 四、从机器码与内存布局判别大小端
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.43–47</b><span class="depth">年年必考 2–3 分：只挑单一多字节立即数/地址/偏移证明</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.43–47</b><span class="depth"><span class="tq">师言：“大小端看情况”“禁举结构体/数组顺序或单字节 0x10，须举单一多字节数”</span><span class="ts">（教超 15:36–17:47, 25:59）</span></span></p>
 
 > 衔接 [二进制、补码与类型](/study/bits) · 真题对照：<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷五</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋二.(1)</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.3</a>
 
@@ -412,7 +412,7 @@ C 语言出于效率与底层控制考量，**编译器不会为数组下标生�
 
 ### 1. 栈上越界破坏相邻变量与保存的 EBP
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.163–165</b><span class="depth">4.4 老师提示“不一定考”，了解向高地址覆写旧 EBP 与返址</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.163–165</b><span class="depth"><span class="tq">师言：“4.4 讲了半天，不一定考”</span><span class="ts">（思源 11:49）</span> · 了解向高地址覆写旧 EBP 与返回地址</span></p>
 
 看教材与课件最经典的 `fun(int i)`（课件 P89–90）：
 
@@ -438,13 +438,13 @@ double fun(int i) {
 
 ### 2. 为什么边界检查很重要
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.165–167</b><span class="depth">了解 C 无边界检查与缓冲区溢出原理即可</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.165–167</b><span class="depth"><span class="tq">师言：“4.4 不一定考”</span><span class="ts">（思源 11:49）</span> · 了解 C 无边界检查与栈溢出原理即可</span></p>
 
 局部数组只有声明的那段空间。超过边界的写入可能破坏相邻对象或函数保存的状态。CPU 的页权限只能检查当前地址能否访问，并不知道 C 数组的边界。因此越界写即使暂时没有触发异常，也已经违反了语言规则。读字符串时应同时核对目标容量和终止字符所需的空间，并在使用输入前验证长度。
 
 ### 3. 缓冲区溢出攻击的多层防范
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.167–170</b><span class="depth">记归属防身：ASLR/DEP(NX) 需 OS+编译器，Canary 仅编译器</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.167–170</b><span class="depth"><span class="tq">师言：“讲了半天不一定考；ASLR/DEP 需 OS+语言系统，Canary 不涉及 OS 仅编译器”</span><span class="ts">（思源 09:28–11:55）</span></span></p>
 
 防范溢出攻击需要**程序员 + 编译器 + 操作系统/硬件**协同设防（教材 4.4.3（纸书 P.167–170），课件 P99–102）：
 

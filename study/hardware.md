@@ -12,10 +12,10 @@
     <span>第 6 章习题解答</span>
     <span>复习课件 P29</span>
   </dd>
-  <dt class="ex-must">必考</dt>
-  <dd class="ex-line">约 2–4 分选择题：<b>程序局部性与层次结构</b>（P.233–237）；<b>DRAM 引脚复用与字/位扩展</b>（如 16M×4 为 12 地址+4 数据、64 位总线 8 片位扩展、数据对齐硬件根源，P.240–246）。</dd>
+  <dt class="ex-high">重点</dt>
+  <dd class="ex-line high-line">本章非大题，属<b>约 2–4 分选择题</b>：<span class="tq">师言：“第六章最主要的就是一个 Cache，硬件那些翻翻就行了”</span><span class="ts">（录1221 54:45）</span>；DRAM 引脚复用与字/位扩展：<span class="tq">师言：“说白了也就是选择题，也就是两分的东西”</span><span class="ts">（思源 21:35）</span>（举 16M×8 与 64 位 8 片位扩展，P.240–246）；常考程序局部性/设 Cache 目的（<span class="ts">教超 37:23</span>，P.236–237）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">*6.3.3–6.3.4 闪存与 SSD 明确不考（P.250–252），4.3 节直接跳过；机械磁盘延迟仅需数量级估算（P.247–250）。</dd>
+  <dd class="ex-line muted">*6.3.3–6.3.4 闪存与 SSD：<span class="tq">师言：“带星号的 6.3.3、6.3.4 没讲，肯定不考”</span><span class="ts">（思源 19:26）</span>（P.250–252），4.3 节跳过；机械磁盘仅数量级估算选择（<span class="ts">思源 19:35</span>，P.247–250）。</dd>
 </dl>
 
 一条最普通的 `addl 0x8(%ebp), %eax` 指令，执行时 CPU 至少要和存储器打两次交道：先从内存**取指令**，再从栈所在内存区域**取操作数**；如果是 `push` 或写变量，还要把结果**存回内存**。然而现代 CPU 一个时钟周期不到 1 ns，机械硬盘随机读写一次却要 10 ms 左右——两者相差超过**千万倍**。计算机既想跑得像寄存器一样快，又想装得像硬盘一样多，还得让人买得起，唯一的出路就是**层次化存储结构**。本讲从存储层次和局部性出发，拆解构成主存的 SRAM/DRAM 芯片、芯片字位扩展与交叉编址，以及外存磁盘与固态硬盘（SSD）的工作原理与性能计算。
@@ -37,7 +37,7 @@
 
 ### 1.1 基本术语与主存性能指标
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.233–235</b><span class="depth">区分存取时间 vs 存取周期（DRAM 再生故周期更长）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.233–235</b><span class="depth"><span class="tq">师言：“选择题覆盖内存特性指标等边角小知识点”</span><span class="ts">（教超 35:48）</span> · 存取时间 vs 存取周期</span></p>
 
 先统一几个最容易混用的底层名词（第 6 章课件 P5、P11–14）：
 
@@ -58,7 +58,7 @@
 
 ### 1.2 层次化存储金字塔与单位口径
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.235–236</b><span class="depth">理解金字塔权衡与每层都是下层缓存的思想</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.235–236</b><span class="depth">课件重点 · 理解金字塔权衡与每层都是下层缓存的思想</span></p>
 
 第 6 章课件 P16–21 展示了从寄存器到磁带库的典型数量级（随着工艺演进绝对值会变化，但相邻层的数量级落差长期稳定）：
 
@@ -81,7 +81,7 @@
 
 ### 1.3 程序访问的局部性（Locality）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.236–237</b><span class="depth">高频概念：判断时间/空间局部性，答出设 Cache 的目的</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.236–237</b><span class="depth"><span class="tq">师言：“样卷选择题：CPU 与主存之间设置 Cache 的目的”</span><span class="ts">（教超 37:23）</span> · 辨析时间/空间局部性</span></p>
 
 层次化存储之所以有效，根本原因在于绝大多数程序都表现出强烈的**局部性原理**（教材 6.1.4（纸书 P.236–237），课件 P21–30）：
 
@@ -127,7 +127,7 @@ for (j = 0; j < N; j++)
 
 ### 2.1 SRAM 与 DRAM 存储元核心对比
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.238–240</b><span class="depth">记 SRAM 快/免刷新(Cache) vs DRAM 电容/按行刷新(主存)</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.238–240</b><span class="depth"><span class="tq">师言：“硬件那些东西翻翻就行了”</span><span class="ts">（录1221 54:51）</span> · 记 SRAM(Cache) vs DRAM(主存需刷新)</span></p>
 
 | 比较维度 | SRAM（静态 RAM） | DRAM（动态 RAM） |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ DRAM 内部是一个二维存储阵列。刷新本质上是对一整行所有存
 
 ### 2.2 位平面、二维双译码与地址引脚复用
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.240–242</b><span class="depth">约 2 分选择：M×b DRAM 地址脚=⌈log₂M/2⌉、数据脚=b</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.240–242</b><span class="depth"><span class="tq">师言：“举 16M×8 为 12 行+12 列；说白了也就是选择题，也就是两分的东西”</span><span class="ts">（思源 20:26, 21:35）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -198,7 +198,7 @@ A. 16 和 4　　B. 16 和 1　　C. 12 和 4　　D. 64 和 1
 
 ### 2.3 行缓冲与 SDRAM / DDR 技术
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.242–244</b><span class="depth">了解行缓冲与 DDR 双沿触发即可</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.242–244</b><span class="depth"><span class="tq">师言：“硬件器件翻翻就行了”</span><span class="ts">（录1221 54:51）</span> · 了解行缓冲与 DDR 双沿触发即可</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -236,7 +236,7 @@ DRAM 芯片读取一个单元分为两拍（课件 P49）：
 
 ### 3.1 位扩展、字扩展与字位同时扩展
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.245–246</b><span class="depth">约 2 分选择：位扩展凑总线宽度（64 位 8 片×8）、字扩展凑容量</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.245–246</b><span class="depth"><span class="tq">师言：“64 位总线用 16M×8 需 8 片位扩展，选择题约两分”</span><span class="ts">（思源 21:05–21:39）</span></span></p>
 
 假设目标存储器容量为 $M \times W$（$M$ 个单元，每单元 $W$ 位），现有芯片规格为 $m \times w$：
 
@@ -270,7 +270,7 @@ DRAM 芯片读取一个单元分为两拍（课件 P49）：
 
 ### 3.2 低位交叉编址（内存条组织）与为什么需要数据对齐
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.244–245</b><span class="depth">8 片并发读 64 位，解释数据不对齐为何多耗总线周期</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.244–245</b><span class="depth"><span class="tq">师言：“数据线 64 位按块对齐取数，作为额外内容了解一下就行”</span><span class="ts">（录1221 54:58–56:07）</span></span></p>
 
 在字扩展中，如果把“片选位”放在地址**最高位**，称为**顺序编址（芯片内地址连续）**——同一时刻只有一片芯片工作，总线一次只能读写一片的位宽（8 位 = 1 字节），带宽太低。
 
@@ -324,7 +324,7 @@ DRAM 芯片读取一个单元分为两拍（课件 P49）：
 
 ### 3.3 主存控制器（DRAM 控制器）的角色
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.246–247</b><span class="depth">常识了解，几乎不单考</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.246–247</b><span class="depth"><span class="tq">师言：“硬件那些翻翻就行了”</span><span class="ts">（录1221 54:51）</span> · 常识了解</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -357,7 +357,7 @@ CPU 并不操心内存条里有几片芯片、什么时候发 $\overline{\text{R
 
 ### 4.1 机械硬盘的物理结构与 CHS 地址
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.247–248</b><span class="depth">了解盘面/磁道/扇区/柱面概念即可</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.247–248</b><span class="depth"><span class="tq">师言：“选择题可能涉及磁盘/旋转等待”</span><span class="ts">（教超 35:55）</span> · 了解盘面/磁道/扇区/柱面</span></p>
 
 机械硬盘由一叠固定在同一主轴上高速旋转的盘片组成（第 6 章课件 P57–59）：
 - **盘面与磁头（Head）**：每片双面涂磁介质，每面配一个读写磁头；所有磁头装在同一移动臂上**同步移动**。
@@ -368,7 +368,7 @@ CPU 并不操心内存条里有几片芯片、什么时候发 $\overline{\text{R
 
 ### 4.2 磁盘平均存取时间、响应时间与吞吐量计算
 
-<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.249–250</b><span class="depth">仅数量级估算：记半圈旋转延迟 30000/RPM ms（7200 RPM≈4.17 ms）</span></p>
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.249–250</b><span class="depth"><span class="tq">师言：“若考更大概率是选择题，选项数量级差异明显，简单估算即可”</span><span class="ts">（思源 19:35–20:05）</span></span></p>
 
 一次完整磁盘读写的耗时拆解为五项（教材 6.3.2（纸书 P.249–250），课件 P60–61）：
 
@@ -417,7 +417,7 @@ A. 12.16 ms　　B. 12.29 ms　　C. 16.32 ms　　D. 16.46 ms
 
 ### 4.3 闪存（Flash）与固态硬盘（SSD）
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.250–252</b><span class="depth">*6.3.3–6.3.4 课上未讲，复习课明确不考，直接跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.250–252</b><span class="depth"><span class="tq">师言：“带星号的 6.3.3、6.3.4 课上没讲，肯定不考”</span><span class="ts">（思源 19:26）</span> · 直接跳过</span></p>
 
 <dl class="sources">
   <dt>资料</dt>

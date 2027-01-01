@@ -18,9 +18,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.1/二.1/六.4</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>ELF 节/段归属与 4GB 映像</b>（局部变量不在任何节，const 全局可在 0x08048，P.188–195）；<b>符号解析</b>（统一口径：未初始化全局答 <b>COMMON</b> 不答 .bss！解析不看类型，P.195–201）；静态库链接顺序（P.202–204）。</dd>
+  <dd class="ex-line">第 5 章核心（“1 个结构 ELF + 2 个操作”，<span class="ts">录1221 43:15</span>）：① <b>COMMON 统一口径</b>——<span class="tq">师言：“我可以明确告诉你，未初始化全局变量原则上应该答放在 COMMON，不放 .bss”</span><span class="ts">（教超 26:32）</span>，且<b>局部变量哪个节都不在</b>（<span class="ts">录1221 44:23</span>，P.188–201）；② <b>符号解析</b>重点考强符号 vs COMMON，且<span class="tq">师言：“不看类型，甚至不看你是函数还是变量”</span><span class="ts">（录1221 52:49）</span>。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">*5.6 库打桩明确不考（P.218–221）；5.7.3 CPU 组成弱化（P.225–226）。</dd>
+  <dd class="ex-line muted">*5.6 库打桩：<span class="tq">师言：“5.6 没讲，肯定也不考”</span><span class="ts">（思源 04:08）</span>（P.218–221）；5.7.3 CPU 组成：<span class="tq">师言：“直接考的概率很小”</span><span class="ts">（思源 04:53）</span>（P.225–226）。</dd>
 </dl>
 
 <div class="chips">
@@ -38,7 +38,7 @@
 
 ## 一、从源程序到可执行文件：四道工序
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.184–188</b><span class="depth">静态链接两步（符号解析+重定位）与三类目标文件</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.184–188</b><span class="depth"><span class="tq">师言：“链接就三个核心：一个文件结构（ELF），加两个操作（符号解析、重定位）”</span><span class="ts">（录1221 43:15）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -89,7 +89,7 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 ### 链接视图（节 Section） vs 执行视图（段 Segment）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.188–193</b><span class="depth">.o 用节头表链接，可执行用程序头表加载，.bss 致 MemSiz &gt; FileSiz</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.188–193</b><span class="depth"><span class="tq">师言：“文件头 + 节头表（.o 对应节）或段头表（可执行文件）”</span><span class="ts">（录1221 43:41）</span> · .bss 致 MemSiz &gt; FileSiz</span></p>
 
 同一份 ELF 二进制文件，链接器和操作系统看它的角度完全不同：
 
@@ -98,7 +98,7 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 ### 核心 ELF 节与结构速查表
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.189–193</b><span class="depth">必考：秒判 .text/.rodata/.data/.bss/.symtab；局部变量不在任何节</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.189–193</b><span class="depth"><span class="tq">师言：“必须清楚符号定义在哪个节，局部变量哪个节都不在（不是符号）”</span><span class="ts">（教超 01:27 / 录1221 44:05–44:39）</span></span></p>
 
 | 节名 / 头结构 | 存放内容 | 所属执行段 / 特性 |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 ### 1. IA-32/Linux 进程的 4 GB 虚拟地址空间映像
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.194–195</b><span class="depth">必考：0x08048 只读代码（含 const 全局！）、0x08049/a 数据、栈向下</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.194–195</b><span class="depth"><span class="tq">师言：“普通全局在 0x8049/a，加 const 的只读全局可能在 0x8048 与代码同页”</span><span class="ts">（录1221 48:17, 1:23:15）</span></span></p>
 
 i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址空间布局（高地址在上，低地址在下）：
 
@@ -163,7 +163,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 2. 可执行文件是如何加载并启动的？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.222–225</b><span class="depth">execve 按程序头表建虚存映射（请求调页）、_start→main</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.222–225</b><span class="depth"><span class="tq">师言：“5.7.1 加载过程重点看看，5.7.2 执行周期末尾查中断心里要清楚”</span><span class="ts">（思源 04:17–04:51）</span></span></p>
 
 当你在终端敲下 `./test` 并回车，操作系统按如下链条把磁盘文件变成活进程（课件 P99，教材 5.7.1（纸书 P.222））：
 
@@ -194,7 +194,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 1. 符号的三大分类与“进不进 `.symtab`”判断秘诀
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–198</b><span class="depth">逐项填表（GLOBAL/LOCAL/UND）；四不进：局部/形参/宏/typedef</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–198</b><span class="depth"><span class="tq">师言：“只有函数名、全局变量、static 变量是符号；static 为 local，extern 为声明”</span><span class="ts">（录1221 45:06, 51:50）</span></span></p>
 
 每个 `.o` 模块都有自己的符号表 `.symtab`（由 `Elf32_Sym` 结构体数组构成）。从模块 `m` 的视角看，符号表里只收录三类符号：
 
@@ -211,7 +211,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 2. `Elf32_Sym` 字段与三种伪节（`ABS` / `UND` / `COMMON`）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.196–201</b><span class="depth">统一口径：未初始化全局在 .o 一律答 COMMON（static 未初始化答 .bss）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.196–201</b><span class="depth"><span class="tq">师言：“我可以明确告诉你，未初始化全局变量原则上应该答放在 COMMON，不放 .bss”</span><span class="ts">（教超 26:32–27:08）</span></span></p>
 
 ::: exam [复习课统一阅卷口径 · 必看] 未初始化全局变量一律答 COMMON！
 南大教超复习课明确统一考试口径：**未初始化全局变量所在节原则上答 `COMMON`，不要答 `.bss`！** 同时牢记：① 普通局部变量不是符号，**哪个节都不在**；② **符号解析不看类型**，甚至函数名与全局变量名撞名也视为同一个符号；③ 地址以 `0x08048...` 开头的数据可能是 `const` 只读全局变量。[查看十大阅卷口径 →](/study/audio-review#grading-rules)
@@ -230,7 +230,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 3. 多重定义全局符号的 5 条解析规则与 `-fcommon`
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.199–201</b><span class="depth">必考：双强报错、1 强压 COMMON、多 COMMON 选大者、解析不看类型</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.199–201</b><span class="depth"><span class="tq">师言：“重点考强符号 vs COMMON”“符号解析不看类型，甚至不看你是函数还是变量”</span><span class="ts">（教超 01:57 / 录1221 52:49）</span></span></p>
 
 当多个 `.o` 文件里出现同名的全局符号时，链接器按 **强符号**（函数、`.data` 中非零初始化全局变量、`.bss` 中显式初始化为 `0` 的全局变量）、**`COMMON` 符号**（未初始化全局变量）和 **弱符号**（`__attribute__((weak))`）区分优先级，严格执行 教材 5.3.2（纸书 P.199–201） 的 **5 条规则**：
 
@@ -257,7 +257,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 4. 真题符号表填表对照（2014 秋九 & 2016 秋八）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–201</b><span class="depth">练熟逐符号填表与同名跨类型踩内存分析</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–201</b><span class="depth">历年高频 · 练熟逐符号填表（模块/大小/节）与跨类型同名踩内存</span></p>
 
 - **2014 秋九**（`test.c`：`extern int a[]; #define N 4; int val=0; int sum(){ int i; for(i=0;i<N;i++) val+=a[i]; return val; }`）：
   - `a`：在 `test.o` 符号表中，定义于 `main.o`，**外部**符号（`UND`）；
@@ -286,7 +286,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 链接器单趟扫描算法（`E`、`U`、`D` 三集合）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.202–204</b><span class="depth">命令行调用者在前、库在后，循环依赖需重复库名</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.202–204</b><span class="depth">课件重点 · 命令行调用者在前、静态库在后，循环依赖须重复库名</span></p>
 
 链接器维护三个集合，按命令行参数**严格从左到右扫描一遍**：
 - **`E`**：最终将被合并进可执行文件的 `.o` 模块集合；

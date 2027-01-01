@@ -16,9 +16,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋五</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>样卷未细考但期末必细考！</b>① 异常 vs 中断两大区别（P.331–339）；② IDT 查表、门 DPL 校验（CPL=3 调 DPL=0 报 #GP，int 3/0x80 合法）与硬件响应 8 步（P.339–348）；③ <b>信号机制必考</b>（正常缺页不发信号，非法访存发 SIGSEGV，P.357–362）。</dd>
+  <dd class="ex-line"><span class="tq">师言：“样卷几乎没考第 8 章，实际期末一定会考得比较深入细致”</span><span class="ts">（教超 33:56）</span>！① <b>异常/中断处理过程</b>：<span class="tq">师言：“我反复地讲过，可能出论述题或 300 字回答”</span><span class="ts">（录1221 1:11:32, 1:15:12）</span>（两大区别 + IDTR+号×8 + 门 DPL 权限检测，P.337–345）；② <b>信号机制</b>：<span class="tq">师言：“必须掌握；缺页异常不发信号”</span><span class="ts">（思源 25:42–26:14）</span>（P.357–362），文字题<span class="tq">师言：“这种分是最好拿的”</span><span class="ts">（教超 38:15）</span>。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">8.4 Linux 进程控制（fork/waitpid/execve）明确不考（P.348–357）；8.5.4 setjmp/longjmp 明确不考（P.362–363），第 5 节与 6.2 节直接跳过。</dd>
+  <dd class="ex-line muted">8.4 进程控制：<span class="tq">师言：“从 8.4 开始没怎么细讲，仅挑出信号”</span><span class="ts">（思源 25:38）</span>（P.348–357）；8.5.4 非本地跳转：<span class="tq">师言：“肯定不会在考卷里”</span><span class="ts">（思源 26:32）</span>（P.362–363），第 5 节与 6.2 节跳过。</dd>
 </dl>
 
 前面讨论[指令控制流](/study/flow)与[虚拟地址翻译](/study/walk)时，我们假定程序独占一颗 CPU，按顺序或 `jmp`/`call`/`ret` 一条条跑完。可现实中的计算机时刻面临意外与共享：访问了还没调入主存的页、数组越界写到非法地址、程序调用 `printf` 向操作系统要输出、或者用户按下了 `Ctrl+C`。把这些突如其来的转折统一起来，就是**异常控制流（Exceptional Control Flow，ECF）**。
@@ -36,7 +36,7 @@
 
 ### 1.1 正常控制流与异常控制流
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.327–328, 331–332</b><span class="depth">理解 ECF 涵盖异常、中断、上下文切换与信号</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.327–328, 331–332</b><span class="depth"><span class="tq">师言：“样卷几乎没考第 8 章，实际期末一定会考得比较深入细致”</span><span class="ts">（教超 33:56）</span> · 8.3 及之前全考</span></p>
 
 CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。如果控制流只按顺序递增或经由程序内部的转移指令（`jmp`、`jcc`、`call`、`ret`）跳转，称为**正常控制流**。
 
@@ -49,7 +49,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 
 ### 1.2 程序 vs 进程：两大核心抽象
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.327–329</b><span class="depth">静态文件 vs 执行实例（逻辑流+私有地址空间）；时间区间判并发</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.327–329</b><span class="depth">课件重点 · 静态文件 vs 执行实例（逻辑流+私有地址空间），时间重叠判并发</span></p>
 
 **程序**是存放在磁盘上的静态可执行文件（如编译链接好的 `hello`），就像一份静态菜谱；**进程（Process）**是程序关于某个数据集合的一次动态执行过程，有创建、运行、挂起、终止的生命周期，就像按菜谱实际开火做菜的整个现场。同一个可执行程序可以同时运行多个实例，对应多个相互独立的进程。
 
@@ -87,7 +87,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 
 ### 1.3 进程上下文、上下文切换与内核控制路径
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.329–331</b><span class="depth">上下文切换在内核态保存/恢复寄存器、EIP、CR3 等状态</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.329–331</b><span class="depth">课件重点 · 上下文切换在内核态保存/恢复寄存器、EIP、CR3 等状态</span></p>
 
 单核 CPU 在进程 A 和进程 B 之间来回切换时，为什么进程 A 再次上台时 `%eax` 里的中间值、栈顶指针 `%esp` 和变量不会全乱？因为操作系统完整保存和恢复了**进程上下文（Process Context）**——即进程的物理实体与支持其运行的全部环境信息，分为三层（第 8 章课件 P13–14）：
 
@@ -103,7 +103,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 
 ### 1.4 用户态与内核态
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.330–331</b><span class="depth">必判哪些程序在用户态（Shell/libc）vs 内核态；Cache 缺失不切态</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.330–331</b><span class="depth">历年高频（2023 秋六.8） · 秒判哪些事件切内核态（Cache 缺失不切态）</span></p>
 
 为了防止普通程序随意篡改页表、关闭中断或读写其他进程的内存，处理器在硬件上严格区分两种特权级别（IA-32 中由代码段寄存器 `CS` 的最低 2 位 **CPL，当前特权级** 表示）：
 
@@ -139,7 +139,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 
 ### 2.1 为什么要这样规定“断点”？
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.332–336</b><span class="depth">必考：故障回当前指令重执；陷阱与外部中断回下条指令；终止不返回</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.332–336</b><span class="depth">历年高频（2021 秋八.5） · 故障回当前指令重执；陷阱与外部中断回下条指令；终止不返回</span></p>
 
 - **为什么故障要回到“当前故障指令”？**
   以缺页为例，执行 `movl $0x1, 0x8049028` 时因为页面不在主存，写操作**并没有完成**。操作系统把页面从磁盘装入主存后，必须重新执行这条 `movl` 指令，数据才真正写进去；如果跳过它去执行下一条，程序逻辑就丢了一步。
@@ -149,7 +149,7 @@ CPU 从开机到关机执行的指令地址序列称为 **CPU 的控制流**。�
 
 ### 2.2 外部中断的两类引脚：可屏蔽 vs 不可屏蔽
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.335–337</b><span class="depth">区分 INTR（受 IF 控制）vs NMI（不可屏蔽严重硬件故障）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.335–337</b><span class="depth">课件重点 · 区分 INTR（受 IF 屏蔽）vs NMI（不可屏蔽严重硬件故障）</span></p>
 
 Intel 处理器把外部中断分为两类（第 8 章课件 P35）：
 
@@ -158,7 +158,7 @@ Intel 处理器把外部中断分为两类（第 8 章课件 P35）：
 
 ### 2.3 经典系统思维例题：为什么整数除法错会打印 `Floating point exception`？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.333–334, 343–345</b><span class="depth">表 8.2 · 0 号 #DE 统一映射为 SIGFPE 信号</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.333–334, 343–345</b><span class="depth"><span class="tq">师言：“除零异常由 CPU 内部硬件直接生成 0 号异常”</span><span class="ts">（录1221 1:12:15）</span> · 表 8.2 统一发 SIGFPE</span></p>
 
 看下面两段在 IA-32 + Linux 下编译运行的 C 代码（第 8 章课件 P58）：
 
@@ -182,7 +182,7 @@ printf("%d\n", c);
 
 ### 2.4 识别事件的两条硬件路线：软件识别 vs 向量中断
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.337–339</b><span class="depth">必考区别：异常执行中检测+CPU 给号；中断执行完检测+PIC 放数据线</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.337–339</b><span class="depth"><span class="tq">师言：“两大区别：异常执行中检测+CPU 内部给号；中断执行完检测+PIC 放数据线上”</span><span class="ts">（录1221 1:11:47–1:12:56）</span></span></p>
 
 CPU 检测到异常/中断后，如何找到对应的处理程序入口？（第 8 章课件 P38）
 
@@ -207,7 +207,7 @@ CPU 检测到异常/中断后，如何找到对应的处理程序入口？（第
 
 ### 3.1 256 个向量号与实模式 IVT vs 保护模式 IDT
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.339–341</b><span class="depth">表 8.1 · 记 0 #DE / 3 #BP / 13 #GP / 14 #PF / 128 与 IDTR+号×8</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.339–341</b><span class="depth"><span class="tq">师言：“IDT 表项 8 字节，查表地址 = IDTR + 中断号 × 8”</span><span class="ts">（录1221 1:12:57）</span> · 表 8.1 记 0/3/13/14/128</span></p>
 
 IA-32 / x86-64 支持 **256 种**异常和中断（类型号 `0`–`255`）：
 - **`0`–`31`**：保留给 CPU 内部异常与 NMI（如 `0 #DE` 除法错、`1 #DB` 调试单步、`2 NMI`、`3 #BP` 断点、`4 #OF` 溢出、`5 #BR` 边界检查、`6 #UD` 非法操作码、`8 #DF` 双重故障、`13 #GP` 一般性保护错、`14 #PF` 页故障）。
@@ -224,7 +224,7 @@ IA-32 / x86-64 支持 **256 种**异常和中断（类型号 `0`–`255`）：
 
 ### 3.2 Linux 五类门描述符：如何堵死恶意 `INT n` 漏洞？
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.340–341</b><span class="depth">必考！用户态 CPL=3 调 DPL=0 软中断报 #GP；仅 int 3/0x80(DPL=3) 合法</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.340–341</b><span class="depth"><span class="tq">师言：“问写 int 4 执行报错是什么情况？权限检测没过（DPL=0 vs CPL=3）；int 3/0x80 合法”</span><span class="ts">（录1221 1:13:30–1:15:12）</span></span></p>
 
 IA-32 硬件在格式上定义了三种门描述符：**中断门**（`TYPE=1110B`，进入时硬件**自动清 `IF=0` 关中断**）、**陷阱门**（`TYPE=1111B`，**不修改 `IF`**）、**任务门**（`TYPE=0101B`，用于硬件任务切换）。
 
@@ -249,7 +249,7 @@ CPU 硬件针对**编程异常**（由用户显式执行的 `INT n`、`int 3`、
 
 ### 3.3 IA-32 异常/中断响应 8 步（纯硬件）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.341–343</b><span class="depth">300 字大题必翻：查 IDT/GDT、CPL≤DPL、TSS 切内核栈压断点</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.341–343</b><span class="depth"><span class="tq">师言：“异常和中断的处理过程我反复讲过，可能出论述题或 300 字回答”</span><span class="ts">（录1221 1:11:32, 1:15:12 / 教超 34:36）</span></span></p>
 
 每条指令执行过程中（内部异常）或执行完毕后（外部中断），CPU 硬件一旦检测到事件，在取下一条指令前，自动按以下 8 步完成响应（第 8 章课件 P46、复习课件 P48）：
 
@@ -270,7 +270,7 @@ CPU 硬件针对**编程异常**（由用户显式执行的 `INT n`、`int 3`、
 
 ### 3.4 内核软件处理三阶段与 `iret` 返回 4 步
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.343–345</b><span class="depth">表 8.2 · 内核软件准备(保现场)/处理/恢复 + 硬件 iret 弹栈 4 步</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.343–345</b><span class="depth">历年高频（2023 秋五） · 内核保现场/处理/恢复 + 硬件 iret 弹栈 4 步</span></p>
 
 进入处理程序后，工作交接给 Linux 内核软件（第 8 章课件 P55、P63）：
 
@@ -297,7 +297,7 @@ CPU 硬件针对**编程异常**（由用户显式执行的 `INT n`、`int 3`、
 
 ### 3.5 完整走查：作业 8.5 · `int $0x80` 系统调用响应全过程
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.345–348, 368</b><span class="depth">表 8.3 · 不用背调用号（开卷翻此页），走通 %eax→int $0x80→system_call</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.345–348, 368</b><span class="depth"><span class="tq">师言：“系统调用号不用背，查一下就行；放 eax → int 0x80 → system_call”</span><span class="ts">（录1221 1:15:50–1:16:43）</span></span></p>
 
 用户程序调用 `write(1, "hello, world!\n", 14)`，其在 IA-32 + Linux 下的封装函数汇编为（第 8 章课件 P67–69、作业 8.5）：
 
@@ -344,7 +344,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.1 硬件先抛异常，软件再判“可恢复”还是“判死刑”
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.341–345, 308</b><span class="depth">MMU 写 CR2 抛 #PF(14) → do_page_fault 查 vm_area_struct 分流</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.341–345, 308</b><span class="depth"><span class="tq">师言：“MMU 检测非法访存→页故障→内核判别非正常缺页→发 SIGSEGV”</span><span class="ts">（教超 38:50–40:25）</span></span></p>
 
 当程序执行一条访存指令（取指或读写操作数）时，在保护模式下必须经 MMU 将逻辑地址经分段、分页转换为物理地址。因为 Linux 采用**平坦分段模型**（所有用户/内核段基址为 `0`、限界为 `4GB`），段界限检查对 32 位线性地址几乎全部放行，**真正的地址边界、存在性、读写权限（R/W）和用户/内核特权（U/S）检查全部落在分页机制的页表项（PTE）上**。
 
@@ -372,7 +372,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.2 深度辨析：`#PF(14)` vs `#GP(13)` vs `SIGSEGV` 与 2019 秋第五题旧答案
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.339–345</b><span class="depth">分页越界/写只读页统一答 #PF(14) 发 SIGSEGV；特权越级为 #GP(13)</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.339–345</b><span class="depth">答题避坑 · 分页越界/写只读页统一答 #PF(14)→SIGSEGV；特权越级为 #GP(13)</span></p>
 
 很多同学翻看 <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2019 秋第五题</a> 官方参考答案时会彻底懵掉：为什么课件第 21、26、56 页和作业 8.4 明明写越界访问是 **14 号页故障 `#PF`**，2019 年官方旧答案却写了 **13 号 `#GP`**？
 
@@ -403,7 +403,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.3 真题实战：2023 秋三.2 与第五题（10 分 · 300 字标准范式）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.341–345, 357–362</b><span class="depth">高分论述母题：异常检测 → 硬件响应切内核栈 → 内核判非法发 SIGSEGV</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.341–345, 357–362</b><span class="depth"><span class="tq">师言：“文字题这种分是最好拿的，没看懂前面代码也能套第 8 章拿大分”</span><span class="ts">（教超 38:15–38:50）</span></span></p>
 
 先看前因（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋卷一、三.2、五</a>）：
 - `main.c` 定义了已初始化全局数组 `float ar[0x100000] = { 1.0 };`（**强符号**，大小 $2^{20} \times 4\text{ B} = 4\text{ MB}$）；
@@ -420,7 +420,7 @@ int   $0x80          # 陷阱指令，陷入内核
 
 ### 4.4 逐步算例：作业 8.4（区分合法缺页、静默覆盖、段错误与除 0）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.365–369</b><span class="depth">必做习题：分辨合法缺页、同页静默覆盖、写只读段与未映射越界</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.365–369</b><span class="depth"><span class="tq">师言：“强烈建议把平时作业和题库未布置题再过一遍”</span><span class="ts">（教超 40:31）</span> · 作业 8.4 辨析四类结局</span></p>
 
 看 作业 8.4（教材习题 8.4，高度类似的例题见 第 8 章课件 P22–26）：
 
@@ -450,7 +450,7 @@ main() {
 
 ## 5. Linux 进程控制：`fork`、`execve`、`waitpid` 与 `exit`
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.348–357</b><span class="depth">8.4 复习课与复习课件 P46 均明确不要求，整节跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.348–357</b><span class="depth"><span class="tq">师言：“从 8.4 开始课上没怎么细讲（仅挑出信号）”</span><span class="ts">（思源 25:38）</span> · 复习课件 P46 不要求，整节跳过</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -516,7 +516,7 @@ int main() {
 
 ### 6.1 信号机制：软件层的异步通知
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.357–362</b><span class="depth">必考！内核发信号交用户态处理；牢记正常缺页不发信号</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.357–362</b><span class="depth"><span class="tq">师言：“信号在异常处理中的作用必须掌握；缺页异常不发信号，很多其他异常发信号在用户态处理”</span><span class="ts">（思源 25:42–26:31 / 教超 34:55）</span></span></p>
 
 **信号（Signal）**是 Linux 在软件层通知进程“发生了某类事件”的小整数编号，可由内核（检测到硬件异常如 `SIGFPE`/`SIGSEGV`，或外部事件如子进程终止 `SIGCHLD`）发出，也可由其他进程发出。
 
@@ -536,7 +536,7 @@ int main() {
 
 ### 6.2 非本地跳转：`setjmp`/`longjmp` 与 `sigsetjmp`/`siglongjmp`
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.362–363</b><span class="depth">8.5.4 复习课明确排除“肯定不会出现在考卷里”，跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.362–363</b><span class="depth"><span class="tq">师言：“非本地跳转肯定不会在考卷里，没必要去考”</span><span class="ts">（思源 26:32）</span> · 直接跳过</span></p>
 
 普通函数返回只能顺着栈帧一层层 `ret` 退回去；C 标准库提供的**非本地跳转**属于**用户级异常控制流**，可以直接从深层嵌套函数或信号处理程序“瞬移”回外层预设的恢复点（第 8 章课件 P96–99）：
 

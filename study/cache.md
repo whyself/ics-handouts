@@ -21,9 +21,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋四</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>10–20 分必考应用大题！</b>① 地址划分与总位数（数据区×8、Valid、指令 Cache 无 Dirty、写回加 Dirty、多路加 LRU，P.254–261）；② 查表判命中；③ 小程序命中率（非对齐跨块、行列冲突、取指预装入与低 12 位不变性，P.270–273）。</dd>
+  <dd class="ex-line">第六章核心大题！① <b>地址映射与总容量</b>：<span class="tq">师言：“两件最基本的事情：算 Cache 大小（不管是考研还是什么都会考）和算命中率”</span><span class="ts">（录1221 57:32, 1:03:02）</span>，数据区千万乘 8、指令 Cache 无 Dirty、没提脏位不用加（<span class="ts">录1221 58:52, 1:01:49, 1:27:30</span>，P.254–261）；② <b>命中率应用大题</b>：<span class="tq">师言：“明确出应用题，求缺失率/命中率”</span><span class="ts">（思源 21:45）</span>，注意取指预装入与低 12 位不变性（<span class="ts">教超 29:52 / 录1221 1:28:15</span>，P.270–273）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">除 LRU 外的其他替换算法明确不考（P.261–264 仅看 LRU）。</dd>
+  <dd class="ex-line muted">除 LRU 外的替换算法：<span class="tq">师言：“无非就是 LRU，不用去管那个替换，到目前为止好像还没怎么考过”</span><span class="ts">（录1221 57:13）</span>（P.261–264），3.1 节跳过。</dd>
 </dl>
 
 Cache 是 ICS 期末卷中**出镜率最高、计算变化最多、也最容易一步算错满盘皆输**的核心模块。从最基础的“地址三段怎么切、总容量加不加脏位和 LRU 位”，到“非对齐数组跨了几个块”、“行列优先为什么差 16 倍缺失率”，再到“结合反汇编追踪代码 Cache 到底缺不缺”，几乎每份真题都有 10 到 25 分的大题围绕 Cache 展开。这一篇把所有规则、口径和历年真题的套路一次串起。
@@ -52,7 +52,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ### 1.1 物理地址三段切分与三种映射规则
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.254–261</b><span class="depth">必考！图 6.21 给 C/B/E/m 秒算行数 L、组数 S 及 Tag/CI/CO</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.254–261</b><span class="depth"><span class="tq">师言：“第一个必须掌握的是映射关系，如果这个还不知道那就没办法了”</span><span class="ts">（录1221 56:08 / 教超 31:01）</span> · Tag/CI/CO</span></p>
 
 设按字节编址的**物理地址**宽 $m$ 位，主存块大小为 $B = 2^b$ 字节，Cache 数据区总容量为 $C$ 字节，则：
 - **Cache 总行数**：$L = \dfrac{C}{B}$；
@@ -83,7 +83,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ### 1.2 查表判断命中的硬规则（与 2015 秋四真题演练）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.254–261</b><span class="depth">严查 Valid==1 且 Tag 相等，警惕 Tag 对但 V=0 陷阱</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.254–261</b><span class="depth"><span class="tq">师言：“可能像作业一样给出该行/组标记位，让你判在不在 Cache 里”</span><span class="ts">（录1221 56:30）</span> · 严查 V==1 且 Tag 相等</span></p>
 
 硬件拿到物理地址 `(Tag, Index, Offset)` 后，执行严格的三步：
 1. 用 `Index` 选出唯一的 Cache 组（直接映射即选出唯一一行）；
@@ -121,7 +121,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ## 2. Cache 总容量计算：标记、有效、脏位与 LRU 位口径
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.254–261, 264–266</b><span class="depth">必考 3–4 分：数据×8、Valid 必加、指令无 Dirty、2 路附注每组 1b</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.254–261, 264–266</b><span class="depth"><span class="tq">师言：“两件最基本的事之一：算 Cache 大小”“别忘乘 8；指令 Cache 无 Dirty；没提脏位不用加”</span><span class="ts">（录1221 57:32–1:02:16, 1:27:30 / 教超 31:37）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -184,7 +184,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ### 3.1 替换算法：为什么 LRU 比 FIFO 更可靠？
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.261–264</b><span class="depth">除 LRU 外其余替换算法明确不考，只需懂 LRU 淘汰与位数</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.261–264</b><span class="depth"><span class="tq">师言：“无非就是 LRU，不用去管那个替换，到目前为止好像还没怎么考过”</span><span class="ts">（录1221 57:13）</span> · 仅懂 LRU 即可</span></p>
 
 组相联或全相联 Cache 发生缺失且目标组已满时，必须挑出一行淘汰：
 - **FIFO（先进先出）**：淘汰最早进入该组的块，不管它最近有没有被频繁使用。FIFO **不是栈算法**，增大每组行数反而可能导致命中率下降（即 Belady 异常，见课件 P99）。
@@ -195,7 +195,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ### 3.2 写策略与 Cache 一致性
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.264–266</b><span class="depth">写回+写分配（有 1b Dirty）vs 直写+非写分配（无 Dirty）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.264–266</b><span class="depth"><span class="tq">师言：“Write-back 回写策略每行千万别忘多加 1 个 Dirty 位”</span><span class="ts">（教超 32:22）</span> · 写回+写分配 vs 直写+非写分配</span></p>
 
 写操作比读操作复杂，因为修改了 Cache 副本后，必须处理 **Cache 与主存数据一致**的问题（课件 P106–108）：
 
@@ -226,7 +226,7 @@ Cache 用高速 **SRAM** 制作在 CPU 芯片内部，用来存放主存中近�
 
 ### 4.1 3C 缺失分类与平均访存时间（AMAT）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.266–269</b><span class="depth">强制/容量/冲突缺失 + AMAT = T_hit + MR × T_penalty</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.266–269</b><span class="depth">课件重点 · 强制/容量/冲突缺失 + AMAT = T_hit + MR × T_penalty</span></p>
 
 所有 Cache 缺失按成因分为三大类（**3C 模型**）：
 1. **强制缺失 / 冷缺失（Compulsory / Cold Miss）**：数据块**第一次**被访问时不在空 Cache 中，哪怕 Cache 无限大也无法避免。增大块大小 $B$ 可借空间局部性摊薄冷缺失，但块太大反而使行数减少、冲突加剧且缺失损失变大（课件 P109）。
@@ -246,7 +246,7 @@ $$\text{AMAT} = T_a = p \cdot T_c + (1 - p) \cdot (T_c + T_m) = T_c + (1 - p) \c
 
 ### 4.2 Cache 缺失对 CPU 执行时间（CPI）的影响
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.270–273</b><span class="depth">例 6.11 · CPI_实际 = CPI_理想 + MR_I·P + f_mem·MR_D·P</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.270–273</b><span class="depth">课件重点（例 6.11） · CPI_实际 = CPI_理想 + MR_I·P + f_mem·MR_D·P</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -284,7 +284,7 @@ $$\text{CPI}_{\text{实际}} = \text{CPI}_{\text{理想}} + \text{MR}_I \cdot P 
 
 ### 5.1 题型一：非块对齐数组的跨块计数与顺序命中率
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.270–273</b><span class="depth">必考大题！用 ⌊末址/B⌋−⌊首址/B⌋+1 算跨块，分母为程序访存数</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.270–273</b><span class="depth"><span class="tq">师言：“明确出应用题，给一小段程序求缺失率/命中率”“不会考太复杂，每块首次 miss 后续 hit”</span><span class="ts">（思源 21:45 / 录1221 1:03:02）</span></span></p>
 
 ::: warn 顶级避坑公式：起始地址不对齐时，跨块数不是“总大小 / 块大小”。
 设数组首地址为 $A_{\text{start}}$，总字节数为 $N$，则最后一个字节的地址为 $A_{\text{end}} = A_{\text{start}} + N - 1$，块大小为 $B = 2^b$：
@@ -318,7 +318,7 @@ $$\text{首块号} = \lfloor A_{\text{start}} / B \rfloor, \qquad \text{末块�
 
 ### 5.2 题型二：行优先 vs 列优先与冲突抖动（2023 秋四 + 2015 秋五）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.270–273</b><span class="depth">必考大题！算映射周期 S×B，步长撞整数倍即同组全冲突抖动</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.270–273</b><span class="depth">历年高频大题（2023 秋四） · 算映射周期 S×B，步长撞整数倍即同组全冲突抖动</span></p>
 
 计算二维数组访问缺失率时，养成**先算“组映射周期”再看“步长模同余”**的铁律：
 
@@ -362,7 +362,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 
 ### 5.3 题型三：代码 Cache 分析与反汇编控制流追踪
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.270–273, 293</b><span class="depth">必考大题！必写低 12 位页内不变性证明，并查前序指令预装入</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.270–273, 293</b><span class="depth"><span class="tq">师言：“取指先查前序指令是否已装入该块”“虚实低 12 位不变性要稍微提一下”</span><span class="ts">（教超 29:52 / 录1221 1:28:15）</span></span></p>
 
 近十年南大期末最经典的特色题之一就是**代码 Cache（指令 Cache）大题**（**2016 秋十** 20 分、**2019 秋八** 24 分）。它把反汇编地址、页内偏移与 Cache 组号巧妙绑在一起：
 
@@ -398,7 +398,7 @@ $$\text{Cache 单路容量（组映射周期）} = S \times B = \frac{C}{E}$$
 
 ### 5.4 题型四：多路组相联 + LRU 栈帧保活分析（2021 秋六(3)(4)）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.261–264, 270–273</b><span class="depth">理解多路组相联下高频栈块在 LRU 中如何免遭淘汰</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.261–264, 270–273</b><span class="depth">历年高频母题（2021 秋六） · 多路组相联下高频栈块在 LRU 中如何免遭淘汰</span></p>
 
 最后来看一个非常巧妙的新变式——**<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六(3)(4)</a>**，把结构体对齐、Cache 组号和 **LRU 保活**揉成一题：
 

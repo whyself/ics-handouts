@@ -12,10 +12,10 @@
   <dd>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋空白原卷（P1–7）</a></span>
   </dd>
-  <dt class="ex-must">考情</dt>
-  <dd class="ex-line"><b>全卷高还原</b>：第 2 页未编号栈帧题为 6 分必答；二.1（1 强压 COMMON）、三/四（跨页与列优先冲突）、五（10 分异常论述）均为期末最高频题型。</dd>
+  <dt class="ex-high">考情</dt>
+  <dd class="ex-line high-line"><b>全卷高还原</b>：第 2 页未编号栈帧题（6 分必答）、二.1（强压 COMMON）、三/四（跨页与列优先冲突）、五（10 分异常论述）均为期末最高频母题。</dd>
   <dt class="ex-skip">提示</dt>
-  <dd class="ex-line muted">未编号栈帧题中的 x87 浮点指令（*3.3.5）今年复习课已划掉不考，重点练 ESP 追踪与栈帧布局即可。</dd>
+  <dd class="ex-line muted">未编号栈帧题含 x87 浮点指令（*3.3.5），师言今年<span class="tq">师言：“汇编肯定不会出现浮点指令”</span><span class="ts">（录1221 00:35）</span>，重点练 ESP 追踪与栈帧布局即可。</dd>
 </dl>
 
 <PaperPad id="paper23" />

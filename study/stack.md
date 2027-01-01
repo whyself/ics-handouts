@@ -18,9 +18,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋未编号栈题</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>第一必考大题！IA-32 手画栈帧</b>（跟踪每步 ESP，警惕连调 3 次考第 3 次栈帧，P.122–136）；<b>x86-64 整型/指针传参</b>（前 6 寄存器及 32/16/8 位子名 + 第 7 起走栈，P.136–141）。</dd>
+  <dd class="ex-line">① <b>第一必考大题：手画 IA-32 栈帧</b>——<span class="tq">师言：“画栈帧——必考啊！”“第四章最核心的是会画函数的栈帧”</span><span class="ts">（教超 18:23 / 录1221 18:10）</span>，以汇编为准、逐条盯 ESP（警惕往年“连调 3 次考第 3 次栈帧”变式，<span class="ts">录1221 31:00</span>，P.122–136）；② <b>x86-64 整型/指针传参</b>：<span class="tq">师言：“其他不考，但这个要知道”“前 6 个走寄存器，超出走栈，可以翻书”</span><span class="ts">（录1221 32:03–35:33）</span>（P.136–141）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">*4.1.7 x86-64 浮点 XMM 传参与复杂返回值明确不考（P.141–142）；函数开头 16B 栈对齐指令不考（P.125）。</dd>
+  <dd class="ex-line muted">*4.1.7 x86-64 浮点 XMM 传参与复杂返回值：<span class="tq">师言：“不考这个浮点”“不在考试范围内”</span><span class="ts">（思源 05:46, 07:06 / 录1221 32:43）</span>（P.141–142）；函数开头 16B 栈对齐：<span class="tq">师言：“大家不用管，不会考”</span><span class="ts">（录1221 13:07）</span>（P.125）。</dd>
 </dl>
 
 <div class="chips">
@@ -49,13 +49,13 @@
 
 ### 1. 为什么非用“栈”不可？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–123</b><span class="depth">LIFO 特性与为何不单独存旧 ESP（靠 EBP+leave 恢复）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–123</b><span class="depth"><span class="tq">师言：“为什么不用保存 ESP？因为返回交界处就能确定，只有旧栈底 EBP 必须保存”</span><span class="ts">（录1221 21:35）</span></span></p>
 
 函数调用天然满足**后进先出（LIFO）**：最后被调用的函数总是最先执行完毕并返回。x86 架构的用户栈位于高地址区域（IA-32/Linux 典型地址如 `0xbfffxxxx`），**从高地址向低地址生长**——入栈（`push`）使栈顶指针 `%esp` **减小**，出栈（`pop`）使 `%esp` **增大**。每次进入一个新函数，就从当前栈顶往下再切一段空间作它的栈帧；函数返回时把这段空间原样回收。
 
 ### 2. 调用者 P 与被调用者 Q 的六步接力
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125</b><span class="depth">第一必考！图 4.1 熟记 call / push %ebp / leave / ret 每步 ESP±4</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125</b><span class="depth"><span class="tq">师言：“画栈帧——必考啊！”“第四章最核心是会画栈帧”“push/pop 别漏 ESP±4”</span><span class="ts">（教超 18:23 / 录1221 18:10, 29:43）</span></span></p>
 
 设过程 `P` 调用过程 `Q`，整个生命周期分为六个标准步骤（课件 P6、P11）：
 
@@ -82,7 +82,7 @@
 
 ### 3. 寄存器保存约定、16 字节对齐与省帧指针
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.123–125</b><span class="depth">Caller(EAX/ECX/EDX) vs Callee(EBX/ESI/EDI)；16B 栈对齐指令不考</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.123–125</b><span class="depth"><span class="tq">师言：“函数开头栈对齐指令大家不用管，不会考大家的”</span><span class="ts">（录1221 13:07）</span> · 记 Caller vs Callee 保存寄存器</span></p>
 
 - **调用者保存寄存器（Caller-saved）**：`EAX`、`ECX`、`EDX`。被调用者 Q 可以放手使用，无需压栈保存；如果 P 希望调用 Q 回来后里面的值还在，P 自己必须在 `call` 前保存。因此**编译器应优先分配 `EAX`/`ECX`/`EDX`** 以省去准备/结束阶段的压栈出栈开销。
 - **被调用者保存寄存器（Callee-saved）**：`EBX`、`ESI`、`EDI`（以及负责维护栈帧结构的 `EBP`、`ESP`）。如果 Q 想用其中任意一个，**必须**在准备阶段先压栈保存，结束阶段弹出恢复，保证 P 看来它们的值纹丝未动。
@@ -104,7 +104,7 @@
 
 ### 1. 作用域 vs 生存期：从虚拟内存位置彻底分清
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.125–127</b><span class="depth">auto 住栈帧运行时初始化 vs static 住 .data/.bss 静态初始化</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.125–127</b><span class="depth"><span class="tq">师言：“必须以汇编为准判断局部变量是否在栈帧中（可能被放进寄存器）”</span><span class="ts">（教超 18:40 / 录1221 22:45）</span></span></p>
 
 很多初学者搞混“哪里能访问（作用域）”和“什么时候存在（生存期）”。把两件事映射到底层内存映像（详见[ELF、符号与加载](/study/elf)），立刻一目了然：
 
@@ -123,7 +123,7 @@
 
 ### 2. 按值传递 vs 按地址传递
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.127–132</b><span class="depth">读懂传值副本与传指针地址在压栈汇编上的差异</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.127–132</b><span class="depth"><span class="tq">师言：“函数调用过程和参数的传递都要熟悉”</span><span class="ts">（录1221 21:51）</span> · 读懂压值副本 vs 压指针地址</span></p>
 
 用 课件 P13–16 的两个典型案例直击本质：
 - **按值传递** `swap(a, b)`：调用者把 `a` 和 `b` 的数值副本（15 和 22）放进参数区 `8(%ebp)` 和 `12(%ebp)`。被调函数内部哪怕把 `8(%ebp)` 和 `12(%ebp)` 互换了，改的也是**参数区里的副本**；一旦返回，原变量 `a` 和 `b` 原封不动。
@@ -133,7 +133,7 @@
 
 ### 3. 返回值放在哪里？
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.133–136</b><span class="depth">IA-32 放 EAX（64 位 EDX:EAX）；x86-64 放 RAX（浮点/结构返回不考）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.133–136</b><span class="depth"><span class="tq">师言：“x86-64 复杂返回规则不在考试范围，只记整数返回值通过 EAX/RAX 传递”</span><span class="ts">（思源 07:06–07:25）</span></span></p>
 
 | 平台架构 | 整数 / 指针返回值 | 浮点返回值 |
 | --- | --- | --- |
@@ -144,7 +144,7 @@
 
 ## 三、递归调用与循环的时空代价
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.132–133</b><span class="depth">懂多层独立栈帧开销；警惕“连调 3 次考第 3 次栈帧”变式</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.132–133</b><span class="depth"><span class="tq">师言：“往年考过连调三次（add/printf/…），跳过前两次直接让你画第三次调用时的栈帧”</span><span class="ts">（录1221 31:00–32:00）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -183,7 +183,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 1. IA-32 vs x86-64 调用约定核心对照表
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.136–141</b><span class="depth">考场必翻！查 6 个整型寄存器子名与第 7 起走栈（*4.1.7 XMM 不考）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.136–141</b><span class="depth"><span class="tq">师言：“64 位其他不考，但数据宽度、对齐、前 6 参走寄存器/第 7 起走栈要知道，可以翻书”</span><span class="ts">（教超 00:08 / 录1221 32:03–35:33）</span></span></p>
 
 | 比较维度 | IA-32 / Linux (`i386 System V ABI`) | x86-64 / Linux (`AMD64 System V ABI`) |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 2. 跨架构神题：`double a = 10; printf("a = %d\n", a);` 为什么结果全不同？
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.136–142</b><span class="depth">依赖已划掉的 *4.1.7 XMM 与不考的 Win64，选看即可</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.136–142</b><span class="depth"><span class="tq">师言：“4.1.7 浮点参数传递划掉不考”“肯定不会加 Windows”</span><span class="ts">（思源 05:46, 08:24 / 录1221 32:43）</span></span></p>
 
 这是 课件 P50–54 和 教材 4.1.6–4.1.7（纸书 P.136–142，*4.1.7 不考） 的王牌对比案例。先写出 `double 10.0` 的 64 位 IEEE 754 编码：$10 = 1.01_2 \times 2^3$，阶码 $1023 + 3 = 1026 = \text{0x402}$，尾数高 2 位 `01`，故 64 位机器数为 **`0x40240000_00000000`**（低 32 位全 `0`，高 32 位 `0x40240000`）。
 
@@ -244,7 +244,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 真题 1：官方样卷六 & 样卷九（`sort` 栈帧与绝对虚拟地址）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125, 133–136</b><span class="depth">必练母题：分清 &#36;24(十进制) vs &#36;0x10(十六进制)，标明执行前后 ESP</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125, 133–136</b><span class="depth"><span class="tq">师言：“样卷考执行到某条指令时栈帧和 EBP/ESP；分清 &#36;24（十进制）与 0x24（十六进制）”</span><span class="ts">（录1221 23:47, 25:10, 1:20:52）</span></span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -278,7 +278,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 真题 2：2019 秋第四题（`main` 与 `fun` 栈帧 + 浮点 `double` 布局）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–132</b><span class="depth">练双栈帧衔接（注：今年卷面汇编不出现浮点指令）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–132</b><span class="depth">历年真题 · 练双栈帧衔接（注：<span class="tq">师言：“今年汇编肯定不出现浮点指令”</span><span class="ts">（录1221 00:35）</span>）</span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -308,7 +308,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 真题 3：2021 秋第一题（`main` 调用 `getbyte` 的双栈帧衔接）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125</b><span class="depth">高还原双栈帧必练母题，务必独立亲手重画</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–125</b><span class="depth">历年高频母题 · 双栈帧衔接必练，逐条核对 call/leave/ret 后的 ESP</span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -338,7 +338,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 真题 4：2023 秋未编号栈帧题（含 x87 `float` 提升为 `double` 传给 `printf`）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–125</b><span class="depth">练实参压栈顺序与 printf 槽位（忽略 x87 浮点指令细节）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–125</b><span class="depth">历年真题 · 练实参压栈顺序与 printf 槽位（忽略已划掉的 x87 浮点指令细节）</span></p>
 
 <dl class="sources">
   <dt>资料</dt>

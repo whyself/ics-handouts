@@ -17,9 +17,9 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋二.2</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line"><b>32 位重定位大题</b>：仅考 <b>R_386_32</b>（S+A）与 <b>R_386_PC32</b>（S+A−P），无论 .o 或可执行文件都要会逐字节自查；<b>别漏 .data 指针初始化重定位</b>（P.204–209）；动态链接仅考优点与相对 PC 思想（P.209–214）。</dd>
+  <dd class="ex-line"><span class="tq">师言：“重定位我们以前也是会考的”</span><span class="ts">（录1221 46:32）</span>：去掉 PIC 后 32 位只剩 <b>R_386_32</b> 与 <b>R_386_PC32</b>（<span class="ts">教超 04:08</span>）；链接前 .o 与链接后均须会无表自查（<span class="tq">师言：“无非就是全局变量和函数调用”</span><span class="ts">（录1221 47:26）</span>，且<b>别漏 .data 区改 4 字节</b>，<span class="ts">录1221 49:58</span>，P.204–209）；动态链接只记优点与相对 PC（<span class="tq">师言：“就这一个概念，其他不用管”</span><span class="ts">（录1221 54:27）</span>）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">*5.5.4 PIC 细节与 GOT + PLT 延迟绑定明确不考（P.214–218），4.2 与第五节直接跳过。</dd>
+  <dd class="ex-line muted">*5.5.4 PIC/PIE 与 GOT+PLT 延迟绑定：<span class="tq">师言：“PIC 肯定不会考，这是第二个划的”“这个我们就不看了”</span><span class="ts">（思源 03:30 / 录1221 53:25）</span>（P.214–218），4.2 与第五节整节跳过。</dd>
 </dl>
 
 <div class="chips">
@@ -58,7 +58,7 @@
 
 ### 考场核心技能：如何逐字节精准数出 `r_offset`？
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.204–205</b><span class="depth">必考大题！无表自查 .o 与可执行文件，别漏 .data 指针重定位</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.204–205</b><span class="depth"><span class="tq">师言：“重定位以前也是会考的；可能不给重定位条目，自己揪出全局和 call，别漏 .data 改 4 字节”</span><span class="ts">（录1221 46:32–51:41 / 教超 23:23）</span></span></p>
 
 给一份 `.o` 文件的反汇编让你填“引用偏移量、目标符号名、重定位类型”（2021 秋五、2023 秋二.2），丢分重灾区有两个：**数错指令前缀字节数导致偏移量差 1–2 字节**，以及**把常数 `0` 误认成需要重定位的地址**。
 
@@ -104,7 +104,7 @@
 
 ### 1. 绝对地址重定位 `R_386_32`
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.206–207</b><span class="depth">图 5.17 · S + A，警惕非零偏移加数与 .rel.data 指针初值</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.206–207</b><span class="depth"><span class="tq">师言：“去掉 PIC 后 32 位只剩 R_386_32 和 R_386_PC32”“&lt;5 字节指令全排除，再排除普通立即数”</span><span class="ts">（教超 04:08–06:35）</span></span></p>
 
 $$\text{重定位值} = S + A = \text{ADDR}(r\_\text{sym}) + \text{init}$$
 
@@ -115,7 +115,7 @@ $$\text{重定位值} = S + A = \text{ADDR}(r\_\text{sym}) + \text{init}$$
 
 ### 2. PC 相对地址重定位 `R_386_PC32`
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.207–209</b><span class="depth">图 5.20 · S + A − P = S − NextPC（call 占位 A=−4），小端写入</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.207–209</b><span class="depth"><span class="tq">师言：“函数内单字节跳转不重定位；函数间 call 必用 R_386_PC32 重定位”</span><span class="ts">（教超 07:12 / 录1221 49:40）</span> · S+A−P</span></p>
 
 $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADDR}(\text{.text}) + r\_\text{offset}) - \text{init}\Big)$$
 
@@ -137,7 +137,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 1：2019 秋六 & 七（重定位识别 + `call` 4 字节手算）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.204–209</b><span class="depth">看可执行文件识别重定位点并手算 call 小端 4 字节</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.204–209</b><span class="depth"><span class="tq">师言：“左侧 0x0 开头未重定位，0x8048 开头已重定位；无论给哪种都要会找”</span><span class="ts">（录1221 46:55 / 教超 24:26）</span></span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -166,7 +166,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 2：2021 秋五（跨两个 `.o` 模块逐字节列出全部 7 处重定位）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.204–209</b><span class="depth">必练母题：逐字节填全 .rel.text（含 66 89 14 85 等长头指令）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.204–209</b><span class="depth"><span class="tq">师言：“期末经常要求写出重定位项三要素：offset、目标符号、重定位类型”</span><span class="ts">（教超 03:00, 12:28）</span> · 必刷母题</span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -191,7 +191,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 真题 3：2023 秋二.2（`main.o` 全部 4 处重定位，含非零加数 `0x8000`）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.204–209</b><span class="depth">练含非零偏移加数的绝对重定位与外部函数调用</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.204–209</b><span class="depth"><span class="tq">师言：“见到 .o 里 00 00 00 00 要结合 C 代码区分常量 0 还是待重定位占位符”</span><span class="ts">（教超 23:23）</span></span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -228,7 +228,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 1. 为什么静态链接不够用？共享库（`.so`）与两种动态链接
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.209–214</b><span class="depth">5.5.1–5.5.3 要求：动态链接三大优点与相对 PC 引用思想</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.209–214</b><span class="depth"><span class="tq">师言：“掌握动态链接的好处”“所有对符号引用改成相对 PC 使用，就这一个概念，其他不用管”</span><span class="ts">（思源 03:54 / 录1221 54:27）</span></span></p>
 
 静态库（`.a`）会把 `printf` 等库函数代码直接复制进每一个可执行文件里——导致三大痛点：**浪费磁盘**（成千上万个程序各存一份 `libc`）、**浪费内存**（并发运行上百进程时内存里挤满相同的 `printf` 副本）、**更新困难**（库修补安全漏洞后所有程序都得重新链接）。
 
@@ -246,7 +246,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ### 2. 位置无关代码（PIC）：不改一字节代码如何跑在任意地址？
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.214–218</b><span class="depth">*5.5.4 两场复习课明确划掉不考，直接跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.214–218</b><span class="depth"><span class="tq">师言：“PIC 肯定不会考，这是第二个划的”</span><span class="ts">（思源 03:30–03:54）</span> · 直接跳过</span></p>
 
 共享库 `.so` 要被进程 A 映射到 `0x40010000`，同时被进程 B 映射到 `0x40080000`，却还要在物理内存中**共享同一份只读代码页**。如果在加载时直接修改 `.text` 节里的地址（文本重定位），就会破坏代码页共享（触发写时复制，丧失省内存的意义）。
 
@@ -267,7 +267,7 @@ $$\text{重定位值} = S + A - P = \text{ADDR}(r\_\text{sym}) - \Big((\text{ADD
 
 ## 五、GOT + PLT 延迟绑定（Lazy Binding）全流程
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.214–218</b><span class="depth">*5.5.4 延迟绑定细节明确不考，整节直接跳过</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.214–218</b><span class="depth"><span class="tq">师言：“这个我们就不看了……就相对 PC 这一个概念，其他大家不用管”</span><span class="ts">（录1221 53:25, 54:36）</span> · 整节跳过</span></p>
 
 <dl class="sources">
   <dt>资料</dt>

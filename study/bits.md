@@ -11,9 +11,9 @@
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 2 章</a></span>
   </dd>
   <dt class="ex-must">必考</dt>
-  <dd class="ex-line">自学必考章！<b>加减与四大标志位</b>（ZF/SF/OF/CF，P.49–53）；<b>类型转换与符号扩展</b>（char 默认 signed、等宽混算转无符号，P.30–32）；<b>大小端判别</b>（仅举单一多字节数据，P.43–47）；位运算/移位（P.47–49）。</dd>
+  <dd class="ex-line">自学必考特例——<span class="tq">师言：“第二章没讲但是会考”</span><span class="ts">（思源 14:51）</span>！① <b>整数加减标志位</b>：<span class="tq">师言：“唯一需要大家掌握的就是对条件标志位的影响”</span><span class="ts">（录1221 03:35）</span>（P.49–53）；② <b>char 默认 signed</b>：<span class="tq">师言：“无论写不写 signed，都按 signed char 处理”</span><span class="ts">（思源 09:00）</span>，大题常考 tricky 符号扩展（P.30–32）；③ 常考位运算、截断扩展与大小端（<span class="tq">师言：“大小端看情况”</span><span class="ts">（教超 25:59）</span>，P.43–49）。</dd>
   <dt class="ex-skip">不考</dt>
-  <dd class="ex-line muted">汉字与字符编码细节明确不考（仅记字符串末尾 '\0'，P.38–41）；禁带计算器，复杂乘除弱化（上限 8 位×8 位，P.53–57）。</dd>
+  <dd class="ex-line muted"><span class="tq">师言：“汉字编码没讲，肯定不考”</span><span class="ts">（思源 18:38）</span>（唯一记字符串末尾 '\0'，P.38–41）；<span class="tq">师言：“考试不能带计算器”</span><span class="ts">（思源 15:43）</span>，乘除弱化（上限 8 位×8 位选择，除法概率更低，<span class="ts">思源 16:05</span>，P.53–57）。</dd>
 </dl>
 
 <a href="https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_1.pdf" target="_blank" rel="noopener">复习提纲第 2 条</a>和 第 2 章课件 P5 一开篇就抛出一道灵魂拷问：“机器数 `01110011` 的值是多少？”标准答案只有三个字——**不知道**。
@@ -40,7 +40,7 @@
 
 ### 1.1 位、字节与容量单位
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.19–21, 41–43</b><span class="depth">记 32/64 位类型宽度（long/指针 4B→8B）；存储 2^10 vs 速率 10^3</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.19–21, 41–43</b><span class="depth"><span class="tq">师言：“64 位下 long 和指针变为 8 字节，int 仍为 4 字节”</span><span class="ts">（思源 07:35 / 录1221 32:11）</span> · 区分 2^10 与 10^3</span></p>
 
 - **位（bit，b）**：信息的最小单位，只能取 `0` 或 `1`；
 - **字节（Byte，B）**：$1\text{ B} = 8\text{ bit}$，可编码 $2^8 = 256$ 种状态（无符号 `0..255` 或 `0x00..0xFF`）。现代通用计算机均**按字节编址**，地址每加 1 对应向后移动 1 个字节；
@@ -51,7 +51,7 @@
 
 ### 1.2 二进制、十进制与十六进制速换
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.21–24</b><span class="depth">禁带计算器，须熟练手算十六进制地址加减</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.21–24</b><span class="depth"><span class="tq">师言：“考试不能带计算器啊”</span><span class="ts">（思源 15:43）</span> · 须熟练手算十六进制与二进制拆解</span></p>
 
 二进制从右往左（第 0 位起）的位权依次是 $1, 2, 4, 8, 16, 32, 64, 128, \dots, 2^i$。因为 $16 = 2^4$，**1 位十六进制恰好对应 4 位二进制**，在草稿纸上读机器码和拆虚拟地址全靠这张表（`0x` 前缀和 `H` 后缀均表示十六进制）：
 
@@ -81,7 +81,7 @@
 
 ### 2.1 四种定点编码全景对比（以 $n$ 位整数为例）
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth">重点抓补码（−Tmin=Tmin）与移码（用于阶码）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth"><span class="tq">师言：“第二章没讲但是会考，第 3 章指令都操作补码整数”</span><span class="ts">（思源 14:51）</span> · 抓补码（−Tmin=Tmin）与移码</span></p>
 
 | 编码方式 | 正数表示 | 负数表示 | 表示范围 | 零的个数 | 课程中的角色 |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@
 
 ### 2.2 零基础补码速算：三种互换技巧
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth">熟练 8/16/32 位负数补码双向口算</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth">历年基本功 · 熟练 8/16/32 位负数补码双向口算（衔接转移偏移量）</span></p>
 
 ::: ex 逐步手算：真题里的负数补码（8 位、16 位、32 位）
 **正推（由负数求 $n$ 位补码）——三种方法任选，结果完全一致**：
@@ -132,7 +132,7 @@ $n$ 位补码能表示的最小负数是 $T_{\min} = -2^{n-1}$（32 位即 `-214
 
 ### 2.3 硬件加减法器、模运算与四大标志位
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.49–53</b><span class="depth">图 2.8（P.50）· 必考手算加减结果并判 ZF/SF/OF/CF</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.49–53</b><span class="depth"><span class="tq">师言：“整数加减唯一需要大家掌握的就是对条件标志位的影响”“OF 看带符号、CF 看无符号”</span><span class="ts">（录1221 03:35–05:27）</span> · 图 2.8（P.50）</span></p>
 
 第 2 章课件 P26–27 与 复习课件 P4 揭示了整数运算的底层真相：**计算机是一个有限字长的模 $2^n$ 算盘，无符号加减和带符号加减在硬件里走的是完全相同的加法器电路。**
 
@@ -163,7 +163,7 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 
 ### 2.4 整数乘法与溢出判定要点
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.53–57</b><span class="depth">禁带计算器，复杂乘除弱化（上限 8 位×8 位选择）</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.53–57</b><span class="depth"><span class="tq">师言：“乘除不会占多少分，往年选择最高考 8 位×8 位，除法概率更低”</span><span class="ts">（思源 16:05–16:42）</span></span></p>
 
 第 2 章课件 P28–29 给出两条常考结论（两个 $n$ 位整数相乘产生 $2n$ 位完整乘积）：
 1. **低 $n$ 位完全等价**：若 $X_u = X_s$ 且 $Y_u = Y_s$，则无符号乘与带符号乘得到的**低 $n$ 位乘积完全相同**（因此 C 语言里 `x * y` 和 `ux * uy` 截断到 32 位后位串一致，见教材作业 2.34(12)）；但**高 $n$ 位不同**。
@@ -188,7 +188,7 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 
 ### 3.1 显式/赋值转换的四条铁律
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.30–32, 48–49</b><span class="depth">铁律：先按来源扩展/截断，再按目标解释（char 默认有符号）</span></p>
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.30–32, 48–49</b><span class="depth"><span class="tq">师言：“char 前面无论写不写 signed，都按 signed char 处理”“大题常考符号扩展等 tricky 细节”</span><span class="ts">（思源 09:00, 18:16）</span></span></p>
 
 > **教材 2.2.2 节选**：“转换后数的真值是将原二进制机器数按转换后的数据类型重新解释得到。”（指同宽有符号与无符号之间）
 
@@ -205,7 +205,7 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 
 ### 3.2 表达式运算时的隐式类型转换与 C90 / C99 差异
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.30–32</b><span class="depth">表 2.3 · 窄于 int 先整数提升，等宽混算转无符号</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.30–32</b><span class="depth">历年高频（表 2.3） · 窄于 int 先整数提升，等宽有/无符号混算转无符号</span></p>
 
 在 C 语言表达式中（如 `a + b`、`a > c`），CPU 要求两侧操作数先统一成相同类型：
 
@@ -252,7 +252,7 @@ char / signed char / unsigned char / short / unsigned short
 
 ### 4.1 按位运算 vs 逻辑运算
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.47–48</b><span class="depth">会手算十六进制掩码（如 i | 0xc000）与逻辑短路</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.47–48</b><span class="depth"><span class="tq">师言：“核心考查位运算（and/or/移位）、截断、扩展，常规多出选择题”</span><span class="ts">（思源 17:04–18:05）</span></span></p>
 
 | 类别 | 运算符 | 作用规则 | 常见掩码用法与真题示例 |
 |---|---|---|---|
@@ -266,7 +266,7 @@ char / signed char / unsigned char / short / unsigned short
 
 ### 4.2 移位运算与常量乘除优化
 
-<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.48, 55–57</b><span class="depth">2.6.2 算术/逻辑移位常考（P.48）；2.6.6 复杂乘除优化弱化</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.48, 55–57</b><span class="depth"><span class="tq">师言：“重点掌握左移、算术/逻辑右移”</span><span class="ts">（思源 17:10）</span>（P.48）；2.6.6 复杂乘除优化弱化</span></p>
 
 - **左移 `x << k`**：低位补 `k` 个 `0`，高位丢弃。无论无符号还是带符号，左移 $k$ 位等价于乘以 $2^k$（模 $2^n$ 截断）。**2016 秋五**中 `tmp = tmp * 2` 就是被编译为左移指令 `shll`。
 - **右移 `x >> k`**：
@@ -301,7 +301,7 @@ C 语言规定整数除法**向零截断**，但补码算术右移总是**向 $-
 
 ### 5.1 逻辑值、西文 ASCII 与汉字编码
 
-<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.38–41</b><span class="depth">汉字与字符编码明确不考；唯一必记字符串末尾 '\0'</span></p>
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.38–41</b><span class="depth"><span class="tq">师言：“汉字编码没讲，肯定不考；唯一要记 C 字符串以 '\0' 结尾”</span><span class="ts">（思源 18:38–19:15）</span></span></p>
 
 1. **逻辑值**：把 $n$ 位二进制串看成 $n$ 个独立的 1 位布尔标志。硬件上与数值数据无形式差异，全靠指令操作码决定按算术还是按逻辑处理。
 2. **西文 ASCII 码**（教材 2.4.2）：采用 **7 位**编码表示 128 个字符，存放在 1 个字节中，最高位 `b7` 通常为 `0`（或作奇偶校验位）。几个高频码值建议熟记：
@@ -319,7 +319,7 @@ C 语言规定整数除法**向零截断**，但补码算术右移总是**向 $-
 
 ### 5.2 大小端存储方式（多卷出现）
 
-<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.43–47</b><span class="depth">年年必考：写小端分布；仅用单一多字节数证明（禁举数组/结构）</span></p>
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.43–47</b><span class="depth"><span class="tq">师言：“大小端看情况”“绝不能用结构体/数组或单字节证明，须举多字节数据”</span><span class="ts">（教超 15:36–17:47, 25:59）</span></span></p>
 
 当一个多字节基本数据（如 4 字节 `int` 或 `float`、2 字节 `short`）被存进按字节编址的内存时，字节排列有两种方式：
 

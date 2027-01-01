@@ -12,10 +12,10 @@
   <dd>
     <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷与答案（P1–4）</a></span>
   </dd>
-  <dt class="ex-must">考情</dt>
-  <dd class="ex-line"><b>样卷预警</b>：复习课提示本卷难度略低于近几年真题（如连调 3 次栈帧更绕）且<b>未细考第 8 章</b>；但三、六、七、八、九、十题仍是核心母题骨架。</dd>
+  <dt class="ex-high">考情</dt>
+  <dd class="ex-line high-line"><span class="tq">师言：“样卷难度属于偏低 / 中等偏低，近几年真题会再稍微绕一些”</span><span class="ts">（录1221 12:30, 1:30:00）</span>，且<span class="tq">师言：“几乎没考第 8 章，实际期末一定会考细”</span><span class="ts">（教超 33:56）</span>；但三、六、七、八、九、十题仍是全卷母题骨架。</dd>
   <dt class="ex-skip">提示</dt>
-  <dd class="ex-line muted">第七题 rec_idx 按复习课统一口径优先答 COMMON；所有题目下方仅标无剧透纸书页码，方便模拟开卷翻书。</dd>
+  <dd class="ex-line muted">第七题 rec_idx 按师言统一口径答 <b>COMMON</b>（<span class="ts">教超 26:32</span>）；各题下方仅标无剧透纸书页码，方便模拟开卷翻书。</dd>
 </dl>
 
 <PaperPad id="sample" />

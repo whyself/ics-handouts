@@ -135,7 +135,7 @@
 .vp-doc h3:has(+ p.book-pg.must) .header-anchor {
   margin-left: calc(-0.87em - 14px);
 }
-/* 必考边注条：唯一品牌主色陶橙微底重点条，深浅模式双高对比、明显而不花哨 */
+/* 必考边注条：第一级重点（品牌主色陶橙，师定必考），深浅模式双高对比、明显而不花哨 */
 .vp-doc p.book-pg.must {
   margin: 6px 0 14px;
   padding: 6px 12px;
@@ -162,11 +162,53 @@
   border-radius: 4px;
   font-weight: 700;
 }
-/* 常考：素雅微框，安静清晰 */
-.vp-doc p.book-pg.high > span.lvl {
+/* 常考小节标题与边注条：第二级重点（沉稳静蓝细标，与必考陶橙形成清晰主次而不花哨） */
+.vp-doc h2:has(+ p.book-pg.high),
+.vp-doc h3:has(+ p.book-pg.high) {
+  padding-left: 10px;
+  border-left: 3px solid color-mix(in srgb, var(--prin) 72%, transparent);
+}
+.vp-doc h2:has(+ p.book-pg.high) .header-anchor,
+.vp-doc h3:has(+ p.book-pg.high) .header-anchor {
+  margin-left: calc(-0.87em - 13px);
+}
+.vp-doc p.book-pg.high {
+  margin: 5px 0 13px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--prin-bg) 52%, var(--vp-c-bg));
+  border: 1px solid color-mix(in srgb, var(--prin) 18%, transparent);
+  border-left: 2.5px solid var(--prin);
   color: var(--ink-2);
-  background: var(--bg2);
-  border: 1px solid var(--line);
+}
+.vp-doc h2 + p.book-pg.high {
+  margin-top: -4px;
+}
+.vp-doc p.book-pg.high > span.lvl {
+  color: var(--prin);
+  background: var(--vp-c-bg);
+  border: 1px solid color-mix(in srgb, var(--prin) 38%, transparent);
+  padding: 0 6px;
+}
+.vp-doc p.book-pg.high > b.pg {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* 老师原话与录音出处时间戳：原话清晰可读，时间戳轻灰衬托不抢眼 */
+.vp-doc .tq {
+  color: var(--ink);
+  font-weight: 500;
+}
+.vp-doc p.book-pg.weak .tq,
+.vp-doc p.book-pg.skip .tq {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.vp-doc .ts {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 /* 了解/弱化：轻灰轮廓 */
 .vp-doc p.book-pg.weak > span.lvl {
@@ -218,7 +260,7 @@
   color: var(--accent);
   font-weight: 700;
 }
-/* 顶部原生 dl.sources 融入“必考 / 不考”行，零新增彩框但“必考”醒目突出 */
+/* 顶部原生 dl.sources 融入“必考 / 重点 / 不考”行，零新增彩框但重点层级分明 */
 .vp-doc .sources dt.ex-must {
   color: var(--vp-c-bg);
   background: var(--accent);
@@ -229,10 +271,22 @@
   align-self: start;
   margin-top: 2px;
 }
+.vp-doc .sources dt.ex-high {
+  color: var(--prin);
+  background: color-mix(in srgb, var(--prin-bg) 70%, var(--vp-c-bg));
+  border: 1px solid color-mix(in srgb, var(--prin) 35%, transparent);
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.65;
+  align-self: start;
+  margin-top: 2px;
+}
 .vp-doc .sources dt.ex-skip { color: var(--ink-3); font-weight: 600; }
 .vp-doc .sources dd.ex-line { display: block; color: var(--ink); }
 .vp-doc .sources dd.ex-line b { color: color-mix(in srgb, var(--accent) 70%, var(--ink)); font-weight: 700; }
 .dark .vp-doc .sources dd.ex-line b { color: var(--vp-c-brand-2); }
+.vp-doc .sources dd.ex-line.high-line b { color: var(--prin); font-weight: 700; }
 .vp-doc .sources dd.ex-line.muted { color: var(--ink-3); }
 .vp-doc .sources dd.ex-line.muted b { color: var(--ink-2); font-weight: 600; }
 
