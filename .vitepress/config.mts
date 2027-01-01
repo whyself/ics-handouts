@@ -65,7 +65,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text:'讲义首页', link:'/' },{text:'录音划重点',link:'/study/audio-review'},{text:'考点地图',link:'/study/map'},
-      { text:'真题',items:groups[5].items },{text:'翻书索引',link:'/study/book'},
+      { text:'真题',items:groups[5].items },{text:'纸书页码',link:'/study/book'},
       { text:'错题本',link:'/study/check' },{text:'参考资料',link:'/study/library'}
     ],
     sidebar: [...groups, { text:'附录 · 原 PA 讲义',collapsed:true,items:[
