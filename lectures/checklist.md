@@ -103,7 +103,7 @@ static struct rule {
 | 输入 `p -5 + 3` 报错或崩溃 | 未做第一步 Plus 消歧，把开头 `-` 当成二目减法 | 遍历 `tokens[]` 对位于 `i == 0` 或前驱为运算符 / `'('` 的 `*` 与 `-` 改标为 `DEREF` / `NEG` |
 | 输入 `p 1 / 0` 直接导致 NEMU 闪退 `Floating point exception` | 除法未拦截 `rv == 0` | 做 `/` 前先判断右值 `== 0`，置 `*success = false; return 0;` |
 | 长数字或长符号把后面 token 弄乱甚至段错误 | `tokens[i].str` 长度超 `32` 导致溢出或未补 `'\0'`，或连续测试没清零 `nr_token` | `make_token` 开头重置 `nr_token = 0;`；拷贝时检查 `substr_len >= 32` 及时报错，并使用 `memset` + `\0` 结尾 |
-| 输入 `x 4 test_data` 报错找不到符号 | `look_up_symtab` 没用 `ELF32_ST_TYPE(symtab[i].st_info)` 提取低 4 位，或未带 `--testcase` 加载 ELF | 核对 `ELF32_ST_TYPE(...) == STT_OBJECT || ... == STT_FUNC`，并检查启动参数包含可执行 ELF 路径 |
+| 输入 `x 4 test_data` 报错找不到符号 | `look_up_symtab` 没用 `ELF32_ST_TYPE(symtab[i].st_info)` 提取低 4 位，或未带 `--testcase` 加载 ELF | 核对 `ELF32_ST_TYPE(...) == STT_OBJECT \|\| ... == STT_FUNC`，并检查启动参数包含可执行 ELF 路径 |
 
 ---
 
