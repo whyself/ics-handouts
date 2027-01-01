@@ -18,7 +18,7 @@ const steps=[
 <div class="eyeline">NJU &nbsp; / &nbsp; ICS &nbsp; &nbsp; IA-32 + LINUX</div>
 <h1>计算机系统基础<br/><em>期末交互讲义</em></h1>
 <p>从一个字节读到一次系统调用。跟着样卷中的排序程序学完第 1–9 章，再用历年卷练习跨章推导。</p>
-<div class="links"><a class="solid" :href="next?'/ics-handouts/study/'+next.id:'/ics-handouts/study/check'">{{done.length?next?'继续学习':'回看错题':'从零开始'}}　→</a><a href="/ics-handouts/study/map">先看考什么</a></div>
+<div class="links"><a class="solid" :href="next?'/ics-handouts/study/'+next.id:'/ics-handouts/study/check'">{{done.length?next?'继续学习':'回看错题':'从零开始'}}　→</a><a href="/ics-handouts/study/audio-review">复习课划重点</a><a href="/ics-handouts/study/map">历年考点对照</a></div>
 </div>
 <div class="circuit">
 <div class="eyeline">样卷演示 &nbsp; / &nbsp; 读取第 3 条记录</div>

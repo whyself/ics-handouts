@@ -195,6 +195,10 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 2. `Elf32_Sym` 字段与三种伪节（`ABS` / `UND` / `COMMON`）
 
+::: exam [复习课统一阅卷口径 · 必看] 未初始化全局变量一律答 COMMON！
+南大教超复习课明确统一考试口径：**未初始化全局变量所在节原则上答 `COMMON`，不要答 `.bss`！** 同时牢记：① 普通局部变量不是符号，**哪个节都不在**；② **符号解析不看类型**，甚至函数名与全局变量名撞名也视为同一个符号；③ 地址以 `0x08048...` 开头的数据可能是 `const` 只读全局变量。[查看十大阅卷口径 →](/study/audio-review#grading-rules)
+:::
+
 符号表表项包含：`st_name`（名在 `.strtab` 偏移）、`st_value`（`.o` 中是节内偏移，可执行文件中是最终虚拟地址）、`st_size`（所占字节数）、`st_info`（高 4 位绑定 `LOCAL/GLOBAL/WEAK`，低 4 位类型 `OBJECT/FUNC/SECTION/NOTYPE`）和 `st_shndx`（所在节在节头表中的索引）。有三个特殊**伪节（Pseudosection）**在节头表里并不存在，只通过特殊 `st_shndx` 标记：
 
 - **`ABS`**：不该被重定位的绝对符号；
