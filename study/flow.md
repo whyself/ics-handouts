@@ -5,21 +5,17 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.3.4、4.2</span>
+    <span>教材 3.3.4、4.2（纸书 P.105–110、143–150）</span>
     <span>第 3 章课件 P63–75</span>
     <span>第 4 章课件 P40–49</span>
     <span>复习课件 P17–19</span>
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 3 章</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>cmp 标志位与条件跳转</b>（cmp S,D 算 D−S 不改 D；无符号 a/b vs 带符号 g/l，P.105–109）；<b>PC 相对跳转偏移正反算</b>（P.108–110）；<b>if-else 与循环</b>（-O0 双向还原，注释须带 C 语义，P.143–150）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">switch-case 跳转表弱化（了解跨度≤8、无符号 ja 越界与间接跳转 * 即可，P.145–147）。</dd>
 </dl>
-
-<Chips :items="[
-  'cmp / test 与四大条件标志',
-  '无符号 a/b vs 带符号 g/l 跳转',
-  'PC 相对偏移量正反推算',
-  'if-else / while / do-while / for 识别',
-  'switch 跳转表与无符号 ja 越界拦截',
-]" />
 
 官方样卷的 C 代码明明写着“**大于**才交换”（`if (rec_idx[i].key > rec_idx[i+1].key)`），反汇编第 13 行却写成了 `jbe`（**小于等于**就跳）。为什么条件反过来了？因为机器指令顺序往下走最省事——编译器用“**反条件跳过 `if` 语句体**”，满足“大于”时顺着往下执行交换代码，不满足（即“小于等于”）时一步跳出 `if` 块。读控制流汇编的第一条铁律：**先看跳到哪，再判是进入还是跳过**。
 
@@ -30,12 +26,14 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.3.4</span>
+    <span>教材 3.3.4（纸书 P.105–110）</span>
     <span>第 3 章课件 P65–75</span>
   </dd>
 </dl>
 
 ### 1.1 谁设置标志，谁不改标志？
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.105–107</b><span class="depth">cmp S,D 算 D−S、test 算 D&amp;S，均只改标志不改 D</span></p>
 
 x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用下一条条件指令读取这些标志：
 - **`cmp S, D`**（Compare）：在内部执行减法 **`D - S`**（**千万记牢 AT&T 是右减左。**），丢弃差值，不修改 `S` 和 `D`，只更新条件标志；
@@ -64,6 +62,8 @@ x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用
 <BitBench compare />
 
 ### 1.2 条件跳转、条件设置与条件传送速查表
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.107–109</b><span class="depth">考场必翻：无符号 a/b(CF) vs 带符号 g/l(SF/OF)</span></p>
 
 记住英文首字母就绝不混：**无符号用 `a / b`（Above / Below），带符号用 `g / l`（Greater / Less）**。
 
@@ -98,7 +98,7 @@ x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.3.4</span>
+    <span>教材 3.3.4（纸书 P.105–110）</span>
     <span>教材作业 3.8</span>
   </dd>
   <dt>真题</dt>
@@ -108,6 +108,8 @@ x86 用一条指令算条件并更新 `EFLAGS` 中的条件标志，紧接着用
 </dl>
 
 ### 2.1 为什么偏移量永远从“下一条指令”算起？
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.108–110</b><span class="depth">Target = NextPC + sign_ext(rel)，绝不用当前首址减</span></p>
 
 x86 的直接跳转（`jmp`、`jcc`）和直接过程调用（`call`）全部采用 **PC 相对寻址（PC-Relative Addressing）**：机器码里不写死绝对目标地址，只存一个**有符号补码偏移量**，目标地址按下面公式计算：
 
@@ -125,6 +127,8 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 <JumpBench />
 
 ### 2.2 四道历年真题逐步演算（正算 + 反算 + 不跳防坑）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.108–110, 119</b><span class="depth">必考 3–7 分：8 位短跳与 32 位近跳正反算，不跳答 NextPC</span></p>
 
 ::: ex 真题四连练：打通所有相对跳转题型
 1. **官方样卷五（32 位近跳反算机器码 + 判小端）**：
@@ -163,7 +167,7 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.2.1–4.2.2</span>
+    <span>教材 4.2.1–4.2.2（纸书 P.143–150）</span>
     <span>第 4 章课件 P40–49</span>
     <span>复习课件 P17–19</span>
   </dd>
@@ -172,6 +176,8 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 机器指令本身没有 `if`、`for`、`while`、`switch` 这些花括号结构——它们全靠“顺序基本块 + 条件跳转 + 无条件跳转”搭出来。
 
 ### 3.1 `if-else` 选择结构
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.143–145</b><span class="depth">必考：识破反条件跳转；注释须代入 C 变量名（纯 RTL 扣分）</span></p>
 
 典型编译模式：先求条件，再用**反条件**跳过 `then` 分支；若有 `else`，则在 `then` 末尾放一条无条件 `jmp` 跳过 `else`：
 
@@ -196,6 +202,8 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 
 ### 3.2 三种循环结构特征与循环 vs 递归
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.147–150</b><span class="depth">必考：找回跳标号定循环体，数准迭代次数（衔接 Cache 分母）</span></p>
+
 对照 第 4 章课件 P46–48 与 复习课件 P19，从跳转箭头方向就能秒认循环种类：
 
 | 循环类型 | C 语义特点 | 机器级代码识别特征 | 试卷真实例子 |
@@ -212,9 +220,7 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 
 ### 3.3 `switch-case` 与跳转表（Jump Table）
 
-::: prin [复习课范围 · 了解机制即可]
-复习课将 `switch-case` 定位为“了解机制即可”：掌握跳转表跨度一般 ≤ 8、空缺表项填 `default` 地址、以及汇编跳转带 `*` 表示间接跳转即可。本篇核心必考集中在[第一节 `cmp`/标志位](#一、比较、测试与条件码-eflags)、[第二节 PC 相对偏移反推](#二、pc-相对寻址与跳转偏移量计算)与[3.1 `if-else` / 3.2 循环](#_3-1-if-else-选择结构)。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.145–147</b><span class="depth">了解机制：跨度≤8、无符号 ja 越界、空缺 default、间接跳转 *</span></p>
 
 当 `switch` 分支较多且 `case` 整数值相对集中时，编译器不会写成一长串 `if-else` 链，而是在只读数据节 **`.rodata`** 中建一张**跳转表**（IA-32 上按 4 字节对齐，每表项存对应分支首址），用 $O(1)$ 时间一步跳达。
 
@@ -223,7 +229,7 @@ $$\text{有符号偏移量} = \text{转移目标地址} - \text{下一条指令�
 
 ```text
 # 代码段 (.text)                      # 只读数据段 (.rodata) 中的跳转表
-1  movl  8(%ebp), %eax                .L8:
+1  movl  8(%ebp), %eax                .L8:   # 8(%ebp) 为第 1 个入口形参 x（详见第 7 讲栈帧）
 2  addl  $3, %eax                       .long .L7    # 下标 0 → x = -3 (空缺→default)
 3  cmpl  $7, %eax                       .long .L2    # 下标 1 → x = -2
 4  ja    .L7                            .long .L2    # 下标 2 → x = -1 (与 -2 共享 .L2!)
@@ -339,8 +345,8 @@ return result;
 **功能概括**：把 32 位无符号整数 `x` 的 **32 个二进制位按位前后完全翻转（Bit Reversal）**。
 :::
 
-**4. `switch` 跳转表反推（仿复习课件 P18 & 教材作业 4.10）**
-某 `switch(n)` 编译出如下开头代码和 `.rodata` 跳转表（表项按 4 字节排布）：
+**4. `switch` 跳转表反推（了解机制即可 · 仿复习课件 P18 & 教材作业 4.10）**
+某 `switch(n)` 编译出如下开头代码和 `.rodata`（只读数据区，详见第 8 讲 ELF 结构）跳转表（表项按 4 字节排布）：
 ```text
     subl  $100, %eax
     cmpl  $4, %eax

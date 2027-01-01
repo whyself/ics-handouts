@@ -5,20 +5,16 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.2–3.3（除 3.3.4）</span>
+    <span>教材 3.2–3.3（除 3.3.4，纸书 P.82–105、110–118）</span>
     <span>第 3 章课件 P10–62、P76–94</span>
     <span>复习课件 P6–8、P11</span>
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 3 章</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>寻址方式精准命名肯定考</b>（严格“有哪个说哪个”，disp(%ebp) 必答基址加偏移量，P.89–92）；AT&amp;T 读码、movs/movz/lea、mulw（P.82–105）。大题汇编全为 IA-32 + Linux（-O0）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">*3.3.5–3.3.7 浮点与 SIMD 指令明确不考（P.110–118，大题汇编无浮点指令）；3.2.4 机器码位段弱化，只需会数指令长度（P.92–95）。</dd>
 </dl>
-
-<Chips :items="[
-  'IA-32 / x86-64 寄存器组织',
-  'AT&T 语法与操作数后缀',
-  '有效地址 EA = D + B + I×S',
-  'ModR/M、SIB 与 REX 变长编码',
-  '中英指令全表与 mul/div 隐含规则',
-]" />
 
 打开任意一份 ICS 期末卷，最先迎面而来的都是 `objdump -d` 的反汇编清单。以官方样卷第 18 行为例，每一行固定分成三栏——**左边是指令地址，中间是机器码字节，右边是 AT&T 汇编助记符**：
 
@@ -39,12 +35,14 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.2.1–3.2.2</span>
+    <span>教材 3.2.1–3.2.2（纸书 P.82–89）</span>
     <span>第 3 章课件 P10–19</span>
   </dd>
 </dl>
 
 ### 1.1 IA-32 与 x86-64 寄存器全景
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.85–89</b><span class="depth">IA-32 写低 8/16 位保高位；x86-64 写 32 位清零高 32 位</span></p>
 
 IA-32 处理器包含 **8 个 32 位通用寄存器（GPRs）**、**2 个专用寄存器（`EIP`、`EFLAGS`）** 和 **6 个 16 位段寄存器（`CS, SS, DS, ES, FS, GS`）**。因为历史兼容 16 位 8086，通用寄存器的低 16 位和低 8 位（前 4 个还含次低 8 位）都可单独按名字访问：
 
@@ -69,6 +67,8 @@ IA-32 处理器包含 **8 个 32 位通用寄存器（GPRs）**、**2 个专用�
 :::
 
 ### 1.2 读懂 AT&T 记号（对比 Intel 格式）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.82–84</b><span class="depth">全卷读码基石：源左目右、$ 立即数 vs 直接地址、不可双内存</span></p>
 
 本课程与 Linux `objdump` 一律采用 **AT&T 格式**，而 Intel 官方手册采用 Intel 格式。最容易搞反的就是**源与目的的左右顺序**：
 
@@ -102,10 +102,12 @@ IA-32 处理器包含 **8 个 32 位通用寄存器（GPRs）**、**2 个专用�
 
 ## 二、寻址方式与有效地址计算
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.89–92</b><span class="depth">肯定考！严格“有哪个说哪个”，disp(%ebp) 禁答相对寻址</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.2.3</span>
+    <span>教材 3.2.3（纸书 P.89–92）</span>
     <span>第 3 章课件 P20–21、P35–36</span>
     <span>复习课件 P7</span>
   </dd>
@@ -154,18 +156,16 @@ $$\text{EA} = D + R[B] + R[I] \times S$$
 
 ## 三、变长机器指令如何拆解（机器码格式）
 
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.92–95</b><span class="depth">3.2.4 位段细节弱化，知道操作码+操作数及数指令长度即可</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.2.4</span>
+    <span>教材 3.2.4（纸书 P.92–95）</span>
     <span>第 3 章课件 P22–34、P37–39</span>
     <span>复习课件 P8</span>
   </dd>
 </dl>
-
-::: prin [复习课范围 · 弱化] 指令编码位段细节不用深究
-复习课提示：指令机器编码位段与 x86-64 前缀区分细节不用特别关注，只需知道“操作码 + 操作数”的基本结构和指令字节长度即可；本章绝对重点在[第二节寻址方式命名](#二、寻址方式与有效地址计算)（严格“有哪个说哪个”）。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
 
 IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 **6 个字段** 顺序拼接（除主操作码外均为可选）：
 
@@ -213,12 +213,14 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 3.3.1–3.3.3、3.3.5–3.3.7</span>
+    <span>教材 3.3.1–3.3.3（纸书 P.95–105）、*3.3.5–3.3.7（P.110–118 不考）</span>
     <span>第 3 章课件 P41–62、P76–94</span>
   </dd>
 </dl>
 
 ### 4.1 传送与栈操作指令（不改变条件标志）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.95–99</b><span class="depth">区分 mov / movs / movz / lea（只算 EA 不访存）与 push/pop</span></p>
 
 | 指令（AT&T） | 英文全称 | 中文功能与 RTL 效果 | 关键注意事项 |
 |---|---|---|---|
@@ -234,6 +236,8 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 
 ### 4.2 整数算术运算指令
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.99–103</b><span class="depth">sub S,D 算 D−S；mulw 积存 DX:AX 不改 EAX 高 16 位</span></p>
+
 | 指令（AT&T） | 英文全称 | 中文功能与 RTL 效果 | 对四大标志的影响 |
 |---|---|---|---|
 | `add S, D` / `sub S, D` | Add / Subtract | $D \leftarrow D + S$；$D \leftarrow D - S$ | 更新 `OF, SF, ZF, CF`（不区分有无符号） |
@@ -247,6 +251,8 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 
 ### 4.3 按位逻辑与移位指令
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.103–105</b><span class="depth">逻辑置 OF=CF=0；sal/sar(算术) vs shr(逻辑)；not 不改标志</span></p>
+
 | 指令（AT&T） | 英文全称 | 中文功能与 RTL 效果 | 对四大标志的影响 |
 |---|---|---|---|
 | `not D` | Bitwise NOT | 按位取反：$D \leftarrow \sim D$ | **不影响任何标志。** |
@@ -259,6 +265,8 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
 
 ### 4.4 浮点与 SIMD 指令速识（IA-32 x87 vs x86-64 SSE/AVX）
 
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.110–118</b><span class="depth">*3.3.5–3.3.7 明确划掉，卷面大题汇编不出现浮点指令</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
@@ -266,11 +274,6 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
     <span>复习课件 P11</span>
   </dd>
 </dl>
-
-::: warn [复习课剪枝 · 明确不考] 3.3.5–3.3.7（SSE / AVX / 64 位浮点）直接划掉，汇编大题不考浮点指令
-- **明确划掉**：SSE、AVX 及 64 位浮点指令（教材 3.3.5–3.3.7）明确不考；场次 B 两次重申**卷面汇编肯定不会出现浮点指令**。
-- **32 位 x87**：场次 A 提示考概率极小，即便偶现也只浅涉 `load`/`store`（内存 ↔ `ST(0)`），不考栈内浮点算术。考前可跳过本小节表格，直接看下方 `mulw` 例题。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
 
 | 浮点架构 | 寄存器 | 常见指令与助记符含义 | 真题与实战出现处 |
 |---|---|---|---|
@@ -361,7 +364,21 @@ IA-32 是典型的变长 CISC 指令集，每条指令长 `1–15` 字节，由 
    - 故 **`EAX = 0xFFFFF600`**，十进制真值为 **`-2560`**。
 :::
 
-**4. 拆解一条带 `66H` 前缀的机器指令（仿 2023 秋 & 第 3 章课件 P31–34）**
+**4. 指令地址、数据地址与寻址方式三栏拆解（衔接第 1 讲）**
+一段 IA-32 机器代码中，地址 `0x8048549` 处是一条 3 字节指令 `movl -0x4(%ebp), %eax`（设当前 `R[ebp] = 0xbffa0038`，地址 `0xbffa0034` 处存放 4 字节整数 `2`）。请写出：
+(1) 源操作数与目的操作数各自的精确寻址方式名称；
+(2) 该指令执行时的指令地址、源操作数有效地址 `EA`、读出写入 `EAX` 的值，以及顺序下一条指令地址。
+
+::: details 查看分步解答
+1. **寻址方式**：源操作数 `-0x4(%ebp)` 为**基址加偏移量寻址**（或基址+位移量寻址，注意**严禁答“相对寻址”或“寄存器寻址”**）；目的操作数 `%eax` 为**寄存器寻址**。
+2. **三栏拆解**：
+   - **指令地址**：`0x8048549`（取指取 3 字节机器码）；
+   - **有效数据地址 `EA`**：`R[ebp] + (-4) = 0xbffa0038 - 4 = 0xbffa0034`；
+   - **读出的数据值**：`2`（写入 `%eax`）；
+   - **顺序下一条指令地址**：`0x8048549 + 3 = 0x804854c`。
+:::
+
+**5. 拆解一条带 `66H` 前缀的机器指令（选做 · 复习课已弱化 3.2.4 位段细节）**
 已知指令机器码为 `66 89 14 85 02 00 00 00`（操作码 `89` 为 `MOV r/m, r`，寄存器编码 `000=EAX, 010=EDX`）。请逐段指出每个字节分别是什么字段，并还原对应的 AT&T 汇编指令。
 
 ::: details 查看分步解答

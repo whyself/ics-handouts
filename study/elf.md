@@ -5,7 +5,7 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.1–5.3、5.7</span>
+    <span>教材 5.1–5.3、5.7（纸书 P.184–204、222–227）</span>
     <span>第 5 章课件 P4–59、99–103</span>
     <span>复习课件 P22–26</span>
     <span>第 5 章作业答案</span>
@@ -17,6 +17,10 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 秋七/八</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.1/二.1/六.4</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>ELF 节/段归属与 4GB 映像</b>（局部变量不在任何节，const 全局可在 0x08048，P.188–195）；<b>符号解析</b>（统一口径：未初始化全局答 <b>COMMON</b> 不答 .bss！解析不看类型，P.195–201）；静态库链接顺序（P.202–204）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">*5.6 库打桩明确不考（P.218–221）；5.7.3 CPU 组成弱化（P.225–226）。</dd>
 </dl>
 
 <div class="chips">
@@ -34,10 +38,12 @@
 
 ## 一、从源程序到可执行文件：四道工序
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.184–188</b><span class="depth">静态链接两步（符号解析+重定位）与三类目标文件</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.1</span>
+    <span>教材 5.1（纸书 P.184–188）</span>
     <span>第 5 章课件 P4–13</span>
     <span>复习课件 P23、P25</span>
   </dd>
@@ -70,7 +76,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.2.1–5.2.3</span>
+    <span>教材 5.2.1–5.2.3（纸书 P.188–194）</span>
     <span>第 5 章课件 P14–26</span>
   </dd>
 </dl>
@@ -83,12 +89,16 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 
 ### 链接视图（节 Section） vs 执行视图（段 Segment）
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.188–193</b><span class="depth">.o 用节头表链接，可执行用程序头表加载，.bss 致 MemSiz &gt; FileSiz</span></p>
+
 同一份 ELF 二进制文件，链接器和操作系统看它的角度完全不同：
 
 - **链接视图（Linking View，面向 `ld` 与调试器）**：通过文件末尾的**节头表（Section Header Table）**把文件按逻辑功能切成许多**节（Section）**；可重定位 `.o` 文件**必须有节头表**，通常没有程序头表。
 - **执行视图（Execution View，面向 OS 加载器）**：通过紧跟 ELF 头之后的**程序头表（Program Header Table，又称段头表）**，把访问权限（读/写/执行）相同的若干节合并打包成少数连续的**段（Segment）**；可执行文件**必须有程序头表**，而它的节头表与 `.symtab` 即使被 `strip` 删去也照常能运行（只是无法调试）。
 
 ### 核心 ELF 节与结构速查表
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.189–193</b><span class="depth">必考：秒判 .text/.rodata/.data/.bss/.symtab；局部变量不在任何节</span></p>
 
 | 节名 / 头结构 | 存放内容 | 所属执行段 / 特性 |
 | --- | --- | --- |
@@ -113,13 +123,15 @@ Linux 等类 UNIX 系统采用 **ELF（Executable and Linkable Format）** 作�
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.2.4、5.7</span>
+    <span>教材 5.2.4、5.7（纸书 P.194–195、222–227）</span>
     <span>第 5 章课件 P27–30、99–100</span>
     <span>复习课件 P24</span>
   </dd>
 </dl>
 
 ### 1. IA-32/Linux 进程的 4 GB 虚拟地址空间映像
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.194–195</b><span class="depth">必考：0x08048 只读代码（含 const 全局！）、0x08049/a 数据、栈向下</span></p>
 
 i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址空间布局（高地址在上，低地址在下）：
 
@@ -146,12 +158,14 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 1. **只读代码段起始地址**：IA-32/Linux 下固定从 **`0x08048000`** 开始（含 ELF 头与程序头表）。
 2. **可读可写数据段起始地址**：因为分页保护按 **4 KB（`0x1000`）页边界**设置权限（不能把只读代码和可读写数据混在同一个页面里），可读可写数据段必须从代码段末尾之后的**下一个 4 KB 对齐地址**起算。
    - 例 1（**2016 秋七**）：`main`/`i_max`/格式串都在 `0x08048xxx`（只占 1 个 4KB 页），全局变量 `inval` 在 `0x080497b0` $\Rightarrow$ 只读代码段起始 **`0x08048000`**，可读可写数据段起始 **`0x08049000`**。
-   - 例 2（**官方样卷七 & 八**）：`sort` 和 `rec_num`（`0x08048680`）在 `0x08048xxx`，而 `rec_idx` 在 `0x0804a060` $\Rightarrow$ 只读代码段起始 **`0x08048000`**，可读可写数据段起始可能是 **`0x08049000` 或 `0x0804a000`**（若只读代码段未超过 `0x08049000` 且数据段从 `0x08049000` 开始延伸到 `a060`，或是代码段略超 `0x08049000` 导致数据段推到 `0x0804a000`）。符号归属上：`main.c` 定义了 `rec_idx`（`main.o` 的 `.bss`/COMMON，属可读可写数据段）、`rec_num`（`.rodata`，属只读代码段）和 `main`（`.text`，属只读代码段），`sort.c` 定义了 `sort`（`.text`，属只读代码段）。若按**样卷八**把 `rec_idx` 改为 `main` 内局部数组，非静态定义时它不进符号表、存于用户栈区的 `main` 栈帧中；加 `static` 后变为 `main.o` 的本地符号，仍驻于可执行文件的可读可写数据段。
+   - 例 2（**官方样卷七 & 八**）：`sort` 和 `rec_num`（`0x08048680`）在 `0x08048xxx`，而 `rec_idx` 在 `0x0804a060` $\Rightarrow$ 只读代码段起始 **`0x08048000`**，可读可写数据段起始可能是 **`0x08049000` 或 `0x0804a000`**（若只读代码段未超过 `0x08049000` 且数据段从 `0x08049000` 开始延伸到 `a060`，或是代码段略超 `0x08049000` 导致数据段推到 `0x0804a000`）。符号归属上：`main.c` 定义了 `rec_idx`（`main.o` 中按复习课统一口径答 **`COMMON`** 伪节，链接进可执行文件后落入可读可写数据段的 `.bss`）、`rec_num`（`.rodata`，属只读代码段）和 `main`（`.text`，属只读代码段），`sort.c` 定义了 `sort`（`.text`，属只读代码段）。若按**样卷八**把 `rec_idx` 改为 `main` 内局部数组，非静态定义时它不进符号表、存于用户栈区的 `main` 栈帧中；加 `static` 后变为 `main.o` 的本地符号，仍驻于可执行文件的可读可写数据段。
 :::
 
 ### 2. 可执行文件是如何加载并启动的？
 
-当你在终端敲下 `./test` 并回车，操作系统按如下链条把磁盘文件变成活进程（课件 P99，教材 5.7.1）：
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.222–225</b><span class="depth">execve 按程序头表建虚存映射（请求调页）、_start→main</span></p>
+
+当你在终端敲下 `./test` 并回车，操作系统按如下链条把磁盘文件变成活进程（课件 P99，教材 5.7.1（纸书 P.222））：
 
 1. **Shell 调用 `fork()`** 创建一个子进程；
 2. **子进程调用 `execve("./test", argv, envp)`** 陷入内核，触发内核**加载器（Loader）**；
@@ -172,13 +186,15 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.3.1–5.3.2</span>
+    <span>教材 5.3.1–5.3.2（纸书 P.195–201）</span>
     <span>第 5 章课件 P33–49</span>
     <span>复习课件 P26</span>
   </dd>
 </dl>
 
 ### 1. 符号的三大分类与“进不进 `.symtab`”判断秘诀
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–198</b><span class="depth">逐项填表（GLOBAL/LOCAL/UND）；四不进：局部/形参/宏/typedef</span></p>
 
 每个 `.o` 模块都有自己的符号表 `.symtab`（由 `Elf32_Sym` 结构体数组构成）。从模块 `m` 的视角看，符号表里只收录三类符号：
 
@@ -195,6 +211,8 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 2. `Elf32_Sym` 字段与三种伪节（`ABS` / `UND` / `COMMON`）
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.196–201</b><span class="depth">统一口径：未初始化全局在 .o 一律答 COMMON（static 未初始化答 .bss）</span></p>
+
 ::: exam [复习课统一阅卷口径 · 必看] 未初始化全局变量一律答 COMMON！
 南大教超复习课明确统一考试口径：**未初始化全局变量所在节原则上答 `COMMON`，不要答 `.bss`！** 同时牢记：① 普通局部变量不是符号，**哪个节都不在**；② **符号解析不看类型**，甚至函数名与全局变量名撞名也视为同一个符号；③ 地址以 `0x08048...` 开头的数据可能是 `const` 只读全局变量。[查看十大阅卷口径 →](/study/audio-review#grading-rules)
 :::
@@ -206,13 +224,15 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 - **`COMMON`**：**未初始化的全局变量**（传统 `-fcommon` 模式下）。因为编译器此时还不知道别的模块里有没有同名的强定义，所以先不把它放进 `.bss`，而是标为 `COMMON` 符号留给链接器裁决；此时 **`st_value` 存的是对齐要求，而 `st_size` 存的是最小长度**。
 
 ::: warn 细节口径辨析：`int val = 0;` 在 `.bss` 还是 `.data`？
-- **现代 GCC 与 教材 5.3.2（PDF 第 1068 页）、课件 P18 标准口径**：为省磁盘空间，**显式初始化为 `0` 的全局/静态变量（如 `int val = 0;`）归入 `.bss` 节**，且因为带有显式初始化，它属于**强符号**（不同于未初始化的 `COMMON` 符号）。
+- **现代 GCC 与 教材 5.3.2（纸书 P.199–201）、课件 P18 标准口径**：为省磁盘空间，**显式初始化为 `0` 的全局/静态变量（如 `int val = 0;`）归入 `.bss` 节**，且因为带有显式初始化，它属于**强符号**（不同于未初始化的 `COMMON` 符号）。
 - **历年旧卷/旧题口径提醒**：在 **2014 秋九** 和 第 5 章习题 3 的参考答案中，出题人按“已显式赋初值就放 `.data`”的简化口径把 `int val = 0;` 写成了 `.data`；而在同份作业习题 4 里又把 `static int count = 0;` 写成了 `.bss`。考试作答时记住：**未初始化的 `static` 变量一定在 `.bss`；未初始化的全局变量在 `.o` 中是 `COMMON` 伪节（合并进可执行文件后落入 `.bss`）；显式 `= 0` 按新教材与 GCC 实测归 `.bss`（且为强符号），必要时括号注明即可。**
 :::
 
 ### 3. 多重定义全局符号的 5 条解析规则与 `-fcommon`
 
-当多个 `.o` 文件里出现同名的全局符号时，链接器按 **强符号**（函数、`.data` 中非零初始化全局变量、`.bss` 中显式初始化为 `0` 的全局变量）、**`COMMON` 符号**（未初始化全局变量）和 **弱符号**（`__attribute__((weak))`）区分优先级，严格执行 教材 5.3.2 的 **5 条规则**：
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.199–201</b><span class="depth">必考：双强报错、1 强压 COMMON、多 COMMON 选大者、解析不看类型</span></p>
+
+当多个 `.o` 文件里出现同名的全局符号时，链接器按 **强符号**（函数、`.data` 中非零初始化全局变量、`.bss` 中显式初始化为 `0` 的全局变量）、**`COMMON` 符号**（未初始化全局变量）和 **弱符号**（`__attribute__((weak))`）区分优先级，严格执行 教材 5.3.2（纸书 P.199–201） 的 **5 条规则**：
 
 | 规则编号 | 多重定义组合 | 链接器处理结果 |
 | --- | --- | --- |
@@ -237,6 +257,8 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 
 ### 4. 真题符号表填表对照（2014 秋九 & 2016 秋八）
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.195–201</b><span class="depth">练熟逐符号填表与同名跨类型踩内存分析</span></p>
+
 - **2014 秋九**（`test.c`：`extern int a[]; #define N 4; int val=0; int sum(){ int i; for(i=0;i<N;i++) val+=a[i]; return val; }`）：
   - `a`：在 `test.o` 符号表中，定义于 `main.o`，**外部**符号（`UND`）；
   - `val`：在，定义于 `test.o`，**全局**符号（原卷答案写 `.data`，现代 GCC 实测 `.bss`）；
@@ -254,7 +276,7 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 5.3.3</span>
+    <span>教材 5.3.3（纸书 P.202–204）</span>
     <span>第 5 章课件 P51–59</span>
     <span>第 5 章习题 9</span>
   </dd>
@@ -263,6 +285,8 @@ i386 System V ABI 规定了每个 32 位 Linux 进程统一看到的虚拟地址
 把一组相关 `.o` 文件用归档器 `ar rcs mylib.a myproc1.o myproc2.o` 打包，就得到**静态库（Archive，`.a`）**。标准 C 库 `libc.a` 是默认静态库，GCC 链接时会自动附在命令行最末端。
 
 ### 链接器单趟扫描算法（`E`、`U`、`D` 三集合）
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.202–204</b><span class="depth">命令行调用者在前、库在后，循环依赖需重复库名</span></p>
 
 链接器维护三个集合，按命令行参数**严格从左到右扫描一遍**：
 - **`E`**：最终将被合并进可执行文件的 `.o` 模块集合；

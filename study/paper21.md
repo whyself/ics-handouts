@@ -11,6 +11,10 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2015 秋原卷</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2014 秋原卷</a></span>
   </dd>
+  <dt class="ex-must">考情</dt>
+  <dd class="ex-line"><b>母题必刷</b>：一（双函数栈帧衔接）、三（标志/寻址/短跳）、四（char 符号扩展）、五（7 处重定位）、六（TLB+LRU 栈块保活）含金量极高。</dd>
+  <dt class="ex-skip">提示</dt>
+  <dd class="ex-line muted">第七题范文中的 PLT/GOT 延迟绑定（*5.5.4）今年复习课已划掉不考，考场聚焦标准库缓冲→系统调用→内核三层即可。</dd>
 </dl>
 
 <PaperPad id="paper21" />
@@ -183,6 +187,8 @@ void main()
 
 ## 一、双函数调用栈帧绘制（10 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.122–125</b><span class="depth">教材 4.1.1（图 4.1 IA-32 过程调用与栈帧）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P1</a>）：根据 C 源程序文件及其可重定位目标文件的反汇编结果，画出 `main` 函数调用 `getbyte` 函数时包含两个函数的栈帧的栈结构内容，并在其中标出每一成员的起始地址（相对于相应函数主体执行时的 `EBP` 值）及其对应的 C 变量名或表达式。（10 分）
 
 ::: details 展开非官方自拟详解（10 分）
@@ -211,9 +217,9 @@ void main()
    |               保存的 %ecx 值 (4 B)                    |     ebp_m - 0x4
    +-------------------------------------------------------+
    |               未使用 / 填充 (4 B)                     |     ebp_m - 0x8
-   +-----------------------------------+-------------------+
-   |   填充 (3 B: ebp_m-0xc ~ -0xa)    |  char c (1 B)     |     ebp_m - 0x9 (c 起始地址)
-   +-----------------------------------+-------------------+
+   +-------------------+-----------------------------------+
+   |  char c (1 B)     |   填充 (3 B: ebp_m-0xc ~ -0xa)    |     ebp_m - 0xc (c 在 -0x9)
+   +-------------------+-----------------------------------+
    |     未使用 / 对齐填充 (20 B: sub $0x14 剩余 + sub $8)  |     ebp_m - 0x20
    +-------------------------------------------------------+
    |       实参 2: 0x2 / 形参 idx (4 B)                    |     ebp_m - 0x24 (= ebp_g + 0xc)
@@ -227,20 +233,22 @@ void main()
    |            局部变量 struct Record *p (4 B)            |     ebp_g - 0x4
    +-------------------------------------------------------+
    |            局部变量 struct Record *pp (4 B)           |     ebp_g - 0x8
-   +-----------------------------------+-------------------+
-   |   填充 (3 B: ebp_g-0xc ~ -0xa)    |  char b (1 B)     |     ebp_g - 0x9 (b 起始地址)
-   +-----------------------------------+-------------------+
+   +-------------------+-----------------------------------+
+   |  char b (1 B)     |   填充 (3 B: ebp_g-0xc ~ -0xa)    |     ebp_g - 0xc (b 在 -0x9)
+   +-------------------+-----------------------------------+
    |               未使用 / 填充 (4 B)                     | <-- ESP = ebp_g - 0x10 (getbyte 帧顶)
    +-------------------------------------------------------+
    低地址（栈增长方向）
 ```
 
-关联阅读：[函数调用与栈帧](/study/stack) · 教材 4.1.1。
+关联阅读：[函数调用与栈帧](/study/stack) · 教材 4.1.1（纸书 P.122–125）。
 :::
 
 ---
 
 ## 二、大小端、结构布局与数值编码计算（共 15 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.25–38, 43–47, 155–163</b><span class="depth">教材 2.1–2.3、2.5.2、4.3.2–4.3.4（整数/浮点编码、字节序与结构对齐）</span></p>
 
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P1</a>）：回答下列问题：
 > 1. IA-32 采用的是小端还是大端方式？从 `m2.o` 文件中哪条指令能看出？为什么？（3 分）
@@ -250,11 +258,17 @@ void main()
 
 ::: details 展开非官方自拟详解（15 分）
 ### (1) 大小端判别（3 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.43–47</b><span class="depth">教材 2.5.2（大端与小端方式）</span></p>
+
 - **结论**：IA-32 采用 **小端（Little-Endian）** 方式（1 分）。
 - **判别指令**：`m2.o` 中偏移量 **`0x16`** 处的指令 `68 ab 00 00 00  push $0xab`（也可答 `0x1b` 或 `0x33` 处的 `e8 fc ff ff ff  call ...`）（1 分）。
 - **理由**：在 `0x16` 处，32 位立即数 `0x000000ab` 在机器码中存放为 `ab 00 00 00`，**最低有效字节（LSB）`0xab` 存于低地址**，最高有效字节（MSB）`0x00` 存于高地址（同理 `call` 指令占位加数 `-4 = 0xfffffffc` 存为 `fc ff ff ff`），符合小端定义（1 分）。
 
 ### (2) `struct Record` 大小与内存布局（5 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.155–163</b><span class="depth">教材 4.3.2–4.3.4（结构体、联合体与对齐）</span></p>
+
 - **总大小**：**`16` 字节**。
 - **编译器确定各成员与结构体字节数的推导**：
   1. `char key`：占 1 B（1 B 对齐），放于偏移 **`0`**。
@@ -271,6 +285,9 @@ void main()
 ```
 
 ### (3) 计算 `st_head->data.w[1] + st_head->data.w[2]`（3 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.25–32, 43–47</b><span class="depth">教材 2.1.4、2.2.2、2.5.2（补码、类型提升与小端）</span></p>
+
 - 初始 `st_head = ST`，指向 `ST[0]`。`ST[0].data` 共享内存的 8 个字节（按偏移 2 → 9 依次）为：
   `fe, dc, ba, 98, 76, 54, 32, 10`。
 - `short w[4]` 每个元素占 2 字节，按 IA-32 小端方式读取：
@@ -283,6 +300,9 @@ void main()
 - 故结果值的 32 位十六进制补码表示为 **`0xffffed30`**。
 
 ### (4) 双精度浮点数 `d` 转 `(int) d`（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.33–38</b><span class="depth">教材 2.3.3–2.3.4（IEEE 754 双精度与类型转换）</span></p>
+
 - `ST` 中 `key == 0xcd` 的结构是 `ST[1]`，其字节数组 `b[0..7]` 从低地址到高地址依次为：
   `00, 00, 00, 64, 22, ac, c2, 41`。
 - 按 IA-32 **小端方式**重排为 64 位 IEEE 754 双精度机器数（高地址字节在前）：
@@ -305,6 +325,8 @@ void main()
 
 ## 三、标志位、寻址、相对转移与指令翻译（共 18 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.49–53, 89–92, 95–99, 105–110, 150–158</b><span class="depth">教材 2.6.4、3.2.3、3.3.1、3.3.4、4.3（标志位、寻址、转移与数据访问）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P1</a>）：回答下列问题：
 > 1. 假设执行模块 `m1.o` 中偏移量为 `0x3f` 处的 `cmp` 指令时，寄存器 `%eax` 中的值是 `0x804d040`，栈地址 `-0x4(%ebp)` 起始的四个字节存储单元的内容依次是 `0x20`、`0xd1`、`0x04`、`0x08`，则 `cmp` 指令执行后，标志位 `SF`、`CF` 和 `OF` 的值分别是什么（需给出计算过程）？（4 分）
 > 2. 模块 `m1.o` 中偏移量 `0x1e` 处的 `movzbl` 指令的源操作数采用了什么寻址方式？该指令的功能是什么？对应程序中哪个 C 表达式（或其一部分）的实现？（4 分）
@@ -313,6 +335,9 @@ void main()
 
 ::: details 展开非官方自拟详解（18 分）
 ### (1) `0x3f` 处 `cmp` 指令的标志位计算（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.49–53, 105–107</b><span class="depth">教材 2.6.4（图 2.8）、3.3.4（加减标志位）</span></p>
+
 - `m1.o` 偏移 `0x3f` 处指令为：`cmp %eax,-0x4(%ebp)`。
 - **AT&T 语法减法方向**：**目的操作数 − 源操作数** = `M[-0x4(%ebp)] - R[%eax]`。
 - 按 IA-32 小端方式还原 `-0x4(%ebp)` 处 4 字节（`20 d1 04 08`）为 32 位整数 **`0x0804d120`**；`R[%eax] = 0x0804d040`。
@@ -324,12 +349,18 @@ void main()
   - **`OF = 0`**：两正数相减不会发生有符号溢出（结果也在 32 位有符号范围内）。
 
 ### (2) `0x1e` 处 `movzbl` 的寻址方式、功能与 C 表达式（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.89–92, 95–99</b><span class="depth">教材 3.2.3、3.3.1（寻址方式与传送指令）</span></p>
+
 - 指令为 `1e: 0f b6 00  movzbl (%eax),%eax`。
 - **源操作数寻址方式**：**寄存器间接寻址**（`EA = R[eax]`，其中 `%eax` 刚在 `0x1b` 装入指针 `p`）。
 - **指令功能**：从 `%eax` 所指的主存地址读取 1 字节无符号数据，**零扩展**为 32 位后存回 `%eax` 寄存器。
 - **对应 C 表达式**：对应 `if ( p->key == key )` 中的 **`p->key`**（读取成员 `key` 所在字节值；紧接着 `0x21: movsbl %al,%eax` 将其按有符号 `char` 符号扩展为 `int`）。
 
 ### (3) `0x79` 处 `jne ??` 的 1 字节十六进制补码（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.108–110</b><span class="depth">教材 3.3.4（转移指令与相对寻址）</span></p>
+
 - **逻辑定位**：`0x75: cmpl $0x0,-0x4(%ebp)` 判断 `while ( p )` 中的循环条件 `p != 0`。条件成立（`ZF = 0`）时，应跳回循环体开头即偏移 **`0x1b`** 处（`mov -0x4(%ebp),%eax`，继续下一轮 `if (p->key == key)`）。
 - **相对寻址公式**：短条件转移 `jne rel8` 占 2 字节（`0x79`、`0x7a`），执行时下一条指令地址 **`PC = 0x79 + 2 = 0x7b`**。
 - **补码计算**：
@@ -338,6 +369,9 @@ void main()
 - 故 `??` 为 **`0xa0`**（也可用同函数 `0x19: eb 5a` 验算格式：`0x1b + 0x5a = 0x75`，完全一致）。
 
 ### (4) `b = p->data.b[idx];` 对应的 6 条机器指令（6 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.150–158</b><span class="depth">教材 4.3.1–4.3.2（结构体与数组机器级表示）</span></p>
+
 对应 `m1.o` 偏移量 **`0x29` 至 `0x37`** 共 6 条机器指令（每条 1 分）：
 
 | 偏移 | 汇编指令 | 功能 / 作用 |
@@ -356,12 +390,16 @@ void main()
 
 ## 四、存储映像、初始化时机与程序输出（共 11 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.30–32, 48–49, 188–195</b><span class="depth">教材 2.2.2、2.6.3、5.2.1–5.2.4（ELF 映像与类型转换）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P1</a>）：回答下列问题：
 > 1. 变量 `st_head` 和 `getbyte` 函数中变量 `b` 的运行时存储空间分别位于程序运行内存映像中的哪个段中？这两个变量的初始值分别保存于可执行程序文件的哪个节中？分别在程序装载与运行过程中的什么时间点完成初始化？（6 分）
 > 2. 程序链接后运行时 `printf` 函数的输出是什么？请给出具体解释。（5 分）
 
 ::: details 展开非官方自拟详解（11 分）
 ### (1) `st_head` 与 `b` 的段、节与初始化时机（6 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.188–195</b><span class="depth">教材 5.2.2–5.2.4（ELF 节/段与存储映像）</span></p>
 
 | 对比维度 | 全局指针 `st_head` | 局部变量 `b`（`char b = 0xff;`） |
 |---|---|---|
@@ -370,6 +408,9 @@ void main()
 | **完成初始化的时间点**（2 分） | 链接时通过重定位将 `ST` 的首址写入可执行文件 `.data` 节，在**程序装载（加载）时**（或按需调页首次读入该 `.data` 页时）即完成初始化，无需执行赋值指令 | 在**程序运行时**，每次调用 `getbyte` 建立栈帧后，执行到偏移 `0x6` 处的 `movb $0xff,-0x9(%ebp)` 指令时动态写入栈单元完成初始化 |
 
 ### (2) `printf` 的输出结果与深度解释（5 分 · 注意符号扩展）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.30–32, 48–49</b><span class="depth">教材 2.2.2（表 2.3）、2.6.3（符号扩展）</span></p>
+
 **输出结果**：**`-1`**（注意不是 `69` / `0x45`，也不是 `255`）。
 
 **为什么会输出 `-1`？（逐指令拆穿符号扩展陷阱）**
@@ -395,6 +436,8 @@ void main()
 ---
 
 ## 五、`.text` 节重定位表填写（7 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.204–209</b><span class="depth">教材 5.4.1–5.4.2（重定位条目与类型）</span></p>
 
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P3</a>）：对照两个 C 源程序模块及其可重定位目标模块的反汇编结果，列出两个可重定位目标模块的 `.text` 节中需要重定位的所有引用的偏移量、目标符号名和重定位类型。（7 分）
 
@@ -423,6 +466,8 @@ void main()
 
 ## 六、虚拟内存、TLB 与数据 Cache 综合分析（共 20 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.254–264, 270–273, 284–293, 295–301</b><span class="depth">教材 6.4.2–6.4.6、7.2–7.5（TLB、分页、Cache 映射与访存链）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：已知 IA-32 页大小为 4 KB（4096 字节），主存地址位数为 32 位。假设指令和数据有各自独立的 Cache，其中数据 Cache 的数据区大小为 4 KB，采用 4 路组相联映射、LRU 替换算法和回写（write-back）与写分配（write allocate）策略，主存块大小为 64 字节。系统使用一个包含 128 个页表项、采用 8 路组相联映射方式的 TLB。在链接后生成的可执行程序中，数组 `ST` 的虚拟起始地址为 `0x804c040`。系统中没有其他用户进程在执行。回答下列问题：
 > 1. 在 32 位虚拟地址中，哪几位表示虚拟页号？虚拟页号中哪几位表示 TLB 组索引、哪几位表示 TLB 标记？（3 分）
 > 2. 假设 `getbyte` 函数已经顺序访问了数组 `ST` 中的前 128 个结构元素，则在访问后续 128 个结构元素的过程中是否会发生缺页异常？为什么？（3 分）
@@ -432,18 +477,28 @@ void main()
 
 ::: details 展开非官方自拟详解（20 分）
 ### (1) 虚拟地址与 TLB 字段划分（3 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.287–290</b><span class="depth">教材 7.2.4（快表 TLB 字段切分）</span></p>
+
 - 页大小 $4\text{ KB} = 2^{12}\text{ B}$ → 低 12 位（**bit 11~0**）为页内偏移，**高 20 位（bit 31~12）表示虚拟页号（VPN）**。
 - TLB 共 128 项、8 路组相联 → 组数为 $\dfrac{128}{8} = 16 = 2^4$ 组 → **TLB 组索引占虚页号的低 4 位**（即 32 位虚拟地址的 **bit 15~12**）。
 - **TLB 标记占虚页号的高 16 位**（即 32 位虚拟地址的 **bit 31~16**）。
 
 ### (2) 访问后 128 个结构元素是否发生缺页异常？（3 分）
-- 按需调页、第二页初始不在内存且未预取时，**会发生 1 次缺页异常**。若第二页已驻留，则这次缺页不会发生。
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.284–287</b><span class="depth">教材 7.2.2–7.2.3（分页与缺页判断）</span></p>
+
+- **两种常见答题口径（考场建议写清前提）**：
+  - **情形 A（结合 `m1.c` 完整代码，`st_head` 紧邻 `ST` 位于 `0x0804d040`）**：`st_head` 已位于虚页 `0x0804d`，而循环进入前已读取 `st_head`，早已将 `0x0804d` 页调入主存，因此访问后 128 个元素**不会发生缺页异常**（详见 [分段、分页与 TLB](/study/vm#_4-2-历年真题精讲-tlb-切分、跨页缺页与越界段错误)）；
+  - **情形 B（仅孤立看待 `ST`、按需调页且第二页尚未装入）**：**会发生 1 次缺页异常**。
 - **计算依据**：`sizeof(struct Record) = 16 B = 0x10 B`，`ST` 起始虚拟地址为 `0x0804c040`（未按 4 KB 页对齐，页内偏移 `0x040 ≠ 0`）。
   - 前 128 个元素 `ST[0] ~ ST[127]`：占 $128 \times 16 = 2048\text{ B} = \text{0x800 B}$，地址范围 **`0x0804c040 ~ 0x0804c83f`**，全部位于虚页 **`0x0804c`**。
-  - 后续 128 个元素 `ST[128] ~ ST[255]`：地址范围 **`0x0804c840 ~ 0x0804d03f`**。其中 `ST[128] ~ ST[251]`（`0x0804c840 ~ 0x0804cfff`）仍在已装入的虚页 `0x0804c` 中，但最后 4 个元素 **`ST[252] ~ ST[255]`（`0x0804d000 ~ 0x0804d03f`）跨入了新的虚页 `0x0804d`**。
-  - 因此在首次访问 `ST[252]`（地址 `0x0804d000`）时，将触发 **1 次缺页异常**。
+  - 后续 128 个元素 `ST[128] ~ ST[255]`：地址范围 **`0x0804c840 ~ 0x0804d03f`**。其中 `ST[128] ~ ST[251]`（`0x0804c840 ~ 0x0804cfff`）仍在已装入的虚页 `0x0804c` 中，但最后 4 个元素 **`ST[252] ~ ST[255]`（`0x0804d000 ~ 0x0804d03f`）跨入了虚页 `0x0804d`**。若该页此前尚未被 `st_head` 预载，则首次访问 `ST[252]`（`0x0804d000`）时触发 **1 次缺页异常**。
 
 ### (3) `ST[0]` 与 `ST[255]` 映射到数据 Cache 的哪一组？（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.254–261, 293</b><span class="depth">教材 6.4.2、7.3.3（Cache 映射与页内偏移）</span></p>
+
 - 先划分数据 Cache 地址：数据区 4 KB、块大小 64 B → 总行数 $= \dfrac{4096}{64} = 64$ 行；4 路组相联 → 组数 $= \dfrac{64}{4} = 16 = 2^4$ 组。
   - 块内地址占 **6 位**（bit 5~0），组索引占 **4 位**（bit 9~6），标记占 **22 位**（bit 31~10）。
   - 因 $4 + 6 = 10 \le 12$，组索引完全位于 12 位页内偏移（VPO）中，虚拟地址 bit 9~6 与物理地址完全相同，可直接用虚拟地址求组号。
@@ -451,6 +506,9 @@ void main()
 - **最后一个结构 `ST[255]`**：起始地址 `0x0804c040 + 255 × 16 = 0x0804c040 + 0xff0 = 0x0804d030`（范围 `0x0804d030 ~ 0x0804d03f`），低 12 位 `0x030 = 0000 00 11 0000₂`，bit 9~6 为 `0000₂ = 0` → 映射到数据 Cache **第 0 组**。
 
 ### (4) 对参数 `key` 和 `idx` 的访问是否发生数据 Cache 缺失？（5 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.261–264, 270–273</b><span class="depth">教材 6.4.3、6.4.6（LRU 替换与程序局部性）</span></p>
+
 - **结论**：在偏移 `0x19` 到 `0x7d` 之间，对参数 **`key` 和 `idx` 均不会发生数据 Cache 缺失**。
 - **三步严密证明**：
   1. **定位参数与局部变量所在主存块与 Cache 组**：
@@ -465,6 +523,9 @@ void main()
      但因为每遍历 1 个元素都会在 `0x1b` 读 `p`、`0x24` 读 `key`、`0x66~0x75` 反复读写 `p` 和 `pp`（全在栈块 `0xbffff5c0` 中），**每当新 `ST` 块到来需要触发第 7 组替换时，栈块 `0xbffff5c0` 刚刚被访问过，始终处于最近使用（MRU）位置**；按 **LRU** 策略被逐出的永远是之前用过的旧 `ST` 块（如 `0x0804c1c0`），栈块绝不会被替换出第 7 组。因此对 `key` 的 256 次访问全部命中（0 次缺失）。
 
 ### (5) 读取虚拟地址 `0x0804c040` 的完整地址转换与访存过程（5 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.290–293, 295–301</b><span class="depth">教材 7.3、7.5（段页式地址转换与 Cache 访存）</span></p>
+
 1. **分段（逻辑地址 → 线性地址）**：IA-32/Linux 平坦段模式下数据段基址为 0，直接得到 32 位线性（虚拟）地址 `0x0804c040`（`0000100000 0001001100 000001000000₂`）。
 2. **分页与 TLB 查询（线性地址 → 物理地址）**：虚页号 VPN = `0x0804c`（高 20 位），页内偏移 VPO = `0x040`（低 12 位）。
    - MMU 用 VPN 低 4 位 `0xc`（第 12 组）索引 8 路组相联 TLB，并将高 16 位 `0x0804` 与该组 8 个有效表项的标记比较：
@@ -482,12 +543,14 @@ void main()
 
 ## 七、`printf` 执行全过程（9 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.345–348, 372–398</b><span class="depth">教材 8.3.3、9.2–9.3（系统调用与 I/O 软件层次）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：具体描述所示程序执行 `printf` 函数的整个过程（包括从调用 `printf` 库函数开始、对应哪个系统调用、如何从用户态陷入内核态、内核的大致处理过程等，150 字左右）。（9 分）
 
 ::: details 展开非官方自拟详解（9 分）
 > **标准参考范文（约 210 字，覆盖全采分点）**
 >
-> `main` 调用标准 C 库函数 `printf("%d", c)` 时，因 `printf` 位于动态共享库 `libc.so` 中，首次调用先经 PLT/GOT 延迟绑定完成符号重定位并转入 `printf` 执行；`printf` 按 `"%d"` 将整数 `-1` 格式化为字符串 `"-1"` 写入 `stdout` 用户缓冲区，在满足刷新条件（或进程退出刷新缓冲区）时调用系统调用封装函数 `write()`。封装函数用 `mov` 指令将系统调用号 `4` 装入 `EAX`，并将标准输出描述符 `1`、缓冲区首址和字节数装入 `EBX`、`ECX`、`EDX`，随后执行陷阱指令 `int $0x80` 从用户态（`CPL=3`）陷入内核态（`CPL=0`）。硬件切换内核栈、保护断点并查 IDT `0x80` 号门转入 `system_call`，内核按系统调用号 `4` 查系统调用表转入 `sys_write` 服务例程，自顶向下经**设备无关软件层（VFS）**、**终端/显示设备驱动程序**及**中断服务程序**将字符串输出至屏幕，最后恢复用户态上下文并返回。
+> `main` 调用标准 C 库函数 `printf("%d", c)` 时（注：动态链接首次调用会先经共享库绑定，今年复习课已划掉 `*5.5.4` GOT/PLT 细节，考场可略写），`printf` 按 `"%d"` 将整数 `-1` 格式化为字符串 `"-1"` 写入 `stdout` 用户缓冲区，在满足刷新条件（或进程退出刷新缓冲区）时调用系统调用封装函数 `write()`。封装函数用 `mov` 指令将系统调用号 `4` 装入 `EAX`，并将标准输出描述符 `1`、缓冲区首址和字节数装入 `EBX`、`ECX`、`EDX`，随后执行陷阱指令 `int $0x80` 从用户态（`CPL=3`）陷入内核态（`CPL=0`）。硬件切换内核栈、保护断点并查 IDT `0x80` 号门转入 `system_call`，内核按系统调用号 `4` 查系统调用表转入 `sys_write` 服务例程，自顶向下经**设备无关软件层（VFS）**、**终端/显示设备驱动程序**及**中断服务程序**将字符串输出至屏幕，最后恢复用户态上下文并返回。
 
 关联阅读：[文件与系统调用](/study/io) · [重定位与动态链接](/study/reloc)。
 :::
@@ -497,6 +560,8 @@ void main()
 ## 八、选择题逐题精练（每小题 2 分，共 10 分）
 
 ### 八.(1) `int` 截断为 `unsigned short`（2 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.30–32, 48–49</b><span class="depth">教材 2.2.2（表 2.3）、2.6.3（截断与类型转换）</span></p>
 
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：考虑以下 C 语言代码：
 > ```c
@@ -512,6 +577,8 @@ void main()
 
 ### 八.(2) 16 位无符号乘法 `mulw %bx`（2 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.85–89, 99–103</b><span class="depth">教材 3.2.2、3.3.2（寄存器与乘法指令）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：假设 `R[eax] = 0000 01F3H`，`R[ebx] = EF89 0010H`，执行指令 `mulw %bx` 后，寄存器内容变化为（ ）。
 > A. `R[eax] = 0000 0000H, R[dx] = 1F30H`　　B. `R[eax] = 0000 1F30H, R[dx] = 0000H`
 > C. `R[eax] = 0000 1F30H, R[bx] = 0000H`　　D. `R[eax] = 0000 1F30H，其余不变`
@@ -521,6 +588,8 @@ void main()
 :::
 
 ### 八.(3) `cmpl` 与 `jle` 执行流判定（2 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.105–110</b><span class="depth">教材 3.3.4（条件码与跳转指令）</span></p>
 
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：指令序列如下（左边为指令地址，中间为机器代码，右边为汇编指令）：
 > ```text
@@ -539,6 +608,8 @@ void main()
 
 ### 八.(4) 静态二维数组与指针数组地址（2 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.150–155</b><span class="depth">教材 4.3.1（二维数组与指针数组）</span></p>
+
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：假定静态 `int` 型二维数组 `b` 和指针数组 `pb` 的声明如下：
 > ```c
 > static int b[4][4] = { {2,9,-1,5}, {3,1,-6,2}, {0,23,0,10}, {0,20,3,12} };
@@ -556,6 +627,8 @@ void main()
 :::
 
 ### 八.(5) 异常分类：不属于“故障”的异常（2 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.332–336</b><span class="depth">教材 8.2.2（异常与中断分类）</span></p>
 
 > **原题**（<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 卷 P4</a>）：以下选项中，**不属于**“故障”类的异常是（ ）。
 > A. 非法指令操作码　　B. 整数除 0　　C. 缺页　　D. 断点设置
@@ -576,11 +649,11 @@ void main()
 |---|---|---|---|---|
 | **2014 秋**<br>（2013 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">二（P1）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">三（P1–2）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">五（P2）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P207–211</a> | [二进制、补码与类型](/study/bits)、[条件码与控制流](/study/flow) | `-100` 的补码 vs IEEE 754 单精度小端对比；用反汇编指令长度不等举证 IA-32 为 CISC；**带电路图**推导 `cmpl` 内部减法器 `Sub=1` 生成 `OF/CF/ZF/SF`。 |
 | **2014 秋**<br>（2013 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">八（P3–4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">九（P4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2014%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">十一（P4–5）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P214–218</a> | [Cache 映射与命中率](/study/cache)、[ELF、符号与加载](/study/elf) | 400 B 非对齐数组 `a[100]` 跨 7 个 Cache 组（第 27~33 组）与命中率 `93%`（样卷九与 2023 三.1 非对齐 `+1` 规律的鼻祖）；`.symtab` 5 列填表与 `#include <stdio.h>` 作用。 |
-| **2015 秋**<br>（2014 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">一（P1）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">三（P3–4）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P220–227</a> | [主存、磁盘与 DMA](/study/hardware)、[重定位与动态链接](/study/reloc) | 5 道基础概念简答（DMA、陷阱指令、重定位原因、异常控制流原因、快表）；`main.c`/`guess.c` 同名局部变量遮蔽全局变量的符号解析。 |
+| **2015 秋**<br>（2014 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">一（P1）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">三（P3–4）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P220–227</a> | [外设、总线与 DMA](/study/devices)、[重定位与动态链接](/study/reloc) | 5 道基础概念简答（DMA、陷阱指令、重定位原因、异常控制流原因、快表）；`main.c`/`guess.c` 同名局部变量遮蔽全局变量的符号解析。 |
 | **2015 秋**<br>（2014 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">四（P4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">五（P4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">六（P5）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2015%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">七（P5–6）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P228–235</a> | [Cache 映射与命中率](/study/cache)、[从取指到写回](/study/walk)、[文件与系统调用](/study/io) | **必刷三绝**：① 题五矩阵求和 `ROWS/COLS` 直接映射冲突抖动（2023 四.3 的直接母题）；② 题六 `067AH → 4AH` 完整手查 TLB+页表+L1 Cache（同作业 7.4）；③ 题七 `stdout` 行缓冲 vs `stderr` 无缓冲的 3 段输出对比。 |
 | **2016 秋**<br>（2015 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">一–四（P2）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">十（P3–4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">十一（P4）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P236–245</a> | [浮点数与舍入](/study/float)、[Cache 映射与命中率](/study/cache)、[进程、异常与中断](/study/exception) | 无符号 `inval=0` 引发 `inval-1` 下溢死循环 + `Ctrl+C` 外部中断；**全旧卷最强浮点题**（`float` 24 位有效位舍入变大、输入 127 舍入右规溢出成 `+inf = 0x7f800000`）；代码 Cache 跨两块但与 `main` 同块导致 **0 或 1 次**缺失；整数溢出无 `INTO` 故不陷入内核。 |
 | **2019 秋**<br>（2018 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">二、四、五（P2–3）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">六、七（P3）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P256–261</a> | [函数调用与栈帧](/study/stack)、[重定位与动态链接](/study/reloc)、[进程、异常与中断](/study/exception) | 栈上数组 `a[2]` 越界踩坏相邻 `double d[0]` 直到触发 `Segmentation fault`；**旧卷 13 号 `#GP` 答案与 14 号 `#PF` 的辨析来源**（直接关联 2023 五）；`call fun` 负相对偏移 `0xffffffc2` 计算。 |
-| **2019 秋**<br>（2018 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">八（P3–4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">九（P4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">十（P4）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P261–266</a> | [Cache 映射与命中率](/study/cache)、[重定位与动态链接](/study/reloc)、[主存、磁盘与 DMA](/study/hardware) | 代码 Cache 在 `j=0` 必不缺失（与 `main` 开头同块）vs `j=1` 调用 `printf` 后可能被替换导致缺失；首次 vs 第 2 次 `printf` 的 **PLT/GOT 延迟绑定**对比；选择题十.3（`subw` 标志）、十.7（7200 RPM 磁盘平均读扇区时间 `12.29 ms`）。 |
+| **2019 秋**<br>（2018 级） | <a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">八（P3–4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">九（P4）</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2019%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">十（P4）</a> | <a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">全解 P261–266</a> | [Cache 映射与命中率](/study/cache)、[重定位与动态链接](/study/reloc)、[主存、芯片与磁盘](/study/hardware) | 代码 Cache 在 `j=0` 必不缺失（与 `main` 开头同块）vs `j=1` 调用 `printf` 后可能被替换导致缺失；首次 vs 第 2 次 `printf` 的 **PLT/GOT 延迟绑定**对比；选择题十.3（`subw` 标志）、十.7（7200 RPM 磁盘平均读扇区时间 `12.29 ms`）。 |
 
 ### 四大高频迁移脉络速览
 

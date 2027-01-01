@@ -6,17 +6,21 @@
   <dt>资料</dt>
   <dd>
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-solutions.pdf" target="_blank" rel="noopener">学长全解 第 16 章（P284–292）</a></span>
-    <span>配套教材</span>
+    <span>配套教材（纸书第 1 版 P.1–423）</span>
   </dd>
   <dt>真题</dt>
   <dd>
     <span><a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">官方样卷与答案（P1–4）</a></span>
   </dd>
+  <dt class="ex-must">考情</dt>
+  <dd class="ex-line"><b>样卷预警</b>：复习课提示本卷难度略低于近几年真题（如连调 3 次栈帧更绕）且<b>未细考第 8 章</b>；但三、六、七、八、九、十题仍是核心母题骨架。</dd>
+  <dt class="ex-skip">提示</dt>
+  <dd class="ex-line muted">第七题 rec_idx 按复习课统一口径优先答 COMMON；所有题目下方仅标无剧透纸书页码，方便模拟开卷翻书。</dd>
 </dl>
 
 <PaperPad id="sample" />
 
-这份官方样卷以一个双文件冒泡排序索引程序 `bubsort`（`main.c` + `sort.c`）贯穿全书主线：从汇编读码、Cache 划分与容量、单条指令的完整访存链路，一直打通到结构体对齐、相对寻址与大小端、函数栈帧、ELF 节/段与符号、局部数组改造、Cache 冲突替换命中率以及 `fread` 系统调用。
+这份官方样卷以一个双文件冒泡排序索引程序 `bubsort`（`main.c` + `sort.c`）贯穿全书主线：从汇编读码、Cache 划分与容量、单条指令的完整访存链路，一直打通到结构体对齐、PC 相对寻址与大小端、函数栈帧、ELF 节/段与符号、局部数组改造、Cache 冲突替换命中率以及 `fread` 系统调用。
 
 ::: prin 考前自测用法（防泄题）
 1. 建议严格计时 **90–120 分钟**，先仅看题干、代码和十道题，在纸上完整写下每一小问的计算步骤、栈帧图和文字论述。
@@ -151,6 +155,8 @@ void sort()
 
 ## 一、指令功能与源码对应（4 分）
 
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.105–110, 143–150</b><span class="depth">教材 3.3.4、4.2（控制流指令与选择/循环语句）</span></p>
+
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：第 7~13 行指令实现什么功能？对应 `sort.c` 中哪条语句？第 40~41 行指令实现什么功能？（4 分）
 
 ::: details 展开逐步解答（4 分）
@@ -174,12 +180,14 @@ void sort()
 - 第 40 行 `mov 0x8048680,%eax`：直接寻址读取只读全局常量 `rec_num`（值为 256）到 `%eax`。
 - 第 41 行 `sub $0x1,%eax`：`%eax = rec_num - 1`（供紧接着第 42 行 `cmp -0x4(%ebp),%eax` 计算 `(rec_num - 1) - i`，配合第 43 行 `jg` 判断是否继续 `for` 循环）。
 
-关联阅读：[条件码与控制流](/study/flow) · 教材 4.2.1–4.2.2 · 第 4 章课件 P45–52。
+关联阅读：[条件码与控制流](/study/flow) · 教材 4.2.1–4.2.2（纸书 P.143–150） · 第 4 章课件 P45–52。
 :::
 
 ---
 
 ## 二、Cache 地址划分与总容量（7 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.254–261, 264–266</b><span class="depth">教材 6.4.2、6.4.4（Cache 映射与写策略）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：访问 Cache 时主存地址应如何划分？代码 Cache 的总容量为多少位？（7 分）
 
@@ -211,12 +219,14 @@ void sort()
 
 > **审题口径提醒**：若考试只写一种，优先写教材常规口径 `68,352` 位，并顺手括号补一句“若每组共享 1 位 LRU 则为 `68,288` 位”，可覆盖一切阅卷标准；同时切忌在直写或代码 Cache 中多加 1 位脏位。
 
-关联阅读：[Cache 映射与命中率](/study/cache) · 教材 6.4.2–6.4.4 · 第 6 章课件 P84–95。
+关联阅读：[Cache 映射与命中率](/study/cache) · 教材 6.4.2–6.4.4（纸书 P.254–266） · 第 6 章课件 P84–95。
 :::
 
 ---
 
 ## 三、第 18 行指令的寻址、取指判断与完整执行过程（25 分 + 10 分附加）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.89–92, 290–293, 295–301</b><span class="depth">教材 3.2.3、7.3、7.5（寻址方式与虚存/Cache 访存流程）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2</a>）：第 18 行指令的源操作数采用什么寻址方式？第一次执行该指令时，源操作数的有效地址为多少？读取该指令过程中是否发生 TLB 缺失和缺页？为什么？读取该指令过程中是否发生 Cache 缺失？为什么？用 300 字左右简述该指令的执行过程。（25 分，若能结合题目中给出的具体例子清楚描述 IA-32/Linux 中的地址转换过程，则额外加 10 分）
 
@@ -259,12 +269,14 @@ void sort()
 > **零基础小疑问：读数阶段 `0x0804a064` 实际上会缺失吗？**
 > 在第 8 行刚刚读过 `rec_idx[0].key`（`0x0804a060`），与 `0x0804a064` 同页且同在 64 B 块 `0x0804a040 ~ 0x0804a07f` 中，所以实际跑到这里时数据 TLB 和数据 Cache 多半已命中。但题目问的是**指令执行过程（系统完整工作机制）**，必须像官方答案那样把“若 TLB 缺失→查页表→若缺页转内核”“若 Cache 缺失→调块更新标记/有效位”的完整分支都写出来，才能拿全 25+10 分。
 
-关联阅读：[分段、分页与 TLB](/study/vm) · [从取指到写回](/study/walk) · 教材 7.3.2、7.5 · 第 7 章课件 P31–36、55–64。
+关联阅读：[分段、分页与 TLB](/study/vm) · [从取指到写回](/study/walk) · 教材 7.3.2、7.5（纸书 P.292、295–301） · 第 7 章课件 P31–36、55–64。
 :::
 
 ---
 
 ## 四、结构体长度与对齐（4 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.155–158, 160–163</b><span class="depth">教材 4.3.2、4.3.4（结构体分配与数据对齐）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P2–3</a>）：从反汇编代码中的哪条指令可看出 `INDEX` 的长度？`sizeof(INDEX)` 为多少？编译器如何确定 `INDEX` 所占字节数？（4 分）
 
@@ -285,12 +297,14 @@ typedef struct index {
 - 编译器在 `key`（偏移 0）与 `pdata`（偏移 4）之间插入了 **3 字节空白填充**（也可由第 18 行 `0x804a064 - 0x804a060 = 4` 互相印证）。
 - 结构体总大小为 `1 + 3 + 4 = 8` 字节，恰好是最大对齐量 4 的倍数，末尾无需额外填充，故 `sizeof(INDEX) = 8`。
 
-关联阅读：[数组、结构体与对齐](/study/layout) · 教材 4.3.2、4.3.4 · 第 4 章课件 P66–79。
+关联阅读：[数组、结构体与对齐](/study/layout) · 教材 4.3.2、4.3.4（纸书 P.155–158、160–163） · 第 4 章课件 P66–79。
 :::
 
 ---
 
 ## 五、转移寻址、大小端与补码偏移（7 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.43–47, 108–110</b><span class="depth">教材 2.5.2、3.3.4（字节序与转移指令）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：43 行的 `jg` 指令采用的是什么寻址方式？为什么？从这条指令可以看出 IA-32 采用的是小端还是大端方式？为什么？该指令中偏移量的真值为多少？（7 分）
 
@@ -316,12 +330,14 @@ typedef struct index {
   $$\text{真值} = -1010\,0100_2 = \mathbf{-164}$$
 - 快速验算：`0x80485ed - 164 = 0x80485ed - 0xa4 = 0x8048549`，恰好等于转移目标地址。
 
-关联阅读：[寄存器与寻址](/study/asm) · [二进制、补码与类型](/study/bits) · 教材 3.2.3、3.3.4。
+关联阅读：[寄存器与寻址](/study/asm) · [二进制、补码与类型](/study/bits) · 教材 3.2.3、3.3.4（纸书 P.89–92、105–110）。
 :::
 
 ---
 
 ## 六、绘制 `sort` 函数栈帧（6 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.122–125, 133–136</b><span class="depth">教材 4.1.1（图 4.1）、4.1.5（IA-32 过程调用与栈帧）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：根据反汇编结果画出 `sort` 函数（过程）的栈帧，要求分别用 `EBP` 和 `ESP` 标示出 `sort` 函数的栈帧底部和顶部，并标出 `i`、`swapped` 和 `temp` 中各个成员变量的位置。（6 分）
 
@@ -353,12 +369,14 @@ typedef struct index {
 
 > **原答案 PDF 印刷勘误**：官方 `sample.pdf` 第 3 页的栈帧示意图中，左侧偏移刻度漏标了最底行的 `-16`（仅写到 `-12`）。考试手绘时请务必标全 `0、-4、-8、-12、-16`，并将 `temp.key` 放在 `-16` 行最右侧的字节 0 处（小端字内高字节在左、低字节在右）。
 
-关联阅读：[函数调用与栈帧](/study/stack) · 教材 4.1.1、4.1.5 · 第 4 章课件 P7–18。
+关联阅读：[函数调用与栈帧](/study/stack) · 教材 4.1.1、4.1.5（纸书 P.122–125、133–136） · 第 4 章课件 P7–18。
 :::
 
 ---
 
 ## 七、虚拟地址、ELF 节/段与符号归属（10 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.188–201</b><span class="depth">教材 5.2.1–5.3.2（目标文件格式、映像与符号表）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：数组 `rec_idx` 和常量 `rec_num` 的起始虚拟地址分别是多少？数组名 `rec_idx` 和常量名 `rec_num` 分别在 `main.o` 中的哪个节（section）中定义？可执行文件 `bubsort` 只读代码段的起始地址是多少？可读可写数据段的起始地址可能是多少？`main.c` 和 `sort.c` 中各定义了哪几个符号？这些符号分别属于 `bubsort` 的哪个段？（10 分）
 
@@ -370,7 +388,7 @@ typedef struct index {
 - 由第 40 行 `mov 0x8048680,%eax` 可知，`rec_num` 地址为 **`0x08048680`**。
 
 **2. 在 `main.o` 中分别定义于哪个节（2 分）**
-- `rec_idx`（`INDEX rec_idx[256];`，未初始化全局变量）：在 `main.o` 中定义于 **`.bss` 节**（在传统 GCC `-fcommon` 模式下，未初始化全局变量作为弱符号登记在 **`COMMON` 伪节**，官方修订版明确写“`.bss` 节（亦可答 `COMMON` 伪节）”）。
+- `rec_idx`（`INDEX rec_idx[256];`，未初始化全局变量）：按复习课统一阅卷口径，在 `main.o` 中优先答 **`COMMON` 伪节**（括号可附注：样卷旧版参考答案 / 现代 `-fno-common` 模式下写 `.bss` 节；链接进可执行文件 `bubsort` 后落入 `.bss` 节）。
 - `rec_num`（`const int rec_num = 256;`，只读全局常量）：在 `main.o` 中定义于 **`.rodata` 节**。
 
 **3. `bubsort` 只读代码段与可读可写数据段的起始地址（2 分）**
@@ -386,12 +404,14 @@ typedef struct index {
 - **只读代码段**（含 `.text` 与 `.rodata`）：`rec_num`、`main`、`sort`。
 - **可读可写数据段**（含 `.data` 与 `.bss`）：`rec_idx`。
 
-关联阅读：[ELF、符号与加载](/study/elf) · 教材 5.2.2–5.3.2 · 第 5 章课件 P24–38。
+关联阅读：[ELF、符号与加载](/study/elf) · 教材 5.2.2–5.3.2（纸书 P.189–201） · 第 5 章课件 P24–38。
 :::
 
 ---
 
 ## 八、改为局部数组后的传参、指令改造与存储位置（10 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.125–132, 150–153</b><span class="depth">教材 4.1.2–4.1.3、4.3.1（变量分配、传参与数组访问）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P3</a>）：若数组 `rec_idx` 定义为 `main` 函数内部的局部变量，则应如何调用 `sort` 函数（写出 `sort` 函数原型声明即可）？与题干中 `main.c` 的做法相比，程序包含的指令条数会增加还是减少？为什么？在被调用过程 `sort` 中，如何获得数组 `rec_idx` 的首地址，相应地，`804854c` 处的指令如何变化（写出两条汇编指令即可）？在 `rec_idx` 被定义为非静态局部数组（即 `INDEX rec_idx[256];`）和静态局部数组（即 `static INDEX rec_idx[256];`）的情况下，`rec_idx` 分别存放在进程虚存空间中的何处？（10 分）
 
@@ -417,12 +437,14 @@ movzbl (%ecx,%eax,8), %edx      # 替换原 804854c 处指令，改为“基址+
 - **非静态局部数组**（`INDEX rec_idx[256];`）：具有自动存储期，存放在进程虚存空间的 **用户栈区**（具体在 `main` 函数的栈帧中）。
 - **静态局部数组**（`static INDEX rec_idx[256];`）：具有静态存储期（生存期贯穿整个程序），存放在进程虚存空间的 **可读可写数据段**（具体在 `.bss` 节中）。
 
-关联阅读：[函数调用与栈帧](/study/stack) · [ELF、符号与加载](/study/elf) · 教材 4.1.2–4.1.3。
+关联阅读：[函数调用与栈帧](/study/stack) · [ELF、符号与加载](/study/elf) · 教材 4.1.2–4.1.3（纸书 P.125–132）。
 :::
 
 ---
 
 ## 九、数据 Cache 映射、冲突分析、栈帧范围与命中率（17 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.254–261, 270–273</b><span class="depth">教材 6.4.2、6.4.6（Cache 映射与程序访问局部性）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a>）：执行第 40 行指令时，源操作数所在主存块映射到数据 Cache 哪一组？`rec_idx` 数组共占多少字节？`rec_idx` 所在主存块被映射到数据 Cache 的哪些组中？假定从 `main` 跳转到 `sort` 第一条指令（但尚未执行该指令）时 `R[esp]=0xbffa003c`，则 `sort` 栈帧所在的虚拟地址范围是什么？执行 `sort` 函数过程中，对 `sort` 的局部变量的访问是否发生 Cache 缺失？为什么？第 40 行指令源操作数所在主存块会不会被 `rec_idx` 所在主存块替换出来？假定 `rec_idx` 数组各元素已经按升序排好序，则执行 `sort` 函数过程中，`rec_idx` 数组的 Cache 访问命中率为多少？（17 分）
 
@@ -468,12 +490,14 @@ movzbl (%ecx,%eax,8), %edx      # 替换原 804854c 处指令，改为“基址+
 - **命中率**：
   $$\text{命中率} = \frac{510 - 33}{510} = \frac{477}{510} \approx \mathbf{93.5\%}\quad(\text{精确 } 93.53\%)$$
 
-关联阅读：[Cache 映射与命中率](/study/cache) · 教材 6.4.6 · 第 6 章课件 P100–106。
+关联阅读：[Cache 映射与命中率](/study/cache) · 教材 6.4.6（纸书 P.270–273） · 第 6 章课件 P100–106。
 :::
 
 ---
 
 ## 十、陷入内核与 `fread` 实现全过程（10 分）
+
+<p class="book-pg exam"><span class="lvl">翻纸书</span><b class="pg">P.372–398, 416–417</b><span class="depth">教材 9.2–9.3、例 9.7（用户空间与内核空间 I/O 实现）</span></p>
 
 > **原题**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷 P4</a>）：在执行 `bubsort` 程序过程中，是否会陷入内核执行？计算机系统如何实现 `fread` 函数的功能（要求从调用 `fread` 库函数开始简要说明，包括对应哪个系统调用、如何从用户态陷入内核态、内核的大致处理过程等。200 字左右）？（10 分）
 
@@ -486,7 +510,7 @@ movzbl (%ecx,%eax,8), %edx      # 替换原 804854c 处指令，改为“基址+
 
 **采分关键词核对**：`fread` → `read()` 封装函数 → `mov` 传参/系统调用号 → `int $0x80` 用户态陷入内核态 → `system_call` 按系统调用号跳 `sys_read` → 内核三层（设备无关软件、设备驱动程序、中断服务程序）→ 读磁盘返回。
 
-关联阅读：[文件与系统调用](/study/io) · [进程、异常与中断](/study/exception) · 教材 9.2.4、9.3 · 第 9 章课件 P6–22。
+关联阅读：[文件与系统调用](/study/io) · [进程、异常与中断](/study/exception) · 教材 9.2.4、9.3（纸书 P.380–398；另见例 9.7 P.416–417） · 第 9 章课件 P6–22。
 :::
 
 ---

@@ -5,7 +5,7 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.1</span>
+    <span>教材 4.1（纸书 P.122–142）</span>
     <span>第 4 章课件 P6–39、47–54</span>
     <span>复习课件 P13–16、19</span>
     <span>第 4 章作业答案</span>
@@ -17,6 +17,10 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋一</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋未编号栈题</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>第一必考大题！IA-32 手画栈帧</b>（跟踪每步 ESP，警惕连调 3 次考第 3 次栈帧，P.122–136）；<b>x86-64 整型/指针传参</b>（前 6 寄存器及 32/16/8 位子名 + 第 7 起走栈，P.136–141）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">*4.1.7 x86-64 浮点 XMM 传参与复杂返回值明确不考（P.141–142）；函数开头 16B 栈对齐指令不考（P.125）。</dd>
 </dl>
 
 <div class="chips">
@@ -37,7 +41,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.1.1</span>
+    <span>教材 4.1.1（纸书 P.122–125）</span>
     <span>第 4 章课件 P6–12</span>
     <span>复习课件 P13–14</span>
   </dd>
@@ -45,9 +49,13 @@
 
 ### 1. 为什么非用“栈”不可？
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–123</b><span class="depth">LIFO 特性与为何不单独存旧 ESP（靠 EBP+leave 恢复）</span></p>
+
 函数调用天然满足**后进先出（LIFO）**：最后被调用的函数总是最先执行完毕并返回。x86 架构的用户栈位于高地址区域（IA-32/Linux 典型地址如 `0xbfffxxxx`），**从高地址向低地址生长**——入栈（`push`）使栈顶指针 `%esp` **减小**，出栈（`pop`）使 `%esp` **增大**。每次进入一个新函数，就从当前栈顶往下再切一段空间作它的栈帧；函数返回时把这段空间原样回收。
 
 ### 2. 调用者 P 与被调用者 Q 的六步接力
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125</b><span class="depth">第一必考！图 4.1 熟记 call / push %ebp / leave / ret 每步 ESP±4</span></p>
 
 设过程 `P` 调用过程 `Q`，整个生命周期分为六个标准步骤（课件 P6、P11）：
 
@@ -74,14 +82,12 @@
 
 ### 3. 寄存器保存约定、16 字节对齐与省帧指针
 
-::: warn [复习课剪枝 · 栈对齐指令不考]
-场次 B 明确说明：函数开头出现的**栈对齐指令**（如 `andl $-16, %esp`）**不会考**，画栈帧时不必纠结对齐填充指令；核心请死磕 `push %ebp`/`mov %esp, %ebp`/`sub`/`call`/`leave`/`ret` 对 `ESP` 的逐步追踪，以及**连续调用 3 次函数考第 3 次栈帧**的变式。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.123–125</b><span class="depth">Caller(EAX/ECX/EDX) vs Callee(EBX/ESI/EDI)；16B 栈对齐指令不考</span></p>
 
 - **调用者保存寄存器（Caller-saved）**：`EAX`、`ECX`、`EDX`。被调用者 Q 可以放手使用，无需压栈保存；如果 P 希望调用 Q 回来后里面的值还在，P 自己必须在 `call` 前保存。因此**编译器应优先分配 `EAX`/`ECX`/`EDX`** 以省去准备/结束阶段的压栈出栈开销。
 - **被调用者保存寄存器（Callee-saved）**：`EBX`、`ESI`、`EDI`（以及负责维护栈帧结构的 `EBP`、`ESP`）。如果 Q 想用其中任意一个，**必须**在准备阶段先压栈保存，结束阶段弹出恢复，保证 P 看来它们的值纹丝未动。
 - **为什么栈帧里常出现“莫名其妙的未用空洞”？（16 字节栈对齐）**
-  读真题反汇编时经常发现：局部变量明明只要 12 字节，GCC 却 `sub $0x14, %esp`（20 字节），甚至在压参数前莫名多一条 `sub $0x4, %esp` 或 `sub $0x8, %esp`（见下文 2021 秋、2023 秋真题）。原因在 教材 4.1.1（PDF 第 670 页） 中有明确说明：**Linux GCC 为兼容 x86 的 16 字节数据对齐要求（尤其是 SSE 向量指令），规定执行 `call` 指令前 `%esp` 必须是 16 字节的整数倍**，单个函数完整栈帧（含旧 `EBP`、局部变量、参数区与返回地址）也常凑成 16 字节的倍数。
+  读真题反汇编时经常发现：局部变量明明只要 12 字节，GCC 却 `sub $0x14, %esp`（20 字节），甚至在压参数前莫名多一条 `sub $0x4, %esp` 或 `sub $0x8, %esp`（见下文 2021 秋、2023 秋真题）。原因在 教材 4.1.1（纸书 P.122–125） 中有明确说明：**Linux GCC 为兼容 x86 的 16 字节数据对齐要求（尤其是 SSE 向量指令），规定执行 `call` 指令前 `%esp` 必须是 16 字节的整数倍**，单个函数完整栈帧（含旧 `EBP`、局部变量、参数区与返回地址）也常凑成 16 字节的倍数。
 - **省去帧指针（`-fomit-frame-pointer`）**：如果一个函数的栈帧大小在编译期完全固定（没有动态变长数组 `alloca`/VLA），编译器完全不必专门占着 `%ebp`/`%rbp` 指帧底，直接用 **`%esp`/`%rsp` 的正偏移**就能访问全部局部变量和参数（例如 2019 秋 `main` 用 `0x1c(%esp)` 访问 `j`）。这在 **x86-64 中是默认做法**，不仅省掉 `push %rbp; mov %rsp, %rbp; pop %rbp`，还把 `%rbp` 释放出来充当普通被调用者保存寄存器。
 
 ---
@@ -91,12 +97,14 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.1.2–4.1.3、4.1.5</span>
+    <span>教材 4.1.2–4.1.3、4.1.5（纸书 P.125–132、133–136）</span>
     <span>第 4 章课件 P13–16、27–30</span>
   </dd>
 </dl>
 
 ### 1. 作用域 vs 生存期：从虚拟内存位置彻底分清
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.125–127</b><span class="depth">auto 住栈帧运行时初始化 vs static 住 .data/.bss 静态初始化</span></p>
 
 很多初学者搞混“哪里能访问（作用域）”和“什么时候存在（生存期）”。把两件事映射到底层内存映像（详见[ELF、符号与加载](/study/elf)），立刻一目了然：
 
@@ -115,6 +123,8 @@
 
 ### 2. 按值传递 vs 按地址传递
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.127–132</b><span class="depth">读懂传值副本与传指针地址在压栈汇编上的差异</span></p>
+
 用 课件 P13–16 的两个典型案例直击本质：
 - **按值传递** `swap(a, b)`：调用者把 `a` 和 `b` 的数值副本（15 和 22）放进参数区 `8(%ebp)` 和 `12(%ebp)`。被调函数内部哪怕把 `8(%ebp)` 和 `12(%ebp)` 互换了，改的也是**参数区里的副本**；一旦返回，原变量 `a` 和 `b` 原封不动。
 - **按地址传递** `swap(&a, &b)`：调用者把 `&a` 和 `&b` 两个内存地址送入 `8(%ebp)` 和 `12(%ebp)`。被调函数先取出地址，再通过间接寻址直接改写调用者栈帧中的原始存储单元，返回后修改依然生效。
@@ -122,6 +132,8 @@
 - **样卷八视角衔接（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 3 页</a>）**：若把 `bubsort` 的全局数组 `rec_idx[256]` 改为 `main` 内的局部变量，则必须把 `sort()` 改为按地址传参 `void sort(INDEX *rec_idx)`；程序指令条数会**增加**（`main` 需额外传参，`sort` 需执行 `movl 8(%ebp), %ecx` 从入口参数槽取首址，再按 `(%ecx,%eax,8)` 访问，详见[数组、结构体与对齐](/study/layout)）。若声明为非静态局部数组，它位于 **`main` 函数的栈帧（用户栈区）**；若加 `static` 变为静态局部数组，则改驻**可读可写数据段**。
 
 ### 3. 返回值放在哪里？
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.133–136</b><span class="depth">IA-32 放 EAX（64 位 EDX:EAX）；x86-64 放 RAX（浮点/结构返回不考）</span></p>
 
 | 平台架构 | 整数 / 指针返回值 | 浮点返回值 |
 | --- | --- | --- |
@@ -132,10 +144,12 @@
 
 ## 三、递归调用与循环的时空代价
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.132–133</b><span class="depth">懂多层独立栈帧开销；警惕“连调 3 次考第 3 次栈帧”变式</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.1.4</span>
+    <span>教材 4.1.4（纸书 P.132–133）</span>
     <span>第 4 章课件 P17–18、47–48</span>
     <span>复习课件 P19</span>
   </dd>
@@ -157,19 +171,19 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.1.6–4.1.7</span>
+    <span>教材 4.1.6（纸书 P.136–141）、*4.1.7（P.141–142 不考）</span>
     <span>第 4 章课件 P33–39、50–54</span>
     <span>复习课件 P15–16</span>
   </dd>
 </dl>
 
-::: warn [复习课剪枝 · 64 位精简界定] x86-64 浮点传参（4.1.7）与复杂返回值明确不考！
-两场复习课一致划定：**x86-64 浮点参数传递（`XMM0`–`XMM7`）及小结构体寄存器返回明确不考**。64 位**必考且仅考三件事**：① `long` 与指针宽 **8 字节**（`int` 仍 4 字节）；② 按自身宽度 **8 字节对齐**；③ **前 6 个整型/指针参数依次走 6 个通用寄存器**（按参数宽度选用对应低位子寄存器名，考场可翻新版 101 教材查表），**第 7 个起走栈传递**。[查看录音重点总览 →](/study/audio-review#must-know)
-:::
+> **64 位考纲界定**：必考三件事——① `long`/指针 8B；② 按自身宽度 8B 对齐；③ 前 6 个整型/指针参数走寄存器（熟查不同位宽子名）且第 7 起走栈。`*4.1.7` 浮点 `XMM` 传参与复杂返回值明确不考。
 
 IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通用寄存器扩充到 16 个（新增 `R8`–`R15`），并把 128 位 `XMM` 寄存器扩充到 16 个（`XMM0`–`XMM15`），彻底摆脱了低效的 x87 浮点栈，绝大多数过程调用**直接在寄存器里完成传参，甚至无需建栈帧**。
 
 ### 1. IA-32 vs x86-64 调用约定核心对照表
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.136–141</b><span class="depth">考场必翻！查 6 个整型寄存器子名与第 7 起走栈（*4.1.7 XMM 不考）</span></p>
 
 | 比较维度 | IA-32 / Linux (`i386 System V ABI`) | x86-64 / Linux (`AMD64 System V ABI`) |
 | --- | --- | --- |
@@ -184,7 +198,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 > **附注（Win64/MSVC 差异，见 课件 P53）**：Windows 64 位只用 **4** 个寄存器传参（整型 `RCX, RDX, R8, R9`，浮点 `XMM0`–`XMM3`），且混合传参时按位置严格一一对应而非独立编号；考试未特别说明时默认一律按 **Linux / GCC** 规范作答。
 
-::: ex 混合传参编号演示（教材 4.1.7 例 4.6 · 课件 P39）
+::: ex 混合传参编号演示（选看 · 教材 *4.1.7 浮点 XMM 传参复习课明确不考）
 函数原型：`double funct(int i, double x, long j, double y, double *yptr)`
 在 x86-64/Linux 下各参数落点如下（千万别把 `j` 算成第 3 个整型）：
 - 整型/指针队列：`i`（第 1 个）→ **`EDI`**，`j`（第 2 个）→ **`RSI`**，`yptr`（第 3 个）→ **`RDX`**；
@@ -194,7 +208,9 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 2. 跨架构神题：`double a = 10; printf("a = %d\n", a);` 为什么结果全不同？
 
-这是 课件 P50–54 和 教材 P668 的王牌对比案例。先写出 `double 10.0` 的 64 位 IEEE 754 编码：$10 = 1.01_2 \times 2^3$，阶码 $1023 + 3 = 1026 = \text{0x402}$，尾数高 2 位 `01`，故 64 位机器数为 **`0x40240000_00000000`**（低 32 位全 `0`，高 32 位 `0x40240000`）。
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.136–142</b><span class="depth">依赖已划掉的 *4.1.7 XMM 与不考的 Win64，选看即可</span></p>
+
+这是 课件 P50–54 和 教材 4.1.6–4.1.7（纸书 P.136–142，*4.1.7 不考） 的王牌对比案例。先写出 `double 10.0` 的 64 位 IEEE 754 编码：$10 = 1.01_2 \times 2^3$，阶码 $1023 + 3 = 1026 = \text{0x402}$，尾数高 2 位 `01`，故 64 位机器数为 **`0x40240000_00000000`**（低 32 位全 `0`，高 32 位 `0x40240000`）。
 
 1. **IA-32 / Linux（输出 `a = 0`）**：参数全部压栈。调用者用 `fldl` / `fstpl`（若 `a` 是 `float` 则先 `flds` 读成 80 位再 `fstpl` 存成 64 位 `double`）把 `a` 的 8 字节按小端存入参数槽：`4(%esp)..7(%esp)` 放低 32 位 `00 00 00 00`，`8(%esp)..11(%esp)` 放高 32 位 `00 00 24 40`。而 `printf` 看到 `%d`，只去读紧跟格式串指针后面的 **4 字节** `4(%esp)..7(%esp)`——恰好全 0，因此稳定打印 **`a = 0`**。
 2. **x86-64 / Linux（输出随机不确定值）**：调用者把格式串地址放进 `EDI`，把浮点实参 `a` 放进 **`XMM0`**（并且按变参约定设 `EAX = 1` 表示用了 1 个 XMM 寄存器）。但 `printf` 看到 `%d`，认为第 2 个参数是整数，于是根本不看 `XMM0`，直接去读第 2 个整型参数寄存器 **`ESI`**。`ESI` 里装的却是进入 `main` 之前遗留的未知残值，因此打印一个不确定的数。
@@ -223,6 +239,8 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 <StackBench />
 
 ### 真题 1：官方样卷六 & 样卷九（`sort` 栈帧与绝对虚拟地址）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125, 133–136</b><span class="depth">必练母题：分清 &#36;24(十进制) vs &#36;0x10(十六进制)，标明执行前后 ESP</span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -256,6 +274,8 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 
 ### 真题 2：2019 秋第四题（`main` 与 `fun` 栈帧 + 浮点 `double` 布局）
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–132</b><span class="depth">练双栈帧衔接（注：今年卷面汇编不出现浮点指令）</span></p>
+
 <dl class="sources">
   <dt>真题</dt>
   <dd>
@@ -280,9 +300,11 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 - **`EBP + 0`**（`fun` 帧底）：`EBP` 的旧值（4B）
 - `EBP - 4`：`a[1]`（4B）
 - `EBP - 8`：`a[0]`（4B）
-- **`EBP - 16`（`ESP`）**：`d[0]`（占 8B：`ebp-16 .. ebp-9`；当 `i = 2` 时 `a[2]` 越界写到 `ebp+0` 覆盖旧 EBP，返回 `main` 后访问 `j` 或后续操作触发段故障，见第 2019 秋五）
+- **`EBP - 16`（`ESP`）**：`d[0]`（占 8B：`ebp-16 .. ebp-9`；当 `i = 2` 时 `a[2]` 越界写到 `ebp+0` 覆盖旧 EBP，返回 `main` 后访问 `j` 或后续操作触发段故障，见 2019 秋五）
 
 ### 真题 3：2021 秋第一题（`main` 调用 `getbyte` 的双栈帧衔接）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.122–125</b><span class="depth">高还原双栈帧必练母题，务必独立亲手重画</span></p>
 
 <dl class="sources">
   <dt>真题</dt>
@@ -296,7 +318,7 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 - **`main` 侧指令**：`push %ebp; mov %esp,%ebp` → `push %ecx`（`-0x4`）→ `sub $0x14,%esp`（`-0x18`，局部变量 `char c` 在 `23: mov %al,-0x9(%ebp)`）→ `sub $0x8,%esp`（`-0x20`，8B 对齐填充）→ `push $0x2`（`-0x24`，参数 `idx`）→ `push $0xab`（`-0x28`，参数 `key`）→ `call getbyte`（`-0x2c`，返回地址 `main+0x20`）。
 - **`getbyte` 侧指令**：`push %ebp; mov %esp,%ebp`（`EBP_getbyte = EBP_main - 0x30`）→ `sub $0x10,%esp`（`ESP = EBP_getbyte - 0x10`）→ `movb $0xff,-0x9(%ebp)`（`char b`）→ `mov %eax,-0x4(%ebp)`（`struct Record *p`）→ `movl $0x0,-0x8(%ebp)`（`struct Record *pp`）。
 
-| 所属栈帧 | 相对本帧 `EBP` 的起始地址 | 相对 `EBP_main` 的参考位置 | 存放内容（C 变量 / 表达式） |
+| 所属栈帧 | 相对本帧 `EBP` 的起始地址 | 另一帧 `EBP` 的对照位置 | 存放内容（C 变量 / 表达式） |
 | --- | --- | --- | --- |
 | `main` 帧 | `EBP_main + 0` | `EBP_main + 0` | 调用 `main` 的旧 `EBP`（4B） |
 | `main` 帧 | `EBP_main - 0x4` | `EBP_main - 0x4` | 保存的 `%ecx`（4B） |
@@ -311,6 +333,8 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 | **`getbyte` 帧顶（`ESP`）** | **`EBP_getbyte - 0x10`** | `EBP_main - 0x40` | 未用/对齐填充空间（7B，占 `-0x10..-0xa`） |
 
 ### 真题 4：2023 秋未编号栈帧题（含 x87 `float` 提升为 `double` 传给 `printf`）
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.122–125</b><span class="depth">练实参压栈顺序与 printf 槽位（忽略 x87 浮点指令细节）</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -357,8 +381,8 @@ IA-32 只有 8 个通用寄存器，参数被迫全走内存栈；x86-64 把通�
 高地址向低地址生长。`EBP+8/+12` 实参（4B 对齐）、`EBP+4` 返址、`EBP+0` 旧 EBP、负偏移局部变量。`leave` = `mov %ebp,%esp; pop %ebp`。调用者保存 `EAX/ECX/EDX`，被调用者保存 `EBX/ESI/EDI`。
 :::
 
-::: card x86-64 传参速查
-前 6 个整型/指针：`RDI, RSI, RDX, RCX, R8, R9`；前 8 个浮点：`XMM0–XMM7`（两套队列独立编号）；超出走栈各占 8B。返回值：`RAX` / `XMM0`。被调用者保存：`RBX, RBP, R12–R15`；所有 `XMM` 均调用者保存。
+::: card x86-64 传参速查（4.1.6 必考）
+前 6 个整型/指针：`RDI, RSI, RDX, RCX, R8, R9`（熟查各宽度子名）；第 7 起走栈各占 8B；整型返回值放 `RAX`。被调用者保存：`RBX, RBP, R12–R15`。（`*4.1.7` 浮点 `XMM0–XMM7` 传参复习课已划掉不考）
 :::
 
 ::: card 作用域与传参本质
@@ -429,16 +453,24 @@ abc:
    - `4(%esp)`（地址 `0xbfff0fe4`）存放传递给 `bar` 的**第 1 个实参 `0x00000005`**。
 :::
 
-**自测 3（x86-64 混合传参 + 返回值）**
-在 x86-64/Linux 下有函数 `float calc(char a, float b, short *c, double d, int e, double f, long g, unsigned h, int k);`，请问：
-1. 形参 `f`、`g`、`h`、`k` 分别存放在哪里？
-2. 函数返回值存放在哪个寄存器？
+**自测 3（x86-64 八个整型/指针参数传递与子寄存器名 · 紧扣 4.1.6 必考）**
+在 x86-64/Linux 下有函数 `long calc(char a, short b, int c, long d, unsigned e, int *f, long g, int h);`（注意：复习课已明确 `*4.1.7` 浮点 XMM 传参不考，重点考 `4.1.6` 整型/指针 6 寄存器 + 第 7 起走栈）：
+1. 前 6 个形参 `a`、`b`、`c`、`d`、`e`、`f` 分别存放在哪几个寄存器的精确位宽子寄存器中？
+2. 第 7、8 个形参 `g`、`h` 存放在哪里？刚进入 `calc`（`call` 已压入 8 字节返回地址，尚未执行 `push %rbp`）时，它们相对 `%rsp` 的偏移分别是多少？
+3. 函数返回值存放在哪个寄存器？
 
 ::: details 点击查看逐步解答
-1. **分队列独立编号**：
-   - **浮点队列**：`b` → `XMM0`，`d` → `XMM1`，**`f`（第 3 个浮点）→ `XMM2`**；
-   - **整型/指针队列**：`a` → `DIL`，`c` → `RSI`，`e` → `EDX`，**`g`（第 4 个整型）→ `RCX`**，**`h`（第 5 个整型）→ `R8D`**，**`k`（第 6 个整型）→ `R9D`**（刚好 6 个整型参数，全部通过寄存器传递，没有溢出到栈）。
-2. 返回值是 `float`，通过 **`XMM0`**（低 32 位单精度标量）返回。
+1. **前 6 个整型/指针参数依次使用 `RDI, RSI, RDX, RCX, R8, R9`，并按各自宽度对应子寄存器**：
+   - `a`（1 B `char`）→ **`%dil`**；
+   - `b`（2 B `short`）→ **`%si`**；
+   - `c`（4 B `int`）→ **`%edx`**；
+   - `d`（8 B `long`）→ **`%rcx`**；
+   - `e`（4 B `unsigned`）→ **`%r8d`**；
+   - `f`（8 B 指针 `int *`）→ **`%r9`**。
+2. **第 7、8 个参数走用户栈（每个参数槽占 8 B，按从右到左顺序压栈 / 放入调用者参数区）**：
+   - `call calc` 执行前，`g` 位于 `(%rsp)`、`h` 位于 `8(%rsp)`；
+   - `call calc` 压入 8 字节返回地址后（刚进入 `calc` 入口时），`(%rsp)` 为返回地址，故 **`g` 在 `8(%rsp)`**、**`h` 在 `16(%rsp)`**。
+3. 返回值是 64 位 `long`，存放在 **`%rax`** 中。
 :::
 
 **自测 4（静态局部变量 vs 自动局部变量与栈溢出）**

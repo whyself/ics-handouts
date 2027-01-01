@@ -5,7 +5,7 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.3–4.4</span>
+    <span>教材 4.3–4.4（纸书 P.150–170）</span>
     <span>第 4 章课件 P56–102</span>
     <span>复习课件 P20–21</span>
     <span>第 4 章作业答案</span>
@@ -16,6 +16,10 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋二</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一/六.3</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>结构体偏移与跨平台对齐</b>（只考 Linux：IA-32 最大 4B 含 double，x86-64 最大 8B，别漏尾补齐，P.155–163）；<b>全局数组改局部数组变式</b>（P.150–155）；多字节大小端判别（P.43–47）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">不考 Windows 对齐；联合体考频低（记共享偏移 0 即可，P.158–160）；4.4 缓冲区溢出弱化（记 ASLR/DEP 要 OS，Canary 仅编译器，P.163–170）。</dd>
 </dl>
 
 <div class="chips">
@@ -36,7 +40,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.3.1</span>
+    <span>教材 4.3.1（纸书 P.150–155）</span>
     <span>第 4 章课件 P56–62</span>
   </dd>
 </dl>
@@ -57,6 +61,8 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 
 ### 静态数组 vs 局部数组：首址从哪里来？
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.150–153</b><span class="depth">高频变式：全局 disp(,%reg,s) 改局部须传首址并加基址寄存器</span></p>
+
 同样是一维数组 `int buf[2] = {10, 20};`，定义在函数外（或加 `static`）与定义在函数内（非静态 `auto` 局部数组），在机器级代码中的定位方式截然不同（课件 P57、P59）：
 
 | 数组存储类别 | 内存区域 | 首址如何确定 | 常见访存指令示例（设 `i` 在 `%ecx`） |
@@ -66,7 +72,9 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 
 ### 读懂数组与指针表达式：区分 `movl` 与 `leal`
 
-教材表 4.3 和 课件 P61–62 给出了最容易考混淆的一组表达式。假设 `int A[N]` 的首地址 $S_A$ 在 `%ecx` 中，下标 `i` 在 `%edx` 中，结果存入 `%eax`：
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.151–152</b><span class="depth">表 4.3 · 分清 movl 访存取值 vs leal 只算有效地址</span></p>
+
+教材表 4.3（纸书 P.151–152） 和 课件 P61–62 给出了最容易考混淆的一组表达式。假设 `int A[N]` 的首地址 $S_A$ 在 `%ecx` 中，下标 `i` 在 `%edx` 中，结果存入 `%eax`：
 
 | C 表达式 | 结果类型 | 含义（取值还是算地址？） | 对应 IA-32 指令 | 是否访存 |
 | --- | --- | --- | --- | --- |
@@ -113,12 +121,14 @@ $$\text{ptr} + i \times \text{sizeof}(T)$$
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.3.1</span>
+    <span>教材 4.3.1（纸书 P.150–155）</span>
     <span>第 4 章课件 P63–64</span>
   </dd>
 </dl>
 
 ### 1. 二维与三维数组：按行优先拉平
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.153–154</b><span class="depth">行优先 &amp;A[i][j] = xA + L(i·C + j)，会从汇编反推维数</span></p>
 
 内存本质上是一维字节序列。C 语言把二维数组 `T A[R][C]` 看作“有 `R` 个元素的一维数组，每个元素本身是长度为 `C` 的一维数组”，按**行优先（Row-major）**顺序紧挨着存放：先放第 0 行的 `A[0][0]..A[0][C-1]`，再放第 1 行的 `A[1][0]..A[1][C-1]`，依此类推。
 
@@ -179,6 +189,8 @@ void test() {
 
 ### 2. 指针数组 vs 二维数组：一次访存还是两次访存？
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.154–155</b><span class="depth">二维连续数组 1 次访存 vs 指针数组先读行指针再取值 2 次</span></p>
+
 指针数组是“元素类型为指针的一维数组”，例如 `short *pn[2] = {num[0], num[1]};`（课件 P63–64）。虽然在 C 语法里它也能写成 `pn[i][j]`，看起来很像二维数组，但底层内存布局完全不同：
 
 | 对比维度 | 二维数组 `short num[2][4]` | 指针数组 `short *pn[2]` |
@@ -206,7 +218,7 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.3.2–4.3.4</span>
+    <span>教材 4.3.2–4.3.4（纸书 P.155–163）</span>
     <span>第 4 章课件 P66–87</span>
     <span>复习课件 P20–21</span>
   </dd>
@@ -214,17 +226,17 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 
 ### 1. 结构体：成员偏移在编译期写死
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.155–158</b><span class="depth">必考：画清偏移与填充，能由汇编偏移（如 0xc）反推结构布局</span></p>
+
 结构体（`struct`）把不同类型的字段打包在一起，**各成员按声明顺序依次存放**。编译器在编译阶段就能算出每个成员相对于结构体首地址的固定偏移量，生成代码时直接用“基址 + 位移”访问。
 
-结构体作为函数参数时，有两种传参方式（课件 P67–70）：
+结构体作为函数参数时，有两种传参方式（课件 P67–70；注：IA-32 下第 1 个入口参数位于 `8(%ebp)`，栈帧传参细节见下一讲[函数调用与栈帧](/study/stack)）：
 - **按地址传递（推荐）**：形参是 `struct cont_info *p`，调用者只传 4B（或 64 位下 8B）的首地址，被调函数通过 `movl 8(%ebp), %edx` 拿到指针后，再加成员偏移访问（如 `leal 8(%edx), %eax` 获取 `p->name` 首址）。开销极小，且修改成员对调用者可见。
 - **按值传递**：调用者要把整个结构体所有成员**逐字节复制**到栈参数区，既耗时间又占栈空间，且函数内修改形参不会影响原变量。此时被调函数用 `leal 8(%ebp), %edx` 取得的是**栈上副本**的首址。
 
 ### 2. 联合体：共享同一块起始内存
 
-::: prin [复习课范围 · 弱化] 考频远低于结构体
-复习课提示“一般结构体考得多，联合体考得少”，记住**所有成员共享低字节对齐空间、32 位 4B / 64 位 8B**即可。本章绝对重点为[结构体对齐与跨平台差异](#_4-结构体对齐的三条规则与跨平台差异)（IA-32 最大 4B 对齐含 `double`，x86-64 按自身宽度 8B 对齐）以及[静态数组 vs 局部数组寻址差异](#静态数组-vs-局部数组-首址从哪里来)。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.158–160</b><span class="depth">考频远低于结构体，记共享偏移 0、大小取最大、对齐取最严</span></p>
 
 联合体（`union`）的所有成员**偏移量全为 0**，共用同一段内存区域。其所占字节数等于**最大成员的大小**（若需对齐，还要向上取整到联合体最严格成员对齐边界的整数倍）。
 
@@ -234,6 +246,8 @@ addl  $2, pn(,%ecx,4)       # 后置 ++：让指针 pn[i] 向后移动 1 个 sho
 
 ### 3. 为什么需要边界对齐？（硬件根源）
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.160–161, 244</b><span class="depth">避免多字节数据跨总线/Cache 块/页边界导致多周期访存</span></p>
+
 CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽度的总线/存储接口按对齐块读取（例如 32 位宽每次读 `4i ~ 4i+3`，64 位宽每次读 `8i ~ 8i+7`，课件 P75–77）：
 - 若一个 4 字节 `int` 存放在地址 `8..11`，它落在一个 8B 存储字（`8..15`）内，**1 次访存**就能取齐；
 - 若存放在地址 `6..9`，它横跨了 `0..7` 和 `8..15` 两个存储字，硬件必须拆成**2 次访存**再移位拼接，拖慢速度（且跨 Cache 行甚至跨页时开销更大；在部分要求严格对齐的 RISC/SIMD 指令下还会直接报错）。
@@ -241,6 +255,8 @@ CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽�
 因此，编译器宁愿在结构体内部或末尾插入少量**填充字节（Padding）**，也要保证每个成员的起始地址是其对齐模数的整数倍。
 
 ### 4. 结构体对齐的三条规则与跨平台差异
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.160–163</b><span class="depth">必考 Linux 对比：IA-32 最大 4B（含 double）vs x86-64 8B；别漏尾补齐</span></p>
 
 计算任意结构体/联合体布局时，严格按下面三步走，永不出错：
 
@@ -277,6 +293,8 @@ CPU 访问主存并不是每次只取任意 1 个字节，而是通过固定宽�
 <LayoutBench />
 
 ### 5. 高频真题对齐与联合体精讲
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.155–163</b><span class="depth">吃透样卷四、2021 秋二、2023 秋六.3 画字节格</span></p>
 
 ::: exam 官方样卷第四题 · 从反汇编反推 `sizeof(INDEX)`
 **题干**（<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷第 1–3 页</a>）：
@@ -356,15 +374,18 @@ IA-32/Linux 下：`c` 占偏移 `0`（填 3B）→ `n` 占 `4..7` → `s` 占 `8
 
 ## 四、从机器码与内存布局判别大小端
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.43–47</b><span class="depth">年年必考 2–3 分：只挑单一多字节立即数/地址/偏移证明</span></p>
+
 > 衔接 [二进制、补码与类型](/study/bits) · 真题对照：<a href="https://github.com/NijikaIjichi/njucs-past-exam/blob/master/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BE%8B%EF%BC%89%E9%99%84%E7%AD%94%E6%A1%88%20.pdf" target="_blank" rel="noopener">样卷五</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋二.(1)</a>、<a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋一.3</a>
 
 几乎每一年的 ICS 期末卷都会问：**“从反汇编的哪条指令能看出 IA-32 采用小端还是大端方式？为什么？”** 很多同学知道 IA-32 是小端，却挑错指令导致丢分。
 
-::: prin 挑“端序铁证指令”的三条标准
+::: prin 挑“端序铁证指令”的三条标准与两大禁区
 并不是所有带数字的指令都能看出大小端。必须同时满足：
-1. 指令中包含**多字节的立即数、绝对地址或位移/相对偏移**（单个字节看不出端序）；
+1. 指令中包含**单一多字节的立即数、绝对地址或位移/相对偏移**（单个字节看不出端序）；
 2. 该多字节数值**不能全零，也不能前后字节完全对称**（如 `0x00000000`、`0x11111111`、`0x12343412` 顺读倒读一样，不能作证）；
-3. **只看操作数/位移字段本身，不要把前面的操作码（Opcode）和 ModR/M 混进来**（指令操作码总是按执行顺序从低地址往高地址放，不存在大小端之分）。
+3. **只看操作数/位移字段本身，不要把前面的操作码（Opcode）和 ModR/M 混进来**（指令操作码总是按执行顺序从低地址往高地址放，不存在大小端之分）；
+4. **两大禁区（复习课重点强调）**：❌ 绝不能用**数组元素顺序**（如 `a[0]`、`a[1]`）或**结构体成员顺序**来论证大小端，大小端仅作用于**单一多字节基本数据内部的字节顺序**。
 :::
 
 对照三道真题，掌握规范的满分答法：
@@ -382,18 +403,16 @@ IA-32/Linux 下：`c` 占偏移 `0`（填 3B）→ `n` 占 `4..7` → `s` 占 `8
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 4.4.1–4.4.3</span>
+    <span>教材 4.4.1–4.4.3（纸书 P.163–170）</span>
     <span>第 4 章课件 P89–102</span>
   </dd>
 </dl>
 
-::: prin [复习课范围 · 低概率弱化] 防御机制“不一定考”
-场次 A 老师讲完 ASLR、DEP 与栈破坏检测（Canary）后明确提示“讲了半天，不一定考”。考前速览即可：只需记住 **ASLR 与 DEP 均需 OS + 语言系统配合**，而 **Canary 仅与编译器有关、不涉及 OS**。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
-
 C 语言出于效率与底层控制考量，**编译器不会为数组下标生成越界检查指令**。C 标准将数组越界归为**未定义行为（Undefined Behavior）**——往越界地址写入数据时，机器照写不误，究竟破坏了什么，完全取决于栈帧或数据段里紧挨在数组高地址方向的是什么。
 
 ### 1. 栈上越界破坏相邻变量与保存的 EBP
+
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.163–165</b><span class="depth">4.4 老师提示“不一定考”，了解向高地址覆写旧 EBP 与返址</span></p>
 
 看教材与课件最经典的 `fun(int i)`（课件 P89–90）：
 
@@ -419,11 +438,15 @@ double fun(int i) {
 
 ### 2. 为什么边界检查很重要
 
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.165–167</b><span class="depth">了解 C 无边界检查与缓冲区溢出原理即可</span></p>
+
 局部数组只有声明的那段空间。超过边界的写入可能破坏相邻对象或函数保存的状态。CPU 的页权限只能检查当前地址能否访问，并不知道 C 数组的边界。因此越界写即使暂时没有触发异常，也已经违反了语言规则。读字符串时应同时核对目标容量和终止字符所需的空间，并在使用输入前验证长度。
 
 ### 3. 缓冲区溢出攻击的多层防范
 
-防范溢出攻击需要**程序员 + 编译器 + 操作系统/硬件**协同设防（教材 4.4.3，课件 P99–102）：
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.167–170</b><span class="depth">记归属防身：ASLR/DEP(NX) 需 OS+编译器，Canary 仅编译器</span></p>
+
+防范溢出攻击需要**程序员 + 编译器 + 操作系统/硬件**协同设防（教材 4.4.3（纸书 P.167–170），课件 P99–102）：
 
 | 防线层级 | 防范机制 | 核心原理与作用 |
 | --- | --- | --- |
@@ -454,16 +477,16 @@ double fun(int i) {
 ### 自测练习
 
 **自测 1（三维数组反汇编逆向，改编自 第 4 章习题 17）**
-已知 `int a[L][M][N];`，函数 `int st_ele(int i, int j, int k, int *dst)` 将 `a[i][j][k]` 存入 `*dst` 并返回 `sizeof(a)`。部分 IA-32 汇编如下：
+已知 `int a[L][M][N];`，函数 `int st_ele(int i, int j, int k, int *dst)` 将 `a[i][j][k]` 存入 `*dst` 并返回 `sizeof(a)`。部分 IA-32 汇编如下（已标出形参 `i, j, k` 所在的栈中位置，IA-32 栈帧传参机制详见下一讲）：
 ```text
-movl  8(%ebp), %ecx          # ecx = i
-movl  12(%ebp), %edx         # edx = j
+movl  8(%ebp), %ecx          # ecx = i（第 1 个形参）
+movl  12(%ebp), %edx         # edx = j（第 2 个形参）
 leal  (%edx,%edx,8), %edx    # edx = 9 * j
 movl  %ecx, %eax             # eax = i
 sall  $6, %eax               # eax = 64 * i
 subl  %ecx, %eax             # eax = 63 * i
 addl  %eax, %edx             # edx = 63 * i + 9 * j
-addl  16(%ebp), %edx         # edx = 63 * i + 9 * j + k
+addl  16(%ebp), %edx         # edx = 63 * i + 9 * j + k（16(%ebp) 为第 3 个形参 k）
 movl  a(,%edx,4), %eax
 ...
 movl  $4536, %eax
@@ -480,27 +503,25 @@ movl  $4536, %eax
 4. 结论：$L = 18,\ M = 7,\ N = 9$。
 :::
 
-**自测 2（跨平台对齐对比，改编自 第 4 章习题 21）**
-定义 `struct S5 { char c[3]; short *s; int i; char d; double e; };`，请分别计算它在 **IA-32/Linux**、**IA-32/Windows** 和 **x86-64/Linux** 三个平台下各成员偏移、整体对齐模数与 `sizeof(struct S5)`。
+**自测 2（32/64 位 Linux 跨平台对齐对比，改编自 第 4 章习题 21）**
+定义 `struct S5 { char c[3]; short *s; int i; char d; double e; };`，请分别计算它在 **IA-32/Linux** 与 **x86-64/Linux** 两个平台下各成员偏移、整体对齐模数与 `sizeof(struct S5)`。（注：期末考场绝不考 Windows，解答末尾仅附 Windows 供对照原习题。）
 
 ::: details 点击查看逐步解答
-1. **IA-32 / Linux**（指针 4B/4B对齐，`double` 8B/**4B对齐**）：
+1. **IA-32 / Linux**（指针 4B/4B 对齐，`double` 8B/**4B 对齐**）：
    - `c[3]`：偏移 `0..2`（3B，1B 对齐）→ 填 1B
    - `s`：偏移 `4..7`（4B，4B 对齐）
    - `i`：偏移 `8..11`（4B，4B 对齐）
    - `d`：偏移 `12`（1B，1B 对齐）→ 填 3B（因为 `double` 按 4B 对齐）
    - `e`：偏移 `16..23`（8B，4B 对齐）
    - 整体 4B 对齐，**总大小 24 字节**。
-2. **IA-32 / Windows**（指针 4B/4B对齐，`double` 8B/**8B对齐**）：
-   - `c[3]`：`0..2`（填 1B）→ `s`：`4..7` → `i`：`8..11` → `d`：`12`（**填 3B** 刚好到 16，满足 8B 对齐）→ `e`：`16..23`
-   - 整体 **8B 对齐**，总大小巧合也是 **24 字节**（但若把 `i` 删掉，Linux 下 `e` 会落在偏移 12 总长 20B，Windows 下 `e` 必须落在偏移 16 总长 24B）。
-3. **x86-64 / Linux**（指针 **8B/8B对齐**，`double` 8B/8B对齐）：
+2. **x86-64 / Linux**（指针 **8B/8B 对齐**，`double` 8B/**8B 对齐**）：
    - `c[3]`：偏移 `0..2` → **填 5B**（指针需 8B 对齐）
    - `s`：偏移 `8..15`（8B）
    - `i`：偏移 `16..19`（4B）
    - `d`：偏移 `20`（1B）→ **填 3B**（`double` 需 8B 对齐）
    - `e`：偏移 `24..31`（8B）
    - 整体 **8B 对齐**，**总大小 32 字节**。
+3. *（选看对照 · 考场不考 Windows）* IA-32/Windows 下 `double` 按 8B 对齐，本题总大小巧合也是 24 字节（但若删掉 `i`，Linux 下 `e` 在偏移 12 总长 20B，Windows 下 `e` 在偏移 16 总长 24B）。
 :::
 
 **自测 3（嵌套联合体 + 端序 + 整型提升）**

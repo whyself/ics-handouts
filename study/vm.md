@@ -5,7 +5,7 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.1–7.7</span>
+    <span>教材 7.1–7.6（纸书 P.279–309）、*7.7（P.309–322 不考）</span>
     <span>第 7 章课件 P1–97</span>
     <span>第 7 章习题解答</span>
     <span>复习课件 P39–45</span>
@@ -16,16 +16,11 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2023%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2023 秋三/六.6</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>10+10+12 二级页表省空间与 PTE 标志</b>（CR3/PDE/PTE 均存物理地址，P.284–287）；<b>TLB 切分与重载</b>（P.287–290）；<b>跨页缺页计数、存储保护与 7.6.3 vm_area_struct</b>（P.293–295, 308）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">*7.7 堆区动态分配明确不考（P.309–322），5.2 节直接跳过；段描述符 Cache 弱化（大题仍须写平坦分段环节，P.295–301）。</dd>
 </dl>
-
-<Chips :items="[
-  '进程虚拟地址空间与段页式结构',
-  '页表大小计算与多级页表（IA-32 / Core i7）',
-  '段选择符、GDT/LDT 与描述符 Cache',
-  'CR0 / CR2 / CR3 与存储保护三支柱',
-  'TLB 组相联地址切分与缺页边界计数',
-  'Linux mmap、写时复制（COW）与堆分配',
-]" />
 
 在课程的经典 IA-32 非 PIE 示例中，多个程序的只读段可以都从 `0x08048000` 开始。如果同时运行两个程序，它们的代码地址完全相同，为什么不会在物理内存里撞车？你的电脑只有 4 GB 内存，为什么能同时跑总占用超过 10 GB 的十几个程序？秘密就在于**虚拟存储器（Virtual Memory）**——由硬件（MMU、TLB、控制寄存器）与操作系统内核携手打造的一层地址抽象。本讲系统拆解进程虚拟地址空间、分段/分页机制、页表大小与多级页表、段选择符与 `CR3`、快表 TLB、存储保护以及 Linux 内存映射与堆区动态分配。
 
@@ -38,13 +33,15 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.1.1–7.1.3</span>
+    <span>教材 7.1.1–7.1.3（纸书 P.279–284）</span>
     <span>第 7 章课件 P4–15、P38–40、P73</span>
     <span>复习课件 P39、P41</span>
   </dd>
 </dl>
 
 ### 1.1 为什么引入虚拟存储器？
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.279–280</b><span class="depth">主存作磁盘缓存、简化管理、进程隔离与保护</span></p>
 
 虚拟存储器的核心思想是**将“程序可见的地址空间”与“机器实际安装的物理主存”彻底解耦**（课件 P4–10）：
 - 每个进程都在自己独占的、连续而庞大的**虚拟地址空间（Virtual Address Space）**中编写和运行（IA-32 下为 4 GB）；
@@ -54,6 +51,8 @@
 由此同时收获三大红利：**① 扩展可用主存容量**；**② 简化编译链接与内存管理**（各进程拥有统一的地址布局，且物理页框不必连续）；**③ 严格的进程隔离与存储保护**（进程彼此看不见对方的物理内存，也触碰不到内核）。
 
 ### 1.2 IA-32/Linux 进程的虚拟地址空间布局
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.280–282</b><span class="depth">记 0x08048 代码、堆向上、栈 0xC0000000 向下、高 1GB 内核</span></p>
 
 每个 32 位 Linux 用户进程看到的 4 GB 虚拟地址空间遵循完全一致的经典布局（课件 P7、P11、P19、P73）：
 
@@ -78,6 +77,8 @@
 ```
 
 ### 1.3 分页、分段与段页式对比，及与 Cache 层的区别
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.282–284</b><span class="depth">对比三类虚存；答清为何主存-磁盘必用全相联+写回+软件调页</span></p>
 
 <dl class="sources">
   <dt>资料</dt>
@@ -110,13 +111,15 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.2.1–7.2.3、7.5.2、7.6.2</span>
+    <span>教材 7.2.1–7.2.3、7.5.2、7.6.2（纸书 P.284–287、299–306）</span>
     <span>第 7 章课件 P17–24、P62–71</span>
     <span>复习课件 P44–45</span>
   </dd>
 </dl>
 
 ### 2.1 单级页表与页表项（PTE）组成
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.284–285</b><span class="depth">记 P(缺页)、D(脏页写盘)、A、R/W 与 U/S 权限位</span></p>
 
 操作系统为**每个进程维护一张独立的页表**（存放在内核主存区域，由硬件的页表基址寄存器指出首址）。一个进程的所有虚拟页处于以下三种状态之一（课件 P18）：
 1. **未分配页**：地址空间中的空洞（如 `0x00000000` 附近），无对应磁盘内容；
@@ -137,6 +140,8 @@
 
 ### 2.2 单级页表有多大？为什么必须用多级页表？
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.285–287</b><span class="depth">必考：32 位单级占 4MB；二级页表空洞不建表，全进程仅需几张</span></p>
+
 ::: ex 经典推导 · 单级页表大小计算（作业 7.3 & IA-32 实例）
 **通用计算步骤**：
 1. 页内偏移位数 $p = \log_2(\text{页大小})$；
@@ -154,6 +159,8 @@
 :::
 
 ### 2.3 IA-32 两级页表与控制寄存器 `CR0 / CR2 / CR3`
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.285–287, 299–301</b><span class="depth">必考：图 7.14 10+10+12 定位；CR3/PDE/PTE 存物理地址、CR2 存缺页地址</span></p>
 
 为了解决单级页表过于庞大的问题，IA-32 引入了**两级页表**（页目录表 + 二级页表），把 32 位线性地址切成 **`10 + 10 + 12`** 三段：
 
@@ -190,10 +197,12 @@
 
 ### 2.4 64 位实例：Intel Core i7 四级页表速览
 
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.302–306</b><span class="depth">了解 9+9+9+9+12 切分即可，手算以 IA-32 两级为主</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.6.1–7.6.2</span>
+    <span>教材 7.6.1–7.6.2（纸书 P.302–306）</span>
     <span>第 7 章课件 P67–71</span>
     <span>复习课件 P45</span>
   </dd>
@@ -217,7 +226,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.4、7.5.1</span>
+    <span>教材 7.4、7.5.1（纸书 P.293–299）</span>
     <span>第 7 章课件 P41–61</span>
     <span>复习课件 P42–43</span>
   </dd>
@@ -226,6 +235,8 @@
 在保护模式下，IA-32 硬件强制执行“**逻辑地址 $\xrightarrow{\text{分段}}$ 线性地址 $\xrightarrow{\text{分页}}$ 物理地址**”两步转换。
 
 ### 3.1 48 位逻辑地址、16 位段选择符与描述符表
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.295–299</b><span class="depth">图 7.12 · 13 位索引 + TI(GDT) + RPL，查段描述符取基址/DPL</span></p>
 
 一条指令访问内存时，先由寻址模式算出 32 位**有效地址（EA，即段内偏移量）**，再搭配隐含或显式指定的 16 位**段寄存器**（代码取指默认用 `CS`，栈操作用 `SS`，普通数据读写用 `DS`，另配 `ES/FS/GS`），合起来构成 **48 位逻辑地址**。
 
@@ -245,9 +256,7 @@
 
 ### 3.2 描述符 Cache、系统寄存器与 Linux 平坦分段
 
-::: prin [复习课范围 · 段缓存了解即可，但大问答题要写出分段环节]
-场次 B 提示段描述符 Cache 了解即可、GDT 查表繁琐计算大概率不细考；**但场次 A 提醒**，遇到 8–10 分虚存完整访存大问答题时，仍需写出“逻辑地址 → 经分段机制（GDT 平坦基址 0）→ 线性地址”这一环节，并答全全部 `else` 分支。[查看文字大题满分模板 →](/study/audio-review#essay-templates)
-:::
+<p class="book-pg weak"><span class="lvl">了解</span><b class="pg">纸书 P.299–301</b><span class="depth">表 7.2 · 段缓存了解即可；大题须写平坦段基址 0 得线性地址</span></p>
 
 仔细看上图和课件 P54–59的三个高频考点：
 1. **描述符 Cache（隐藏部分）**：每次给段寄存器装入新的段选择符时，CPU 会去主存 GDT/LDT 读取对应的 8 字节**段描述符**（内含 32 位段基址 `B31..B0`、20 位段限 `L19..L0`、粒度 `G`、`DPL`、存在位 `P`、类型 `TYPE` 等），并缓存到该段寄存器配套的**描述符 Cache** 中。之后每次取指/访存，MMU 直接从描述符 Cache 取基址和 `DPL`，**不必每次访存都去读主存 GDT/LDT**。
@@ -271,6 +280,8 @@
 
 ### 3.3 存储保护的三大硬件支柱
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.293–295</b><span class="depth">越界/越级(CPL&gt;DPL)/越权(写只读页)联动第 8 章 #PF → SIGSEGV</span></p>
+
 操作系统仅靠软件无法防止恶意或失控的用户程序篡改页表，因此 ISA 必须提供**三大硬件支持**（课件 P43）：
 1. **双态运行模式**：至少提供**内核态（管态 / Supervisor Mode）**和**用户态（目态 / User Mode）**；
 2. **特权状态与特权指令隔离**：把页表、页表基址 `CR3`、TLB、`GDTR`/`IDTR` 等关键状态限定为只有内核态通过**特权指令**才能修改；
@@ -285,7 +296,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.2.4</span>
+    <span>教材 7.2.4（纸书 P.287–290）</span>
     <span>第 7 章课件 P26–29</span>
   </dd>
   <dt>真题</dt>
@@ -297,6 +308,8 @@
 </dl>
 
 ### 4.1 TLB 工作原理与 `VPN` 切分公式
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.287–290</b><span class="depth">必考：TLB 只切 VPN（TLBT+TLBI）；缺失查页表后硬件重载再访</span></p>
 
 由于页表存放在慢速主存中，如果不加缓存，两级页表下 CPU 每读写一次内存就要额外多访 2 次主存查页表。于是硬件在 MMU 内部集成了一块极小极快的 SRAM 缓存，专门存放近期高频使用的页表项，称为**快表（TLB，Translation Lookaside Buffer）**。
 
@@ -323,6 +336,8 @@ TLB 只负责把**虚页号 `VPN` 映射为物理页框号 `PPN`**（完全不�
 :::
 
 ### 4.2 历年真题精讲：TLB 切分、跨页缺页与越界段错误
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.287–290, 293–295</b><span class="depth">练熟非 4KB 对齐跨页数（如 4MB 占 1025 页）与越界段错误</span></p>
 
 ::: exam 真题实练 · 2023 秋六.6（2 分）与 2021 秋六(1)（3 分）
 **题干**：IA-32 页大小 4 KB，32 位虚拟地址。TLB 共 `128` 个表项，采用 `8 路组相联`。求虚拟地址的 `VPN / VPO` 以及虚页号中的 `TLBI / TLBT` 位数。
@@ -368,12 +383,14 @@ TLB 只负责把**虚页号 `VPN` 映射为物理页框号 `PPN`**（完全不�
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.6.3、7.7</span>
+    <span>教材 7.6.3（纸书 P.307–309）、*7.7（P.309–322 不考）</span>
     <span>第 7 章课件 P74–97</span>
   </dd>
 </dl>
 
 ### 5.1 虚拟区域链表与存储器映射（`mmap`）
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.307–309</b><span class="depth">P.308 · 7.6.3 在考纲内：缺页查 vm_area_struct 判合法缺页 vs 段错误</span></p>
 
 Linux 内核不是一张死板的扁平页表管理一切，而是在进程描述符 `task_struct` 中挂了一个 `mm_struct`（保存页目录首址 `pgd` 和区域链表指针 `mmap`），将虚拟地址空间组织成一串 **`vm_area_struct` 区域描述符**（课件 P75–79）：
 - 每个 `vm_area_struct` 记录一段合法连续区域的起止地址（`vm_start`, `vm_end`）、访问权限（`vm_prot`：读/写/执行）和对象标志（`vm_flags`：私有/共享）。
@@ -392,17 +409,15 @@ Linux 内核不是一张死板的扁平页表管理一切，而是在进程描�
 
 ### 5.2 堆区动态分配与常见内存错误（了解性专题）
 
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.309–322</b><span class="depth">*7.7 课上未讲、复习课件标不要求，整节直接跳过</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.7.1–7.7.4</span>
+    <span>教材 *7.7.1–7.7.4（纸书 P.309–322，不考）</span>
     <span>第 7 章课件 P83–97</span>
   </dd>
 </dl>
-
-::: warn [复习课剪枝 · 明确不考] 教材 7.7 堆区动态分配肯定不考
-思源楼复习课与复习课件 P39 均明确 **7.7 节不要求、肯定不考**，考前可直接跳过本小节。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
 
 > 课件将这部分列为补充内容。
 

@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
+import './labs.css'
 import './custom.css'
 
 // components/ 下的所有组件全局注册，Markdown 里可直接使用
@@ -16,5 +17,3 @@ export default {
     }
   }
 } satisfies Theme
-
-import './labs.css'

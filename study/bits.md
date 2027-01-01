@@ -5,20 +5,16 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.1–2.2、2.4–2.6（除 2.6.7）</span>
+    <span>教材 2.1–2.2、2.4–2.6（除 2.6.7，纸书 P.19–32、38–57）</span>
     <span>第 2 章课件 P4–11、P23–30</span>
     <span>复习课件 P2、P4、P9–10</span>
     <span><a href="https://github.com/DongYaoZe/review-textbooks/releases/download/2026-fall-v1.2/14-ics-textbook.pdf" target="_blank" rel="noopener">学长详讲 · 第 2 章</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line">自学必考章！<b>加减与四大标志位</b>（ZF/SF/OF/CF，P.49–53）；<b>类型转换与符号扩展</b>（char 默认 signed、等宽混算转无符号，P.30–32）；<b>大小端判别</b>（仅举单一多字节数据，P.43–47）；位运算/移位（P.47–49）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">汉字与字符编码细节明确不考（仅记字符串末尾 '\0'，P.38–41）；禁带计算器，复杂乘除弱化（上限 8 位×8 位，P.53–57）。</dd>
 </dl>
-
-<Chips :items="[
-  '二/十六进制与地址拆分',
-  '原码/反码/补码/移码与加减溢出',
-  '整数提升与 C90/C99 类型转换',
-  '按位/逻辑/移位与负数除 2^k 偏置',
-  'ASCII、汉字编码与大小端存储',
-]" />
 
 <a href="https://github.com/haolin-nju/NJU-Review/blob/master/3-Sophomore%20Autumn/ICS_1.pdf" target="_blank" rel="noopener">复习提纲第 2 条</a>和 第 2 章课件 P5 一开篇就抛出一道灵魂拷问：“机器数 `01110011` 的值是多少？”标准答案只有三个字——**不知道**。
 
@@ -38,11 +34,13 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.1.1–2.1.2、2.5.1</span>
+    <span>教材 2.1.1–2.1.2、2.5.1（纸书 P.19–24、41–43）</span>
   </dd>
 </dl>
 
 ### 1.1 位、字节与容量单位
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.19–21, 41–43</b><span class="depth">记 32/64 位类型宽度（long/指针 4B→8B）；存储 2^10 vs 速率 10^3</span></p>
 
 - **位（bit，b）**：信息的最小单位，只能取 `0` 或 `1`；
 - **字节（Byte，B）**：$1\text{ B} = 8\text{ bit}$，可编码 $2^8 = 256$ 种状态（无符号 `0..255` 或 `0x00..0xFF`）。现代通用计算机均**按字节编址**，地址每加 1 对应向后移动 1 个字节；
@@ -52,6 +50,8 @@
 - **字长与“字”的区分**：IA-32 字长 32 位（指针与 `int` 均为 4 B），但因向后兼容 16 位 8086，Intel 汇编术语里仍把 16 位称作 **字（word，后缀 `w`）**、32 位称作 **双字（dword，后缀 `l`）**、64 位称作 **四字（qword，后缀 `q`）**。
 
 ### 1.2 二进制、十进制与十六进制速换
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.21–24</b><span class="depth">禁带计算器，须熟练手算十六进制地址加减</span></p>
 
 二进制从右往左（第 0 位起）的位权依次是 $1, 2, 4, 8, 16, 32, 64, 128, \dots, 2^i$。因为 $16 = 2^4$，**1 位十六进制恰好对应 4 位二进制**，在草稿纸上读机器码和拆虚拟地址全靠这张表（`0x` 前缀和 `H` 后缀均表示十六进制）：
 
@@ -73,13 +73,15 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.1.4、2.2.1、2.6.4–2.6.5</span>
+    <span>教材 2.1.4、2.2.1、2.6.4–2.6.5（纸书 P.25–30、49–55）</span>
     <span>第 2 章课件 P26–30</span>
     <span>复习课件 P4</span>
   </dd>
 </dl>
 
 ### 2.1 四种定点编码全景对比（以 $n$ 位整数为例）
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth">重点抓补码（−Tmin=Tmin）与移码（用于阶码）</span></p>
 
 | 编码方式 | 正数表示 | 负数表示 | 表示范围 | 零的个数 | 课程中的角色 |
 |---|---|---|---|---|---|
@@ -96,6 +98,8 @@
    $$B2T_n(x_{n-1}x_{n-2}\cdots x_0) = -x_{n-1}\cdot 2^{n-1} + \sum_{i=0}^{n-2} x_i \cdot 2^i$$
 
 ### 2.2 零基础补码速算：三种互换技巧
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.25–29</b><span class="depth">熟练 8/16/32 位负数补码双向口算</span></p>
 
 ::: ex 逐步手算：真题里的负数补码（8 位、16 位、32 位）
 **正推（由负数求 $n$ 位补码）——三种方法任选，结果完全一致**：
@@ -128,6 +132,8 @@ $n$ 位补码能表示的最小负数是 $T_{\min} = -2^{n-1}$（32 位即 `-214
 
 ### 2.3 硬件加减法器、模运算与四大标志位
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.49–53</b><span class="depth">图 2.8（P.50）· 必考手算加减结果并判 ZF/SF/OF/CF</span></p>
+
 第 2 章课件 P26–27 与 复习课件 P4 揭示了整数运算的底层真相：**计算机是一个有限字长的模 $2^n$ 算盘，无符号加减和带符号加减在硬件里走的是完全相同的加法器电路。**
 
 硬件输入 $A$、$B$ 和控制信号 $\text{Sub}$（加法 $\text{Sub}=0$，减法 $\text{Sub}=1$），在内部统一计算：
@@ -146,7 +152,7 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 1. **8 位加法 `127 + 1`**：`0111 1111 + 0000 0001 = 1000 0000` (`0x80`)，$C_{\text{out}} = 0$。
    - **CF = 0**（无符号 $127+1=128$，没有溢出）；
    - **OF = 1**（两个正数相加得负号 `1`，有符号溢出），**SF = 1**，**ZF = 0**。
-2. **2019 秋十.3（16 位减法 `subw %bx, %ax`）**：已知 `R[ax] = DFF0H`，`R[bx] = 6EF5H`，AT&T 语法算 `AX - BX`：
+2. **2019 秋十.3（16 位减法，对应汇编 `subw %bx, %ax`，指令格式详见第 4 讲）**：已知 `R[ax] = DFF0H`，`R[bx] = 6EF5H`，AT&T 语法算 `AX - BX`：
    - 直接十六进制相减：`DFF0H - 6EF5H = 70FBH`（或转补码加法 `DFF0H + (~6EF5H + 1) = DFF0H + 910BH = (1) 70FBH`，最高位进位 $C_{\text{out}} = 1$）；
    - **ZF = 0**（结果非 0）；**SF = 0**（`70FBH` 最高位 `0111...` 为 `0`）；
    - **CF** $= C_{\text{out}} \oplus \text{Sub} = 1 \oplus 1 = \mathbf{0}$（无符号数 `DFF0H > 6EF5H`，无借位）；
@@ -155,9 +161,7 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 
 ### 2.4 整数乘法与溢出判定要点
 
-::: prin [复习课范围 · 弱化] 禁带计算器，复杂乘除占比极低
-复习课提示：考试严禁带计算器，整数乘除占比极低（往年难度上限仅为“两 8 位整数相乘”选择题，除法概率更低）。本章核心集中在 [2.3 整数加减四大标志位](#_2-3-硬件加减法器、模运算与四大标志位)、位运算/截断与**有符号 `char` 扩展**（Linux 下 `char` 默认 `signed`）。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.53–57</b><span class="depth">禁带计算器，复杂乘除弱化（上限 8 位×8 位选择）</span></p>
 
 第 2 章课件 P28–29 给出两条常考结论（两个 $n$ 位整数相乘产生 $2n$ 位完整乘积）：
 1. **低 $n$ 位完全等价**：若 $X_u = X_s$ 且 $Y_u = Y_s$，则无符号乘与带符号乘得到的**低 $n$ 位乘积完全相同**（因此 C 语言里 `x * y` 和 `ux * uy` 截断到 32 位后位串一致，见教材作业 2.34(12)）；但**高 $n$ 位不同**。
@@ -172,13 +176,15 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.2.2、2.6.3</span>
+    <span>教材 2.2.2、2.6.3（纸书 P.30–32、48–49）</span>
     <span>第 2 章课件 P6–11</span>
     <span>复习课件 P9–10</span>
   </dd>
 </dl>
 
 ### 3.1 显式/赋值转换的四条铁律
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.30–32, 48–49</b><span class="depth">铁律：先按来源扩展/截断，再按目标解释（char 默认有符号）</span></p>
 
 > **教材 2.2.2 节选**：“转换后数的真值是将原二进制机器数按转换后的数据类型重新解释得到。”（指同宽有符号与无符号之间）
 
@@ -194,6 +200,8 @@ $$\text{Result} = (A + B' + \text{Sub}) \bmod 2^n, \quad \text{其中 } B' = \be
    - 例：**2023 秋六.1**：`unsigned char uc = -8; short s = uc;` → 第一步 `-8` 截断存进 `unsigned char` 得 `0xF8`（值 `248`）；第二步从 `unsigned char` 扩展到 16 位 `short`，**因为来源 `uc` 是无符号**，做**零扩展**得 `0x00F8`，解释为 `short` 仍是 **248**，不是 `-8`。
 
 ### 3.2 表达式运算时的隐式类型转换与 C90 / C99 差异
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.30–32</b><span class="depth">表 2.3 · 窄于 int 先整数提升，等宽混算转无符号</span></p>
 
 在 C 语言表达式中（如 `a + b`、`a > c`），CPU 要求两侧操作数先统一成相同类型：
 
@@ -233,12 +241,14 @@ char / signed char / unsigned char / short / unsigned short
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.6.1–2.6.2、2.6.6</span>
+    <span>教材 2.6.1–2.6.2、2.6.6（纸书 P.47–48、55–57）</span>
     <span>第 2 章作业 13–16、21</span>
   </dd>
 </dl>
 
 ### 4.1 按位运算 vs 逻辑运算
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.47–48</b><span class="depth">会手算十六进制掩码（如 i | 0xc000）与逻辑短路</span></p>
 
 | 类别 | 运算符 | 作用规则 | 常见掩码用法与真题示例 |
 |---|---|---|---|
@@ -251,6 +261,8 @@ char / signed char / unsigned char / short / unsigned short
 :::
 
 ### 4.2 移位运算与常量乘除优化
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.48, 55–57</b><span class="depth">2.6.2 算术/逻辑移位常考（P.48）；2.6.6 复杂乘除优化弱化</span></p>
 
 - **左移 `x << k`**：低位补 `k` 个 `0`，高位丢弃。无论无符号还是带符号，左移 $k$ 位等价于乘以 $2^k$（模 $2^n$ 截断）。**2016 秋五**中 `tmp = tmp * 2` 就是被编译为左移指令 `shll`。
 - **右移 `x >> k`**：
@@ -276,16 +288,14 @@ C 语言规定整数除法**向零截断**，但补码算术右移总是**向 $-
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 2.4–2.5</span>
+    <span>教材 2.4–2.5（纸书 P.38–47）</span>
     <span>第 2 章课件 P23</span>
   </dd>
 </dl>
 
 ### 5.1 逻辑值、西文 ASCII 与汉字编码
 
-::: warn [复习课剪枝 · 明确不考] 汉字编码与字符编码细节不考
-复习课明确说明：汉字编码与字符编码细节不考；本小节唯一必记结论为 **C 语言字符串无显式长度字段，以末尾 `'\0'` 作为结束标志**。其余可直接跳过，重点看下一节 [5.2 大小端存储方式](#_5-2-大小端存储方式-多卷出现)。[查看录音剪枝总览 →](/study/audio-review#prune)
-:::
+<p class="book-pg skip"><span class="lvl">不考</span><b class="pg">纸书 P.38–41</b><span class="depth">汉字与字符编码明确不考；唯一必记字符串末尾 '\0'</span></p>
 
 1. **逻辑值**：把 $n$ 位二进制串看成 $n$ 个独立的 1 位布尔标志。硬件上与数值数据无形式差异，全靠指令操作码决定按算术还是按逻辑处理。
 2. **西文 ASCII 码**（教材 2.4.2）：采用 **7 位**编码表示 128 个字符，存放在 1 个字节中，最高位 `b7` 通常为 `0`（或作奇偶校验位）。几个高频码值建议熟记：
@@ -300,6 +310,8 @@ C 语言规定整数除法**向零截断**，但补码算术右移总是**向 $-
    - **字模点阵码 / 轮廓描述**：字库输出显示用。一个 $16\times 16$ 点阵汉字需 $16\times 16 / 8 = 32\text{ B}$ 存储字形。
 
 ### 5.2 大小端存储方式（多卷出现）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.43–47</b><span class="depth">年年必考：写小端分布；仅用单一多字节数证明（禁举数组/结构）</span></p>
 
 当一个多字节基本数据（如 4 字节 `int` 或 `float`、2 字节 `short`）被存进按字节编址的内存时，字节排列有两种方式：
 
@@ -342,17 +354,17 @@ C 语言规定整数除法**向零截断**，但补码算术右移总是**向 $-
 
 ### 自测题（独立写完再展开核对）
 
-**1. 补码与 16 位加减标志判定（仿 2019 秋十.3）**
-已知 16 位寄存器 `R[ax] = 0x7FF0`，`R[bx] = 0x8005`。分别计算执行：
-(1) `addw %bx, %ax`（即 `AX ← AX + BX`）后的 16 位结果与 `ZF, SF, CF, OF`；
-(2) `subw %bx, %ax`（即 `AX ← AX - BX`）后的 16 位结果与 `ZF, SF, CF, OF`。
+**1. 补码与 16 位加减标志判定（仿 2019 秋十.3 硬件运算本质）**
+已知两个 16 位机器数 `X = 0x7FF0`、`Y = 0x8005`，送入 16 位整数加减法器（ALU）。分别计算：
+(1) 加法 `X + Y` 的 16 位十六进制结果与 `ZF, SF, CF, OF`；
+(2) 减法 `X - Y` 的 16 位十六进制结果与 `ZF, SF, CF, OF`。
 
 ::: details 查看分步解答
-1. **`addw %bx, %ax`**：
+1. **加法 `X + Y`（对应 16 位加法指令 `addw`）**：
    - `0x7FF0 + 0x8005 = 0xFFF5`（无向第 16 位进位，$C_{\text{out}} = 0$）。
    - `ZF = 0`（非零）；`SF = 1`（最高位 `F = 1111` 为 1）；`CF = 0`（加法无进位）；
    - `OF = 0`（`0x7FF0` 为正，`0x8005` 为负，异号相加**永不溢出**。验证：$+32752 + (-32763) = -11 = \text{0xFFF5}$）。
-2. **`subw %bx, %ax`**：
+2. **减法 `X - Y`（对应 16 位减法指令 `subw`）**：
    - `0x7FF0 - 0x8005` 等价于 `0x7FF0 + (~0x8005 + 1) = 0x7FF0 + 0x7FFB = 0xFFEB`（$C_{\text{out}} = 0$）。
    - `ZF = 0`；`SF = 1`（最高位为 1）；
    - `CF = C_out ⊕ Sub = 0 ⊕ 1 = 1`（无符号数 `0x7FF0 < 0x8005`，减法发生借位）；

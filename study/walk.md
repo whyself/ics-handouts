@@ -5,8 +5,8 @@
 <dl class="sources chapter-sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.3</span>
-    <span>教材 7.5–7.6</span>
+    <span>教材 7.3（纸书 P.290–293）</span>
+    <span>教材 7.5–7.6（纸书 P.295–309）</span>
     <span>第 7 章课件 P29–37、P66–72</span>
     <span>第 7 章习题解答（7.4 / 7.6）</span>
     <span>复习课件 P40、P45</span>
@@ -18,16 +18,11 @@
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2016%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf" target="_blank" rel="noopener">2016 秋九</a></span>
     <span><a href="https://github.com/wsthtk/NJU-CS-Exams/blob/main/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/%E6%9C%9F%E6%9C%AB/ICS-2021%E7%A7%8B-%E6%9C%9F%E6%9C%AB-%E8%AF%95%E9%A2%98.pdf" target="_blank" rel="noopener">2021 秋六(5)</a></span>
   </dd>
+  <dt class="ex-must">必考</dt>
+  <dd class="ex-line"><b>8–10 分大问答题预警（样卷 25+10 分）！</b>① 端到端完整访存必须写全<b>顺利主干 + 三条 else 缺失支路</b>（TLB 缺失 / 缺页故障 / Cache 缺失，P.290–293, 295–301）；② 表 7.1 八组合（P.292）与作业 7.4 查表；③ 无别名 VIPT（s+b≤p，P.293）。</dd>
+  <dt class="ex-skip">不考</dt>
+  <dd class="ex-line muted">本讲无划掉项（段描述符 Cache 细算弱化，大题写出平坦分段得线性地址即可）。</dd>
 </dl>
-
-<Chips :items="[
-  '取指令 + 访数据双遍全链路',
-  'TLB / 页表 / Cache 八种组合真值表',
-  '2015 六 = 作业 7.4 逐位查表（067AH → 4AH）',
-  '样卷三 25 分大题与 300 字高分模板',
-  'PIPT / VIPT / VIVT / PIVT 四象限对比',
-  '跨页、写策略、缺页与保护违例变式',
-]" />
 
 前面三篇分别拆开了主存硬件、Cache 和虚拟内存三块拼图；现在要把它们**严丝合缝地拼成一台完整运转的机器**。当你执行一条像 `mov 0x804a064(,%eax,8), %eax` 这样的普通指令，CPU 内部究竟按什么顺序穿过段寄存器、TLB、多级页表、缺页异常、L1 Cache 与主存？本篇串起“取指令 + 访问数据”的端到端全链路，逐位演算经典查表题（**2015 六 = 作业 7.4**），拆解 **25 分样卷三** 到 300 字满分作答模板，并讲透 **PIPT / VIPT / VIVT / PIVT** 及跨页、写操作、缺页与保护等所有高频变式。
 
@@ -40,7 +35,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.3.1–7.3.2</span>
+    <span>教材 7.3.1–7.3.2（纸书 P.290–292）</span>
     <span>第 7 章课件 P29–32</span>
     <span>复习课件 P40</span>
   </dd>
@@ -64,10 +59,12 @@
 
 ### 1.1 TLB、页表、Cache 三种缺失的 8 种组合真值表
 
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.292</b><span class="depth">表 7.1 · 必考！页表 Miss 则 TLB 和 Cache 绝不能 Hit（3 种不可能）</span></p>
+
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材表 7.1</span>
+    <span>教材表 7.1（纸书 P.292）</span>
     <span>第 7 章课件 P32</span>
   </dd>
 </dl>
@@ -110,6 +107,8 @@
 
 ### 2.1 题目参数与三张初始状态表
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.323–326</b><span class="depth">作业 7.4 · 读参数画 VA(TLBT|TLBI|VPO) 与 PA(CT|CI|CO) 切位尺</span></p>
+
 **系统参数**：按字节编址，虚拟地址 **16 位**，物理地址 **12 位**，页大小 **128 B**；TLB 采用 **4 路组相联**，共 **16 个**页表项；L1 Data Cache 采用 **直接映射**，块大小 **4 B**，共 **16 行**。某时刻三张表内容如下（全部数据均为**十六进制**）：
 
 **(a) TLB（4 路组相联：4 组 × 4 项/组）**
@@ -143,6 +142,8 @@
 | `0F` | `0D` | `1` | | `F` | `–` | `0` | `–` | `–` | `–` | `–` |
 
 ### 2.2 逐位切分与六步完整演算（读取虚拟地址 `067AH`）
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.290–292, 323–326</b><span class="depth">必做母题：严查 Valid、页内偏移不变，页表 V=0 立刻止步缺页</span></p>
 
 **第一步：先画出两把尺子（地址位段切分）**
 1. **16 位虚拟地址（VA）切分**：
@@ -228,6 +229,8 @@
 
 ### 3.1 样卷三原题与前四小问逐项击破
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.290–293</b><span class="depth">先查前序指令是否已顺手装入该页/Cache 块，切勿盲答缺失</span></p>
+
 **背景参数**：IA-32/Linux，页大小 4 KB，32 位地址；指令与数据 Cache 数据区均为 8 KB、2 路组相联、64 B 块（64 组，`Tag=20, CI=6, CO=6`）、LRU、直写（Write Through）；单进程运行。
 
 ```text
@@ -246,6 +249,8 @@
    - **不会发生。** 单路 Cache 容量 $= 64 \times 64\text{ B} = 4\text{ KB} =$ 页大小，虚址低 12 位的高 6 位即组号。第 17 行 `0x8048574` 与第 18 行 `0x8048577`（占 `0x8048577..0x804857d`）同在虚页 `0x08048`，且低 12 位 `0x574..0x57d` $= \texttt{0101 01 | xxxxxx}_2$，高 6 位同为 `010101₂`（第 21 组），属于**同一个 64 B 主存块（`0x8048540..0x804857f`）**。取第 17 行指令时已将该主存块整块装入代码 Cache，故取第 18 行必命中。
 
 ### 3.2 300 字端到端执行过程：六段采分骨架 + 10 分加分秘诀
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.290–293, 295–301</b><span class="depth">8–10 分大题预警！写全主干 + 三条 else 缺失支路，代入具体地址</span></p>
 
 阅卷老师改 300 字大题时，眼睛盯的是下面这 **6 个环环相扣的步骤**（漏掉“取指”或漏掉“TLB 缺失查页表 → 缺页转内核”或漏掉“Cache 缺失回填有效位和标记”都会被扣分）：
 
@@ -276,7 +281,7 @@
 <dl class="sources">
   <dt>资料</dt>
   <dd>
-    <span>教材 7.3.3</span>
+    <span>教材 7.3.3（纸书 P.293）</span>
     <span>第 7 章课件 P72</span>
     <span>复习课件 P45</span>
   </dd>
@@ -293,7 +298,9 @@
 
 ### 4.1 深度辨析：VIVT 三大顽疾 & VIPT 的“页大小魔法”
 
-1. **VIVT 必须解决的三个问题（教材 7.3.3）**：
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.293</b><span class="depth">必考依据：无别名 VIPT 条件 CI+CO ≤ 页内偏移 p（单路 ≤ 页大小）</span></p>
+
+1. **VIVT 必须解决的三个问题（教材 7.3.3（纸书 P.293））**：
    - **别名（Alias）问题**：两个不同的虚拟地址 `VA1`、`VA2`（例如共享内存或写时复制）映射到**同一个物理地址 `PA`**。在 VIVT 下，同一份物理主存块可能以不同虚址被同时装进两个不同的 Cache 行——改写 `VA1` 时，`VA2` 那一行就变成了过期脏数据。
    - **同名（Homonym）问题**：进程 A 和进程 B 各自都有虚拟地址 `0x08048000`，但它们映射到**不同的物理页框**。VIVT 只认虚址，进程切换时若不冲刷整个 Cache（或给每行额外加进程地址空间标识符 **ASID**），进程 B 就会误读进程 A 的私有数据。
    - **页表项更新问题**：OS 修改某虚页映射到另一个物理页框时，VIVT 中残留的旧虚址缓存行不会自动感知，必须额外写回/失效。
@@ -312,10 +319,14 @@
 
 ### 5.1 变式一：跨页与跨 Cache 块访问（非对齐多字节）
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.290–292</b><span class="depth">跨块或跨页时拆为两次访存/翻译，可能前半命中后半缺页</span></p>
+
 - **跨 Cache 块**：例如 64 B 块下，一条 `movl` 从非对齐地址 `0x0804a03e` 读 4 字节（占 `0x3e, 0x3f` 和 `0x40, 0x41`），横跨了两个主存块。硬件必须拆成**两次 Cache 查找**（甚至可能前 2 字节命中、后 2 字节缺失）。
 - **跨虚拟页**：更极端地，如果 4 字节落在 `0x08048ffe ~ 0x08049001`，前 2 字节在虚页 `0x08048`，后 2 字节在虚页 `0x08049`。CPU 必须对两页**分别做地址转换**——可能前半部分在 TLB/页表中命中，后半部分却在虚页 `0x08049` 上触发**缺页异常**。异常修复并重新执行指令后，两半数据才拼回寄存器。
 
 ### 5.2 变式二：写操作（Store）在链路中的每一步差异
+
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.264–266, 290–295</b><span class="depth">检 R/W=1、置 PTE 脏位 D=1，再按题干写回/直写策略描述</span></p>
 
 把样卷三的“读指令”换成“写指令”（如 `mov %eax, 0x804a064(,%edx,8)` 或 2023 秋写 `ar[i][j].n1`），必须在四个节点补充写操作专有动作：
 1. **权限检查**：段描述符与页表项不仅检查 `CPL <= DPL` / `U/S`，还必须检查页表项 **`R/W == 1`**（可写）。若 `R/W == 0`：
@@ -331,10 +342,14 @@
 
 ### 5.3 变式三：替换淘汰时的“脏块写回”与“脏页换出”
 
+<p class="book-pg high"><span class="lvl">常考</span><b class="pg">纸书 P.264–266, 284–285</b><span class="depth">区分 Cache 脏块写回主存 vs 虚存脏页换出写回磁盘</span></p>
+
 - **Cache 缺失且目标组已满**：硬件按 LRU 选中受害行。若为 Write Back 策略且受害行 **`Dirty == 1`**，必须先将受害行整块写回主存，再从主存读入新块，置 `V = 1, D = 0`（若是写分配则改写后再置 `D = 1`）并更新 Tag 与 LRU 位。
 - **合法缺页且主存无空闲页框**：OS 按页面替换算法（如近似 LRU，参考页表项 `A` 位）选中受害页框。若该受害页页表项 **`D == 1`**，OS 必须先将其写回磁盘交换分区，并修改原页表项 `P = 0`、**同步使 TLB 中对应表项及 Cache 中对应行失效/写回**；再将新页从磁盘读入该页框，更新新页表项 `P = 1` 与 TLB。
 
 ### 5.4 变式四：合法缺页 vs 非法越界 / 保护违例的分水岭
+
+<p class="book-pg must"><span class="lvl">必考</span><b class="pg">纸书 P.293–295, 308, 343–345</b><span class="depth">硬件写 CR2 抛 #PF(14) → 内核查 vm_area_struct 判调页或发 SIGSEGV</span></p>
 
 在链路中途发现页表项 `P = 0` 或权限不符时，硬件都会把故障线性地址写入 `CR2` 并陷入内核态，真正的“生死裁决”发生在 Linux 内核查进程 **`vm_area_struct` 链表**的那一刻（完整异常响应、IDT 门查表与 `SIGSEGV` 交付机制见下一模块首篇 [进程、异常与中断](/study/exception)）：
 - 地址落在合法区域且权限相符 $\Rightarrow$ **合法缺页**，调页后返回**原故障指令重新执行**；
